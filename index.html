@@ -38,7 +38,7 @@
 <link rel="preload" as="image" href="/illust/maisoku-after.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@500;700;900&family=Outfit:ital,wght@0,700;0,800;1,800&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div class="shell">
@@ -71,6 +71,7 @@
     <!-- FV -->
     <section class="fv" id="top" data-index="TOP">
       <div class="fv__card">
+        <p class="fv__news"><span>リリース2ヶ月で</span><b>累計<i class="fv__num" data-to="2000">2,000</i>枚突破！</b></p>
         <p class="fv__lead">帯替えに追われる、すべての営業へ</p>
         <h1 class="fv__h1">帯替えは、<br><span class="grad">1クリック</span>で<br>終わらせる。</h1>
         <div class="bands rv">
@@ -323,5 +324,13 @@
   <a class="cta cta--sub" href="#contact"><span>相談する</span><i>→</i></a>
 </div>
 <script src="app.js?v=5"></script>
+<script>
+(function(){var n=document.querySelector('.fv__num');if(!n)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var to=+n.dataset.to||0,t0=null,d=1400;n.textContent='0';
+function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);
+n.textContent=Math.round(to*e).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f);else n.classList.add('is-done');}
+setTimeout(function(){requestAnimationFrame(f)},450);})();
+</script>
 </body>
 </html>
