@@ -358,3 +358,20 @@ b,strong{font-weight:900}
   .side__catch{font-size:22px;margin-bottom:14px}
   .side--l .cta{min-height:54px}
 }
+
+/* ===== URLで送る(2026-11-30) ===== */
+.fv__new{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;line-height:1.4;text-decoration:none;box-shadow:3px 3px 0 var(--orange)}
+.fv__new b{flex:none;background:linear-gradient(90deg,var(--orange),var(--orange-2));color:#fff;font-family:var(--f-en);font-style:italic;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:999px}
+.share{margin:6px 0 22px;text-align:center}
+.share__phone{width:min(300px,78%);margin:0 auto;background:#f4f6f8;border:6px solid #fff;border-radius:26px;box-shadow:7px 7px 0 var(--orange);overflow:hidden;text-align:left}
+.share__bar{background:#17365d;color:#fff;font-weight:800;font-size:12px;padding:9px 12px}
+.share__phone img{display:block;width:calc(100% - 16px);margin:8px;border:1px solid #dfe5ea;background:#fff}
+.share__photos{display:flex;gap:5px;padding:0 0 0 8px;overflow:hidden}
+.share__ph{flex:none;width:58%;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:6px 8px;color:#fff;font-size:11px;font-weight:800;border-radius:2px}
+.share__ph--1{background:linear-gradient(160deg,#8fb7d6 0 48%,#5e7f9a 48% 100%)}
+.share__ph--2{background:linear-gradient(160deg,#e9dcc6 0 55%,#b99c74 55% 100%)}
+.share__ph--3{background:linear-gradient(160deg,#cfe0d6 0 50%,#7fa08e 50% 100%)}
+.share__cap{font-size:10px;color:#5d6875;padding:6px 10px 12px}
+.share__note{margin-top:12px;font-size:12px;color:rgba(255,255,255,.7)}
+.share__shot{overflow:hidden;margin:0 0 16px}
+.share__shot img{display:block;width:100%}

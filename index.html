@@ -38,7 +38,7 @@
 <link rel="preload" as="image" href="/illust/maisoku-after.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@500;700;900&family=Outfit:ital,wght@0,700;0,800;1,800&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <div class="shell">
@@ -72,6 +72,7 @@
     <section class="fv" id="top" data-index="TOP">
       <div class="fv__card">
         <p class="fv__news"><span>リリース2ヶ月で</span><b>累計<i class="fv__num" data-to="2000">2,000</i>枚突破！</b></p>
+        <a class="fv__new" href="#share"><b>NEW</b>帯替えした図面と写真を、URLでお客様に送れます</a>
         <p class="fv__lead">帯替えに追われる、すべての営業へ</p>
         <h1 class="fv__h1">帯替えは、<br><span class="grad">1クリック</span>で<br>終わらせる。</h1>
         <div class="bands rv">
@@ -163,9 +164,37 @@
     <div class="tape tape--o"><div class="tape__track" data-dup><span>ONE CLICK</span><span>NO NEW TAB</span><span>AUTO MASK</span><span>AUTO FIT</span><span>MERGE PDF</span><span>14 DAYS FREE</span></div></div>
     <div class="tape tape--d"><div class="tape__track" data-dup><span>OBIGAE GO!!</span><span>FOR RENTAL</span><span>FOR SALES</span><span>CHROME EXTENSION</span><span>MADE BY AGENTS</span></div></div>
 
+    <!-- SHARE -->
+    <section class="sec sec--d" id="share" data-index="URLで送る">
+      <span class="secno">03</span>
+      <p class="eyebrow">NEW / SHARE</p>
+      <h2 class="h2">帯替えした図面を、<br>写真ごと<span class="grad">URLで送る。</span></h2>
+      <p class="lead">帯替えが終わったら「URL発行」を押すだけ。帯替えした図面と物件の写真が1つのページになり、URLがその場でコピーされます。あとはLINEやメールに貼るだけです。</p>
+      <div class="share rv">
+        <div class="share__phone" aria-label="お客様のスマホに表示されるページのイメージ">
+          <div class="share__bar">物件のご紹介</div>
+          <img src="/illust/share-zumen.jpg" alt="自社帯に替えた募集図面" loading="lazy">
+          <div class="share__photos">
+            <span class="share__ph share__ph--1">外観</span><span class="share__ph share__ph--2">リビング</span><span class="share__ph share__ph--3">キッチン</span>
+          </div>
+          <p class="share__cap">写真 8枚（横に送れます）</p>
+        </div>
+        <p class="share__note">お客様のスマホではこう見えます（図面は見本・写真はイメージです）</p>
+      </div>
+      <div class="bands bands--v rv">
+        <span class="band band--o">PDFと写真を<b>別々に送らない</b></span>
+        <span class="band">1物件に<b>1つのURL</b></span>
+        <span class="band">ページは<b>30日で自動で消える</b></span>
+        <span class="band">追加料金<b>なし</b></span>
+      </div>
+      <h3 class="h3">押すのは、右上のボタンひとつ</h3>
+      <figure class="share__shot card rv"><img src="/illust/share-dialog.jpg" alt="URL発行を押した直後の画面。URLができて自動でコピーされる" loading="lazy"></figure>
+      <p class="lead">写真は、業者間サイトの物件一覧から開いた図面のときに一緒に載ります。物件によっては図面だけのページになります。</p>
+    </section>
+
     <!-- FEATURES -->
     <section class="sec sec--w" id="features" data-index="できること">
-      <span class="secno">03</span>
+      <span class="secno">04</span>
       <p class="eyebrow">FEATURES</p>
       <h2 class="h2">現役の仲介会社が、<br>自分たちのために作った。</h2>
       <ul class="pills">
@@ -187,7 +216,7 @@
 
     <!-- STEPS -->
     <section class="sec sec--d" id="steps" data-index="使い方">
-      <span class="secno">04</span>
+      <span class="secno">05</span>
       <p class="eyebrow">HOW IT WORKS</p>
       <h2 class="h2">覚えるのは、<br>ボタンの<span class="grad">場所だけ。</span></h2>
       <div class="steps">
@@ -199,7 +228,7 @@
 
     <!-- PRICE -->
     <section class="sec sec--w" id="price" data-index="料金">
-      <span class="secno">05</span>
+      <span class="secno">06</span>
       <p class="eyebrow">PRICING</p>
       <h2 class="h2">人数で決まる、<br><span class="grad">2つだけ。</span></h2>
       <div class="plans1 rv">
@@ -222,7 +251,7 @@
 
     <!-- START -->
     <section class="sec sec--w sec--tight" id="start" data-index="導入の流れ">
-      <span class="secno">06</span>
+      <span class="secno">07</span>
       <p class="eyebrow">GETTING STARTED</p>
       <h2 class="h2">今日の午後から、<br>使えます。</h2>
       <ol class="timeline">
@@ -235,7 +264,7 @@
 
     <!-- FAQ -->
     <section class="sec sec--d" id="faq" data-index="よくある質問">
-      <span class="secno">07</span>
+      <span class="secno">08</span>
       <p class="eyebrow">FAQ</p>
       <h2 class="h2">はじめる前に。</h2>
       <div class="faq">
@@ -310,12 +339,13 @@
       <li><a href="#compare"><i>01</i>何が変わるか</a></li>
       <li><a href="#time"><i>02</i>手作業の内訳</a></li>
       <li><a href="#shout"><i>--</i>もう、貼らない</a></li>
-      <li><a href="#features"><i>03</i>できること</a></li>
-      <li><a href="#steps"><i>04</i>使い方</a></li>
-      <li><a href="#price"><i>05</i>料金</a></li>
-      <li><a href="#start"><i>06</i>導入の流れ</a></li>
-      <li><a href="#faq"><i>07</i>よくある質問</a></li>
-      <li><a href="#contact"><i>08</i>お問い合わせ</a></li>
+      <li><a href="#share"><i>03</i>URLで送る</a></li>
+      <li><a href="#features"><i>04</i>できること</a></li>
+      <li><a href="#steps"><i>05</i>使い方</a></li>
+      <li><a href="#price"><i>06</i>料金</a></li>
+      <li><a href="#start"><i>07</i>導入の流れ</a></li>
+      <li><a href="#faq"><i>08</i>よくある質問</a></li>
+      <li><a href="#contact"><i>09</i>お問い合わせ</a></li>
     </ol>
   </aside>
 </div>
