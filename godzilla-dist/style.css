@@ -1194,3 +1194,37 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .gallery .zc { content-visibility: auto; contain-intrinsic-size: 110px 152px; }
 .hero { margin-bottom: 30px; }
 .banner > span.xxlong { font-size: 13.5px; letter-spacing: -0.04em; max-width: 82%; }
+/* ---- せいかい！ ---- */
+.cheer { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; animation: cheer-in 0.35s cubic-bezier(.2, 1.6, .4, 1) both; }
+.cheer.out { opacity: 0; transition: opacity 0.35s; }
+.cheer-rays { position: absolute; width: 520px; height: 520px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 207, 58, 0.55) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); animation: rays-spin 2s linear infinite; }
+.cheer.ng .cheer-rays { background: radial-gradient(circle, rgba(40, 60, 120, 0.6), transparent 65%); animation: none; }
+.cheer-txt { position: relative; font-size: 72px; font-weight: 900; font-style: italic; color: #fff; letter-spacing: 0.02em;
+  -webkit-text-stroke: 7px #b40d16; paint-order: stroke fill; text-shadow: 0 6px 0 #5c060b, 0 0 30px rgba(255, 207, 58, 0.9); }
+.cheer.ng .cheer-txt { font-size: 52px; -webkit-text-stroke-color: #1660e0; text-shadow: 0 5px 0 #0a2466; }
+.cheer-sub { position: relative; margin-top: 6px; padding: 6px 22px; font-size: 22px; font-weight: 900; color: #fff; background: rgba(0, 0, 0, 0.75); border: 2px solid var(--gold); border-radius: 10px; }
+@keyframes cheer-in { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+
+/* ---- レア度タブ ---- */
+.tab.r-R:not(.active) { background: linear-gradient(180deg, #ff5a4a, #7a0b10); }
+.tab.r-SR:not(.active) { background: linear-gradient(180deg, #6db4ff, #0e3b8f); }
+.tab.r-UR:not(.active) { background: linear-gradient(180deg, #c48bff, #3f1288); }
+.tab.r-L:not(.active) { background: linear-gradient(180deg, #ffe27a, #a35b05); }
+.g-reset { display: block; margin: 28px auto 0; padding: 8px 14px; font-size: 12px; font-weight: 800; color: var(--dim2); background: none; border: 1px solid rgba(201, 210, 224, 0.25); border-radius: 8px; }
+
+/* ---- かるくする: 文字のふちどり影を1まいに・ぼかし系フィルタをやめる ---- */
+:root { --stroke: 0 2px 3px rgba(0, 0, 0, 0.95); }
+.logo img, .logo-text, .big-btn .bi svg, .play-btn .pi svg, .back-btn span svg, .gacha-orb, .g-logo, .vs-mark { filter: none !important; }
+.st-seg i.on { box-shadow: none; }
+.st-ic { box-shadow: none; }
+.hero .fit-bg, .dt-photo .fit-bg { display: none; }
+.hero, .dt-photo { background: radial-gradient(circle at 50% 50%, #1b2130, #05070d); }
+.big-btn, .play-btn, .tab, .mv2, .zc, .q-opt, .btn { touch-action: manipulation; }
+.zc.locked.r-rare { --rc1: #a33a33; --rc2: #3a0a0d; }
+.zc.locked.r-super { --rc1: #3f6fa8; --rc2: #0c2350; }
+.zc.locked.r-ultra { --rc1: #7a55a8; --rc2: #261047; }
+.zc.locked.r-legend { --rc1: #a8893a; --rc2: #4a2c05; }
+.zc.locked .zc-rar { background: var(--rl); opacity: 0.75; }

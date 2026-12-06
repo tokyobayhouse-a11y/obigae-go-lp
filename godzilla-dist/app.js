@@ -332,7 +332,7 @@
       case "godzilla": return KAIJU_DATA.filter(k => k.type === "godzilla");
       case "kaiju": return KAIJU_DATA.filter(k => k.type === "kaiju");
       case "owned": return KAIJU_DATA.filter(k => isOwned(k.id));
-      case "legend": return KAIJU_DATA.filter(k => k.rarity === "L" || k.rarity === "UR");
+      case "R": case "SR": case "UR": case "L": return KAIJU_DATA.filter(k => k.rarity === zukanFilter);
       default: return KAIJU_DATA;
     }
   }
@@ -342,8 +342,8 @@
     const rar = RARITY_INFO[k.rarity];
     const no = String(KAIJU_DATA.indexOf(k) + 1).padStart(3, "0");
     if (!owned) {
-      return `<button class="zc locked" data-kid="${k.id}" data-locked="1" style="animation-delay:${i % 12 * 0.03}s">
-        <div class="zc-in"><span class="zc-rar">？？？</span><div class="zc-q">？</div>
+      return `<button class="zc locked ${rar.cls}" data-kid="${k.id}" data-locked="1">
+        <div class="zc-in"><span class="zc-rar">${RAR_SHORT[k.rarity]}</span><div class="zc-q">？</div>
         <div class="zc-name">？？？</div><div class="zc-no">No.${no}</div></div></button>`;
     }
     const lv = window.Sim ? Sim.getLv(k.id).lv : 1;
@@ -468,7 +468,7 @@
     const body = document.getElementById("detail-body");
     body.innerHTML = `
       <span class="dt-rar" style="--rl:${{ L: "#e08a0c", UR: "#7a2fe0", SR: "#1f6fe0", R: "#e0191f" }[k.rarity]}">${rar.label}</span>
-      <button class="dt-photo" data-full="${Media.img(k.id, 1)}"><img class="fit-bg" src="${Media.thumb(k.id, 1)}" alt=""><img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}"></button>
+      <button class="dt-photo" data-full="${Media.img(k.id, 1)}"><img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}" decoding="async"></button>
       <div class="dt-play">
         <button class="act-btn" id="speak-btn">${icon("sound")} よんでもらう</button>
         <button class="act-btn roar" id="roar-btn">${icon("wave")} なきごえ</button>
@@ -542,7 +542,7 @@
 
   // なきごえ: 本物の音源(assets)→ なければ 加工した咆哮
   let roarAudio = null;
-  function playRoar(k, btn) {
+  function playRoar(k, btn, maxMs) {
     stopSpeak();
     if (roarAudio) { roarAudio.pause(); roarAudio = null; }
     btn && btn.classList.add("playing");
@@ -554,7 +554,8 @@
       roarAudio = a;
       a.onended = done; a.onerror = () => { roarAudio = null; fallback(); };
       a.play().catch(() => fallback());
-      setTimeout(() => { if (roarAudio === a && a.currentTime > 9) { a.pause(); done(); } }, 9500);
+      const lim = maxMs || 9500;
+      setTimeout(() => { if (roarAudio === a && !a.paused) { a.pause(); done(); } }, lim);
       return;
     }
     fallback();
@@ -622,11 +623,15 @@
     renderProf();
     const k = homeReco();
     const owned = isOwned(k.id);
-    document.getElementById("home-hero-wrap").innerHTML = `
+    const wrap = document.getElementById("home-hero-wrap");
+    const gsl = window.Extras && Extras.gachaLeft ? Extras.gachaLeft() : null;
+    if (gsl !== null && gsl !== undefined) document.getElementById("gacha-tile-sub").textContent = gsl > 0 ? `きょう あと ${gsl}かい` : "また あした";
+    if (wrap.dataset.kid === k.id) return; // おなじなら つくりなおさない(おもくならないように)
+    wrap.dataset.kid = k.id;
+    wrap.innerHTML = `
       <span class="reco-label">きょうの おすすめ</span>
       <button class="hero" data-kid="${k.id}">
-        <img class="fit-bg" src="${Media.thumb(k.id, 1)}" alt="">
-        <img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}">
+        <img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}" decoding="async">
         <div class="hero-name">${k.name}</div>
       </button>`;
     document.querySelector("#home-hero-wrap .hero").addEventListener("click", () => {
@@ -667,18 +672,32 @@
   }
 
   /* ================= 初期化 ================= */
-  // リセット用リンク: ?reset=cards で カード・ガチャ・かいじゅうレベルを さいしょから
-  function checkReset() {
-    const q = new URLSearchParams(location.search);
-    if (q.get("reset") !== "cards") return;
-    history.replaceState(null, "", location.pathname);
-    if (!confirm("カードを ぜんぶ けして、さいしょから はじめる？")) return;
+  // せいかい！の おおきな はんのう
+  function cheer(big, small, kind) {
+    const ov = document.createElement("div");
+    ov.className = "cheer " + (kind || "ok");
+    ov.innerHTML = `<div class="cheer-rays"></div><div class="cheer-txt">${big}</div>${small ? `<div class="cheer-sub">${small}</div>` : ""}`;
+    document.body.appendChild(ov);
+    if (kind !== "ng") { confetti(90); if (navigator.vibrate) navigator.vibrate([40, 30, 60]); }
+    setTimeout(() => ov.classList.add("out"), 1100);
+    setTimeout(() => ov.remove(), 1500);
+  }
+  function resetCards() {
     try {
       localStorage.setItem(COLL_KEY, "{}");
       localStorage.removeItem(OLD_STAMP_KEY);
       localStorage.removeItem("godzilla_zukan_gacha_v20");
       localStorage.removeItem("godzilla_zukan_kaiju_lv_v21");
     } catch {}
+  }
+
+  // リセット用リンク: ?reset=cards で カード・ガチャ・かいじゅうレベルを さいしょから
+  function checkReset() {
+    const q = new URLSearchParams(location.search);
+    if (q.get("reset") !== "cards") return;
+    history.replaceState(null, "", location.pathname);
+    if (!confirm("カードを ぜんぶ けして、さいしょから はじめる？")) return;
+    resetCards();
     setTimeout(() => toast("カードを リセットしたよ！ ガチャから はじめよう"), 600);
   }
 
@@ -731,7 +750,7 @@
     openDetail, openDetailById, openZukan,
     speak, stopSpeak,
     addXp, own, ownedCount, stars, isOwned, levelInfo, loadProf,
-    confetti, toast,
+    confetti, toast, cheer, resetCards,
     todaysGodzilla, renderHome, playRoar
   };
 })();

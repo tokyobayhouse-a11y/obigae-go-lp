@@ -290,7 +290,7 @@
     }
     if (mv === "roar") {
       D.atkDown = Math.max(0.6, D.atkDown * 0.8);
-      if (window.Roar && Roar.playType) { window.BGM && BGM.duck(); Roar.playType(A.k.roar); setTimeout(() => window.BGM && BGM.unduck(), 1800); }
+      App.playRoar(A.k, null, 2500);
       setLog(`${A.k.name}の ほえる！`, `${D.k.name}の こうげきが さがった`);
       floatDmg(defSide, "こうげき↓", "miss");
       updateHp(defSide);
@@ -326,11 +326,7 @@
 
     const mvName = mv === "attack" ? "たいあたり" : (mvDef ? mvDef.name : A.k.skill);
     setLog(`${A.k.name}の ${mvName}！`);
-    if (isSp && window.Roar && Roar.playType) {
-      window.BGM && BGM.duck();
-      Roar.playType(A.k.roar);
-      setTimeout(() => window.BGM && BGM.unduck(), 1800);
-    }
+    if (isSp) App.playRoar(A.k, null, 2500);
     if (mv === "ultra") $("bt-stage").classList.add("ultra-flash");
     setTimeout(() => attackFx(atkSide, isSp, A.k), isSp ? 350 : 120);
 
@@ -538,11 +534,13 @@
     qz.dots[qz.num] = ok;
     if (ok) {
       if (qz.mode === "2p" && qz.num % 2 === 1) qz.scoreP2++; else qz.score++;
-      SFX.good(); App.confetti(45);
-      App.speak(shuffle(["せいかい！すごい！", "やったね！", "ピンポーン！", "せいかい！てんさい！"])[0]);
+      SFX.good(); setTimeout(() => SFX.victory && SFX.victory(), 250);
+      const w = shuffle(["せいかい！すごい！", "やったね！", "ピンポーン！", "せいかい！てんさい！"])[0];
+      App.cheer("せいかい！", qz.cur.correct.name); App.speak(w);
       if (qz.mode === "single") App.addXp(4);
     } else {
       SFX.bad();
+      App.cheer("ざんねん", `こたえは ${qz.cur.correct.name}`, "ng");
       App.speak(`ざんねん！ こたえは ${qz.cur.correct.name}！`);
     }
     $("quiz-side").innerHTML = quizSideHTML();
@@ -600,13 +598,13 @@
   function pickRoarSet() {
     const pool = KAIJU_DATA;
     const correct = pool[rnd(pool.length)];
-    const types = new Set([correct.roar]);
+    const types = new Set([correct.roar, Media.roar(correct.id)]);
     const ids = new Set([correct.id]);
     const wrong = [];
     for (const k of shuffle(pool)) {
       if (wrong.length >= 3) break;
-      if (ids.has(k.id) || types.has(k.roar)) continue; // 同じ声は選択肢にしない
-      wrong.push(k); types.add(k.roar); ids.add(k.id);
+      if (ids.has(k.id) || types.has(k.roar) || types.has(Media.roar(k.id))) continue; // 同じ声は選択肢にしない
+      wrong.push(k); types.add(k.roar); types.add(Media.roar(k.id)); ids.add(k.id);
     }
     return { correct, options: shuffle([correct, ...wrong]), revealed: false };
   }
@@ -615,12 +613,7 @@
     if (!rq || !rq.cur) return;
     const btn = $("rq-listen");
     btn && btn.classList.add("playing");
-    window.BGM && BGM.duck();
-    const dur = (window.Roar && Roar.playType) ? Roar.playType(rq.cur.correct.roar) : 0;
-    setTimeout(() => {
-      window.BGM && BGM.unduck();
-      btn && btn.classList.remove("playing");
-    }, (dur || 1.5) * 1000 + 400);
+    App.playRoar(rq.cur.correct, btn);
   }
 
   function nextRoarQ() {
@@ -661,11 +654,12 @@
     rq.dots[rq.num] = ok;
     if (ok) {
       rq.score++;
-      SFX.good(); App.confetti(45);
-      App.speak(shuffle(["せいかい！いいみみ！", "だいせいかい！", "きこえてたね！すごい！"])[0]);
+      SFX.good(); setTimeout(() => SFX.victory && SFX.victory(), 250);
+      App.cheer("せいかい！", rq.cur.correct.name); App.speak(shuffle(["せいかい！いいみみ！", "だいせいかい！", "きこえてたね！すごい！"])[0]);
       App.addXp(5);
     } else {
       SFX.bad();
+      App.cheer("ざんねん", `こたえは ${rq.cur.correct.name}`, "ng");
       App.speak(`ざんねん！ こたえは ${rq.cur.correct.name}！`);
     }
     $("roarquiz-side").textContent = `${rq.score} / ${rq.num + 1}`;

@@ -78,10 +78,16 @@
       <div class="g-result-name" id="g-result">${result || ""}</div>
       <button class="big-btn purple g-pull" id="g-pull" ${left <= 0 ? "disabled" : ""}><span class="bt">${left > 0 ? "ガチャを ひく！" : "また あした！"}</span></button>
       <div class="coll-plate" id="g-collplate" style="margin-top:16px">あつめた カード <b>${owned}</b><small>/ ${KAIJU_DATA.length}</small></div>
-      <button class="mv2 steel wide" id="g-tozukan" style="width:100%;margin-top:12px;justify-content:center"><span style="text-align:center">ずかんを みる</span></button>`;
+      <button class="mv2 steel wide" id="g-tozukan" style="width:100%;margin-top:12px;justify-content:center"><span style="text-align:center">ずかんを みる</span></button>
+      <button class="g-reset" id="g-reset">カードを ぜんぶ けして さいしょから</button>`;
 
     $("g-pull").onclick = onPullClick;
     $("g-tozukan").onclick = () => { SFX.tap(); App.openZukan(); };
+    $("g-reset").onclick = () => {
+      if (!confirm("カードを ぜんぶ けして、さいしょから はじめる？")) return;
+      if (!confirm("ほんとうに けす？ もとに もどせないよ")) return;
+      App.resetCards(); SFX.tap(); renderGacha(); App.toast("カードを リセットしたよ！ ガチャから はじめよう");
+    };
   }
 
   function bindCollGrid() {
