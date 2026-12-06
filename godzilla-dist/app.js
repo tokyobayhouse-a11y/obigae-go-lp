@@ -259,19 +259,55 @@
     const st = stars(k.id);
     const typeCls = k.type === "godzilla" ? "g" : "j";
     const typeLabel = k.type === "godzilla" ? "ゴジラ" : "かいじゅう";
+    const lv = window.Sim ? Sim.getLv(k.id).lv : 1;
+    const hp = window.Sim ? Sim.battleHp(k, lv) : 0;
+    const holo = !locked && (k.rarity === "SR" || k.rarity === "UR" || k.rarity === "L");
     return `
-      <button class="k-card ${rar.cls} ${locked ? "locked" : ""}" data-kid="${k.id}" style="animation-delay:${(opts.idx || 0) % 12 * 0.03}s">
-        <img class="k-img" src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
-        <div class="k-fade"></div>
-        <span class="k-type ${typeCls}">${typeLabel}</span>
-        ${st > 0 && !locked ? `<span class="k-stars">${"★".repeat(st)}</span>` : ""}
-        <div class="k-plate">
-          <div class="k-title">${locked ? "？？？" : k.title}</div>
-          <div class="k-name">${locked ? "？？？" : k.name}</div>
-          <div class="k-meta"><span class="k-rar">${rar.label}</span><span>${k.year}ねん</span></div>
+      <button class="k-card tc ${rar.cls} ${locked ? "locked" : ""} ${holo ? "holo" : ""}" data-kid="${k.id}" style="--kc:${k.color || "#334"};animation-delay:${(opts.idx || 0) % 12 * 0.03}s">
+        <div class="tc-in">
+          <div class="tc-top">
+            <span class="tc-name">${locked ? "？？？" : k.name}</span>
+            <span class="tc-hp">${locked ? "" : `HP<b>${hp}</b>`}</span>
+          </div>
+          <div class="tc-art">
+            <img class="k-img" src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <span class="k-type ${typeCls}">${typeLabel}</span>
+            ${!locked && lv > 1 ? `<span class="tc-lv">Lv.${lv}</span>` : ""}
+          </div>
+          <div class="tc-move">
+            <span class="tc-mv-name">${locked ? "？？？" : k.skill}</span>
+            <span class="tc-mv-pow">${locked ? "" : k.power * 10}</span>
+          </div>
+          <div class="tc-foot">
+            <span class="k-rar">${rar.label}</span>
+            ${st > 0 && !locked ? `<span class="k-stars">${"★".repeat(st)}</span>` : `<span class="tc-year">${k.year}</span>`}
+          </div>
         </div>
+        ${holo ? `<div class="tc-holo"></div>` : ""}
+        <div class="tc-glare"></div>
       </button>`;
   }
+  // カードを かたむけると キラッと ひかる
+  function tiltCard(e) {
+    const c = e.target.closest && e.target.closest(".k-card.tc");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+    c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    c.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(2) + "deg");
+    c.style.setProperty("--ry", ((x - 0.5) * 14).toFixed(2) + "deg");
+    c.classList.add("tilting");
+  }
+  function untiltCard(e) {
+    const c = e.target.closest && e.target.closest(".k-card.tc");
+    if (c) c.classList.remove("tilting");
+  }
+  document.addEventListener("pointermove", tiltCard, { passive: true });
+  document.addEventListener("pointerdown", tiltCard, { passive: true });
+  document.addEventListener("pointerout", untiltCard, { passive: true });
+  document.addEventListener("pointerup", untiltCard, { passive: true });
   function bindCards(root) {
     root.querySelectorAll(".k-card").forEach(c => {
       c.addEventListener("click", () => {
@@ -569,7 +605,15 @@
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) {
+      // あたらしい版が とどいたら 1かいだけ よみなおす(ふるい画面が のこらないように)
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (hadController && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {});
+    }
   }
   document.addEventListener("DOMContentLoaded", init);
 

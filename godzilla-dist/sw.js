@@ -1,6 +1,6 @@
-// ゴジラずかん v20 - Service Worker
-// コード類はプリキャッシュ、画像は初回取得時にランタイムキャッシュ(不変なのでcache-first)
-const CACHE = "godzilla-zukan-v21";
+// ゴジラずかん v22 - Service Worker
+// ページとコードはネット優先(更新が1回目で届く)、画像は保存優先
+const CACHE = "godzilla-zukan-v22";
 const IMG_CACHE = "godzilla-zukan-img-v1";
 const ASSETS = [
   "./",
@@ -36,17 +36,27 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  const isImage = e.request.url.includes("/images/") || e.request.url.includes("/icons/");
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(res => {
-        if (res.ok && res.type === "basic") {
-          const clone = res.clone();
-          caches.open(isImage ? IMG_CACHE : CACHE).then(c => c.put(e.request, clone)).catch(() => {});
-        }
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;
+  const isImage = url.pathname.includes("/images/") || url.pathname.includes("/icons/");
+  if (isImage) {
+    // 画像は かわらないので 保存したものを さきに
+    e.respondWith(
+      caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+        if (res.ok) { const clone = res.clone(); caches.open(IMG_CACHE).then(c => c.put(e.request, clone)).catch(() => {}); }
         return res;
-      }).catch(() => cached);
-    })
+      }))
+    );
+    return;
+  }
+  // ページ・プログラムは いつも さいしんを とりにいく(つながらない時だけ 保存したもの)
+  e.respondWith(
+    fetch(e.request, { cache: "no-cache" }).then(res => {
+      if (res.ok && res.type === "basic") {
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(e.request).then(c => c || caches.match("./index.html")))
   );
 });

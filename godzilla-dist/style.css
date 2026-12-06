@@ -265,7 +265,7 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 .sn-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--dim); }
 .sn-row b { color: var(--text); font-size: 13px; width: 20px; text-align: right; font-variant-numeric: tabular-nums; }
 .sn-bar { flex: 1; height: 6px; border-radius: 4px; background: var(--bg0); overflow: hidden; }
-.sn-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--atomic), var(--atomic2)); }
+.sn-fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--atomic), var(--atomic2)); }
 
 /* 情報行 */
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
@@ -336,8 +336,14 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   background: radial-gradient(80% 80% at 50% 42%, #22304f, var(--bg1)); box-shadow: var(--shadow);
 }
 .q-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.45s var(--ease); }
-.q-img-wrap img.sil { filter: brightness(0) contrast(1.2); }
-.q-img-wrap img.sil-hard { filter: brightness(0) contrast(1.2) blur(7px); }
+.q-img-wrap img { transition: transform 0.5s var(--ease), filter 0.5s var(--ease); }
+.q-img-wrap img.zm0 { transform: scale(1); }
+.q-img-wrap img.zm1 { transform: scale(1.9); }
+.q-img-wrap img.zm2 { transform: scale(2.8); filter: blur(1.5px); }
+.q-img-wrap img.zm3 { transform: scale(3.8); filter: blur(3px); }
+.hint-btn { display: flex; align-items: center; gap: 6px; margin: 0 auto 12px; padding: 7px 14px; border-radius: 16px; font-size: 12px; font-weight: 800; color: var(--gold); background: var(--bg2); border: 1px solid var(--line2); }
+.hint-btn svg { width: 15px; height: 15px; }
+.hint-btn:disabled { opacity: 0.35; }
 .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .q-opt {
   position: relative; padding: 15px 10px; border-radius: 14px; font-size: 14.5px; font-weight: 900; line-height: 1.35;
@@ -681,3 +687,50 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 .gw-tip { text-align: center; font-size: 10.5px; color: var(--dim2); font-weight: 800; margin-top: 8px; }
 .lvup-face { width: 96px; height: 96px; object-fit: cover; border-radius: 18px; border: 2px solid var(--gold); margin: 0 auto 8px; display: block; }
 .lvup-title b { color: var(--gold); }
+
+/* ===== v21 トレーディングカード ===== */
+.k-card.tc {
+  --mx: 50%; --my: 30%; --rx: 0deg; --ry: 0deg;
+  padding: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--kc) 55%, #fff 8%), color-mix(in srgb, var(--kc) 35%, #000 55%));
+  transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s var(--ease);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+.k-card.tc.tilting { transition: transform 0.05s linear; }
+.k-card.tc:active { transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) scale(0.97); }
+.tc-in { position: absolute; inset: 5px; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.92), rgba(10, 14, 26, 0.97)); }
+.tc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; padding: 5px 7px 4px; }
+.tc-name { font-size: 12px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tc-hp { flex: none; font-size: 8.5px; font-weight: 900; color: #f87171; }
+.tc-hp b { font-size: 13px; margin-left: 1px; font-variant-numeric: tabular-nums; }
+.tc-art { position: relative; flex: 1; margin: 0 5px; border-radius: 6px; overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--kc) 50%, #ffd166 50%); background: var(--bg3); }
+.k-card.tc .k-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.k-card.tc .k-type { top: 4px; left: 4px; font-size: 8px; padding: 2px 6px; }
+.tc-lv { position: absolute; right: 4px; bottom: 4px; z-index: 2; font-size: 9px; font-weight: 900; color: var(--gold);
+  background: rgba(7, 10, 18, 0.8); padding: 1px 6px; border-radius: 7px; border: 1px solid rgba(255, 209, 102, 0.5); }
+.tc-move { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 5px 5px 0; padding: 4px 6px;
+  border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
+.tc-mv-name { font-size: 9.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tc-mv-pow { flex: none; font-size: 13px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.tc-foot { display: flex; align-items: center; justify-content: space-between; padding: 4px 7px 5px; font-size: 8.5px; font-weight: 800; color: var(--dim2); }
+.k-card.tc .k-stars { position: static; font-size: 9px; }
+.k-card.tc.locked .tc-in { background: rgba(10, 14, 26, 0.97); }
+.k-card.tc.locked { background: linear-gradient(160deg, #2a3350, #11162a); }
+/* ホログラム: SR以上 */
+.tc-holo { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: 16px; mix-blend-mode: color-dodge; opacity: 0.45;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 0, 132, 0.5) 0%, rgba(252, 164, 0, 0.5) 6%, rgba(255, 255, 0, 0.45) 12%, rgba(0, 255, 138, 0.45) 18%, rgba(0, 207, 255, 0.5) 24%, rgba(204, 76, 250, 0.5) 30%, rgba(255, 0, 132, 0.5) 36%);
+  background-size: 300% 300%; background-position: var(--mx) var(--my);
+  -webkit-mask: radial-gradient(circle at var(--mx) var(--my), #000 10%, rgba(0, 0, 0, 0.35) 70%);
+  mask: radial-gradient(circle at var(--mx) var(--my), #000 10%, rgba(0, 0, 0, 0.35) 70%);
+  animation: holo-drift 6s ease-in-out infinite; }
+.k-card.tc.tilting .tc-holo { animation: none; opacity: 0.7; }
+.r-super .tc-holo { opacity: 0.3; }
+.r-legend .tc-holo { opacity: 0.6; }
+@keyframes holo-drift { 0%, 100% { background-position: 0% 30%; } 50% { background-position: 100% 70%; } }
+.tc-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 16px; opacity: 0; transition: opacity 0.2s;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.45), transparent 45%); mix-blend-mode: overlay; }
+.k-card.tc.tilting .tc-glare { opacity: 1; }
+.k-card.tc::after { z-index: 4; }

@@ -1,5 +1,5 @@
 // ゴジラずかん v20 - ゲーム群
-// バトル(ターン制) / シルエットクイズ / なきごえクイズ / めくって / かいじゅうたたき / パズル
+// バトル(ターン制) / アップクイズ / なきごえクイズ / めくって / かいじゅうたたき / パズル
 (function() {
   const WHACK_BEST_KEY = "godzilla_zukan_whack_best_v1";
 
@@ -409,7 +409,7 @@
   }
 
   /* ============================================================
-     シルエットクイズ (10もんチャレンジ)
+     アップクイズ (10もんチャレンジ)
      ============================================================ */
   const QUIZ_LEN = 10;
   const EASY_IDS = ["showa-1954", "showa-mechagodzilla", "showa-kingkong", "showa-ghidorah", "heisei-1984", "burning-godzilla", "shin-godzilla", "godzilla-vs-kong", "godzilla-minus-one", "mothra", "king-ghidorah", "mechagodzilla"];
@@ -423,15 +423,15 @@
   function renderQuizMenu() {
     $("quiz-side").textContent = "";
     $("quiz-body").innerHTML = `
-      <div class="q-question">これ だーれだ？<br><small style="font-size:12px;color:var(--dim)">10もん チャレンジ！</small></div>
+      <div class="q-question">これ だーれだ？<br><small style="font-size:12px;color:var(--dim)">アップの え を みて あてよう！ 10もん チャレンジ</small></div>
       <div class="mode-list">
         <button class="btn" id="qz-1p">${ic("person")} ひとりで あそぶ</button>
         <button class="btn warm" id="qz-2p">${ic("users")} ふたりで たいせん！</button>
       </div>
       <div class="diff-row">
-        <button class="diff-btn ${qz.diff === "easy" ? "active" : ""}" data-d="easy">かんたん<small>ゆうめい12たい</small></button>
+        <button class="diff-btn ${qz.diff === "easy" ? "active" : ""}" data-d="easy">かんたん<small>ゆうめい12たい・すこし アップ</small></button>
         <button class="diff-btn ${qz.diff === "normal" ? "active" : ""}" data-d="normal">ふつう<small>ぜんいん・4たく</small></button>
-        <button class="diff-btn ${qz.diff === "hard" ? "active" : ""}" data-d="hard">むずかしい<small>ぼかし・6たく</small></button>
+        <button class="diff-btn ${qz.diff === "hard" ? "active" : ""}" data-d="hard">むずかしい<small>もっと アップ・6たく</small></button>
       </div>`;
     document.querySelectorAll("#quiz-body .diff-btn").forEach(b => {
       b.addEventListener("click", () => {
@@ -481,25 +481,36 @@
   function renderQuizQ() {
     const { correct, options } = qz.cur;
     $("quiz-side").innerHTML = quizSideHTML();
-    const silCls = qz.diff === "hard" ? "sil-hard" : "sil";
+    // え の いちぶを アップで みせる(ヒントで ひいていく)
+    qz.zoom = qz.diff === "easy" ? 1 : qz.diff === "hard" ? 3 : 2;
+    const ox = 30 + rnd(41), oy = 25 + rnd(41);
     $("quiz-body").innerHTML = `
       <div class="q-prog">${qz.dots.map((d, i) => `<div class="q-dot ${d === true ? "ok" : d === false ? "ng" : i === qz.num ? "now" : ""}"></div>`).join("")}</div>
       ${qz.mode === "2p" ? `<div class="q-turn">プレイヤー${qz.num % 2 + 1}の ばん！</div>` : ""}
       <div class="q-question">これ だーれだ？</div>
-      <div class="q-img-wrap"><img id="qz-img" class="${silCls}" src="images/${correct.id}-1.jpg" alt="?"></div>
+      <div class="q-img-wrap"><img id="qz-img" class="zm${qz.zoom}" style="transform-origin:${ox}% ${oy}%" src="images/${correct.id}-1.jpg" alt="?"></div>
+      <button class="hint-btn" id="qz-hint">${ic("bulb")} ヒント（ちょっと ひく）</button>
       <div class="q-opts" style="${qz.diff === "hard" ? "grid-template-columns:1fr 1fr;" : ""}">
         ${options.map(o => `<button class="q-opt" data-id="${o.id}">${o.name}</button>`).join("")}
       </div>
       <div class="q-next-wrap" id="qz-next"></div>`;
     $("quiz-body").scrollTop = 0;
     document.querySelectorAll("#quiz-body .q-opt").forEach(b => b.addEventListener("click", () => answerQuiz(b)));
+    $("qz-hint").addEventListener("click", () => {
+      if (qz.cur.revealed || qz.zoom <= 0) return;
+      SFX.tap();
+      qz.zoom--;
+      $("qz-img").className = "zm" + qz.zoom;
+      if (qz.zoom <= 0) $("qz-hint").disabled = true;
+    });
   }
 
   function answerQuiz(btn) {
     if (qz.cur.revealed) return;
     qz.cur.revealed = true;
     const ok = btn.dataset.id === qz.cur.correct.id;
-    $("qz-img").className = "";
+    $("qz-img").className = "zm0";
+    const hb = $("qz-hint"); if (hb) hb.style.visibility = "hidden";
     document.querySelectorAll("#quiz-body .q-opt").forEach(b => {
       b.disabled = true;
       if (b.dataset.id === qz.cur.correct.id) b.classList.add("correct");
