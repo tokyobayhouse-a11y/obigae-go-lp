@@ -55,7 +55,7 @@
         ${list.map(({ k, lv }, n) => `
           <button class="zc ${RC[k.rarity]}" data-kid="${k.id}" style="animation-delay:${n % 12 * 0.03}s">
             <div class="zc-in">
-              <img class="zc-img" src="${Media.img(k.id, 1)}" alt="" loading="lazy">
+              <img class="zc-img" src="${Media.thumb(k.id, 1)}" alt="" loading="lazy">
               <div class="zc-shade"></div>
               <span class="zc-rar">HP ${Sim.battleHp(k, lv)}</span>
               <span class="zc-lv">Lv.${lv}</span>
@@ -639,7 +639,7 @@
       <div class="q-opts">
         ${rq.cur.options.map(o => `
           <button class="q-opt q-opt-img" data-id="${o.id}">
-            <img src="${Media.img(o.id, 1)}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.thumb(o.id, 1)}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
             <span>${o.name}</span>
           </button>`).join("")}
       </div>
@@ -732,7 +732,7 @@
             <div class="mem-card ${open ? "open" : ""} ${got ? "got" : ""}" data-i="${i}">
               <div class="mem-in">
                 <div class="mem-f">${ic("gem")}</div>
-                <div class="mem-b"><img src="${Media.img(c.k.id, 1)}" alt="" loading="lazy"></div>
+                <div class="mem-b"><img src="${Media.thumb(c.k.id, 1)}" alt="" loading="lazy"></div>
               </div>
             </div>`;
         }).join("")}
@@ -801,7 +801,7 @@
         <div class="wh-rules">
           <div class="wh-rule">${ic("hammer")} かいじゅうを タップ <b>+1てん</b></div>
           <div class="wh-rule">${ic("flame")} 3れんぞくで コンボ <b>+2てん</b></div>
-          <div class="wh-rule no"><img src="${Media.img("minilla", 1)}" alt="ミニラ"> ミニラは たたいちゃダメ <b>-2てん</b></div>
+          <div class="wh-rule no"><img src="${Media.thumb("minilla", 1)}" alt="ミニラ"> ミニラは たたいちゃダメ <b>-2てん</b></div>
         </div>
         ${best > 0 ? `<div class="wh-best">さいこうきろく ${best}てん</div>` : ""}
         <button class="btn warm" id="wh-start">${ic("hammer")} スタート！</button>
@@ -869,7 +869,7 @@
       : (() => { let k; do { k = KAIJU_DATA[rnd(KAIJU_DATA.length)]; } while (k.id === "minilla"); return k; })();
     const pop = $("wh-pop-" + h);
     if (pop) {
-      pop.innerHTML = `<img src="${Media.img(wh.k.id, 1)}" alt="" draggable="false">`;
+      pop.innerHTML = `<img src="${Media.thumb(wh.k.id, 1)}" alt="" draggable="false">`;
       pop.classList.add("up");
       pop.classList.toggle("minilla", isMinilla);
     }

@@ -11,6 +11,11 @@
     }
     return `images-old/${id}-${n}.jpg`;
   }
+  // 小さい版(一覧・カード用)
+  function thumb(id, n) {
+    const u = img(id, n);
+    return u.startsWith("assets/images/") ? u.replace("assets/images/", "assets/thumbs/") : u;
+  }
   function imgCount(id) {
     const e = M[id];
     return e && e.images ? e.images.length : 3;
@@ -19,5 +24,5 @@
     const e = M[id];
     return e && e.sound ? "assets/sounds/" + e.sound : null;
   }
-  window.Media = { img, imgCount, roar };
+  window.Media = { img, thumb, imgCount, roar };
 })();

@@ -273,7 +273,7 @@
             <span class="tc-hp">${locked ? "" : `HP<b>${hp}</b>`}</span>
           </div>
           <div class="tc-art">
-            <img class="k-img" src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <img class="k-img" src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span class="k-type ${typeCls}">${typeLabel}</span>
             ${!locked && lv > 1 ? `<span class="tc-lv">Lv.${lv}</span>` : ""}
           </div>
@@ -350,7 +350,7 @@
     const st = stars(k.id);
     return `<button class="zc ${rar.cls}" data-kid="${k.id}" style="animation-delay:${i % 12 * 0.03}s">
       <div class="zc-in">
-        <img class="zc-img" src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy">
+        <img class="zc-img" src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy">
         <div class="zc-shade"></div>
         <span class="zc-rar">${RAR_SHORT[k.rarity]}</span>
         ${st ? `<span class="zc-stars">${"★".repeat(st)}</span>` : ""}
@@ -433,7 +433,7 @@
     const no = String(detailIdx + 1).padStart(3, "0");
     const tEl = document.getElementById("detail-title");
     tEl.textContent = k.name;
-    tEl.parentElement.className = k.name.length > 8 ? "xlong" : k.name.length > 5 ? "long" : "";
+    tEl.parentElement.className = k.name.length > 11 ? "xxlong" : k.name.length > 8 ? "xlong" : k.name.length > 5 ? "long" : "";
     document.getElementById("detail-side").innerHTML = `No.${no}　${k.title}`;
 
     const L = window.Sim ? Sim.getLv(k.id) : { lv: 1, exp: 0, need: 1, max: false };
@@ -453,7 +453,7 @@
     const nPh = Math.min(Media.imgCount(k.id), 6);
     const photos = [];
     for (let i = 2; i <= nPh; i++) {
-      photos.push(`<button class="ph" data-full="${Media.img(k.id, i)}"><img src="${Media.img(k.id, i)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></button>`);
+      photos.push(`<button class="ph" data-full="${Media.img(k.id, i)}"><img src="${Media.thumb(k.id, i)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></button>`);
     }
     let relatedHtml = "";
     const relIds = (k.relatedIds || []).filter(rid => KAIJU_DATA.some(x => x.id === rid));
@@ -461,14 +461,14 @@
       relatedHtml = `<span class="sec-tag">いっしょに でた かいじゅう</span><div class="rel-row">${relIds.map(rid => {
         const r = KAIJU_DATA.find(x => x.id === rid);
         const ow = isOwned(r.id);
-        return `<button class="rel-item" data-kid="${r.id}" data-locked="${ow ? "" : "1"}">${ow ? `<img src="${Media.img(r.id, 1)}" alt="" loading="lazy">` : `<span class="rel-q">？</span>`}<span>${ow ? r.name : "？？？"}</span></button>`;
+        return `<button class="rel-item" data-kid="${r.id}" data-locked="${ow ? "" : "1"}">${ow ? `<img src="${Media.thumb(r.id, 1)}" alt="" loading="lazy">` : `<span class="rel-q">？</span>`}<span>${ow ? r.name : "？？？"}</span></button>`;
       }).join("")}</div>`;
     }
 
     const body = document.getElementById("detail-body");
     body.innerHTML = `
       <span class="dt-rar" style="--rl:${{ L: "#e08a0c", UR: "#7a2fe0", SR: "#1f6fe0", R: "#e0191f" }[k.rarity]}">${rar.label}</span>
-      <button class="dt-photo" data-full="${Media.img(k.id, 1)}"><img src="${Media.img(k.id, 1)}" alt="${k.name}"></button>
+      <button class="dt-photo" data-full="${Media.img(k.id, 1)}"><img class="fit-bg" src="${Media.thumb(k.id, 1)}" alt=""><img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}"></button>
       <div class="dt-play">
         <button class="act-btn" id="speak-btn">${icon("sound")} よんでもらう</button>
         <button class="act-btn roar" id="roar-btn">${icon("wave")} なきごえ</button>
@@ -625,8 +625,8 @@
     document.getElementById("home-hero-wrap").innerHTML = `
       <span class="reco-label">きょうの おすすめ</span>
       <button class="hero" data-kid="${k.id}">
-        <img src="${Media.img(k.id, 1)}" alt="${k.name}">
-        <div class="hero-grad"></div>
+        <img class="fit-bg" src="${Media.thumb(k.id, 1)}" alt="">
+        <img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}">
         <div class="hero-name">${k.name}</div>
       </button>`;
     document.querySelector("#home-hero-wrap .hero").addEventListener("click", () => {

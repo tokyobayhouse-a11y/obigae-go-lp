@@ -1172,3 +1172,25 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .hp-plate .nm { font-size: 12.5px; }
 .vs-mark { font-size: 26px; }
 .pz2-hint img { aspect-ratio: auto; height: 54px; width: auto; }
+/* ---- 写真を見切れさせない(全体を表示・余白はぼかした同じ写真) ---- */
+.hero, .dt-photo { aspect-ratio: 16 / 10; background: #000; }
+.hero img.fit-bg, .dt-photo img.fit-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(0.55); transform: scale(1.15); }
+.hero img.fit-main, .dt-photo img.fit-main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dt-photo { position: relative; }
+.hero { overflow: visible; margin-bottom: 22px; }
+.hero > img { border-radius: 3px; }
+.hero .fit-bg { clip-path: inset(0); }
+.hero-name { bottom: -20px; font-size: 22px; padding: 4px 30px; z-index: 2; }
+
+/* ---- 軽くする: ずっと動く演出と、画面切替のフェードを止める ---- */
+.screen.active { animation: none; }
+.app-bg { animation: none !important; }
+.zc, .k-card { animation: none !important; }
+.zc.r-legend::after, .zc.r-ultra::after { display: none; }
+.gallery .k-card::before, .gallery .k-card .tc-holo, .gallery .k-card::after { animation: none !important; }
+.k-card.r-legend::before { animation: none; }
+.hd { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.zc-img { content-visibility: auto; }
+.gallery .zc { content-visibility: auto; contain-intrinsic-size: 110px 152px; }
+.hero { margin-bottom: 30px; }
+.banner > span.xxlong { font-size: 13.5px; letter-spacing: -0.04em; max-width: 82%; }

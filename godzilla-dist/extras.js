@@ -52,7 +52,7 @@
   }
 
   function emblemSVG() {
-    return `<img class="g-logo" src="assets/ui/logo.png" alt=""><span class="g-q">？</span>`;
+    return `<img class="g-logo" src="assets/ui/logo.webp" alt=""><span class="g-q">？</span>`;
   }
 
   function renderGacha(result) {
@@ -185,7 +185,7 @@
       <div class="tl-items">
         ${e.items.map(k => `
           <button class="tl-item" data-kid="${k.id}">
-            <img src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span>
               <span class="tl-year">${k.year}ねん</span>
               <div class="tl-name">${k.name}</div>
@@ -224,7 +224,7 @@
           <div class="fam-row">
             ${ms.map(k => `
               <button class="fam-m" data-kid="${k.id}">
-                <img src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+                <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
                 <span>${k.name}</span>
               </button>`).join("")}
           </div>
@@ -263,20 +263,20 @@
     $("ranking-body").innerHTML = `
       <div class="podium">
         <div class="pd-col second" data-kid="${g2.id}">
-          <img src="${Media.img(g2.id, 1)}" alt="${g2.name}"><div class="pd-name">${g2.name}</div><div class="pd-val">${t.val(g2)}</div><div class="pd-base">2</div>
+          <img src="${Media.thumb(g2.id, 1)}" alt="${g2.name}"><div class="pd-name">${g2.name}</div><div class="pd-val">${t.val(g2)}</div><div class="pd-base">2</div>
         </div>
         <div class="pd-col first" data-kid="${g1.id}">
-          <img src="${Media.img(g1.id, 1)}" alt="${g1.name}"><div class="pd-name">${g1.name}</div><div class="pd-val">${t.val(g1)}</div><div class="pd-base">1</div>
+          <img src="${Media.thumb(g1.id, 1)}" alt="${g1.name}"><div class="pd-name">${g1.name}</div><div class="pd-val">${t.val(g1)}</div><div class="pd-base">1</div>
         </div>
         <div class="pd-col third" data-kid="${g3.id}">
-          <img src="${Media.img(g3.id, 1)}" alt="${g3.name}"><div class="pd-name">${g3.name}</div><div class="pd-val">${t.val(g3)}</div><div class="pd-base">3</div>
+          <img src="${Media.thumb(g3.id, 1)}" alt="${g3.name}"><div class="pd-name">${g3.name}</div><div class="pd-val">${t.val(g3)}</div><div class="pd-base">3</div>
         </div>
       </div>
       <div class="rank-list">
         ${sorted.slice(3, 20).map((k, i) => `
           <button class="rank-row" data-kid="${k.id}">
             <span class="rank-no">${i + 4}</span>
-            <img src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span class="rank-n">${k.name}</span>
             <span class="rank-v">${t.val(k)}</span>
           </button>`).join("")}
@@ -313,7 +313,7 @@
         <div class="cmp-grid">
           <div class="cmp-col">
             <div class="cmp-shape" style="height:${kaijuPct}%">
-              <img src="${Media.img(k.id, 1)}" alt="${k.name}" onerror="this.style.display='none'">
+              <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" onerror="this.style.display='none'">
               <span class="cmp-label">${k.height}m</span>
             </div>
             <div class="cmp-name">${k.name}</div>
@@ -338,7 +338,7 @@
       <div class="cmp-picker">
         ${KAIJU_DATA.map(x => `
           <button class="cmp-pk ${x.id === k.id ? "active" : ""}" data-kid="${x.id}">
-            <img src="${Media.img(x.id, 1)}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.thumb(x.id, 1)}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">
             <span>${x.name}</span><small>${x.height}m</small>
           </button>`).join("")}
       </div>`;
