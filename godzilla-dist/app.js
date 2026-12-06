@@ -701,7 +701,19 @@
     setTimeout(() => toast("カードを リセットしたよ！ ガチャから はじめよう"), 600);
   }
 
+  // 2026-12-06 寺島さんの指示で 1かいだけ カードを リセット(新しい版を ひらいた ときに 1かいだけ)
+  const RESET_EPOCH = "2026-12-06-r1";
+  function oneTimeReset() {
+    try {
+      if (localStorage.getItem("godzilla_zukan_reset_epoch") === RESET_EPOCH) return;
+      resetCards();
+      localStorage.setItem("godzilla_zukan_reset_epoch", RESET_EPOCH);
+      setTimeout(() => toast("カードと ガチャを リセットしたよ！ ガチャを 3かい ひけるよ"), 800);
+    } catch {}
+  }
+
   function init() {
+    oneTimeReset();
     checkReset();
     injectIcons();
     document.querySelectorAll(".back-btn span").forEach(sp => { sp.innerHTML = icon("back"); });
@@ -738,7 +750,11 @@
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (hadController && !reloaded) { reloaded = true; location.reload(); }
       });
-      navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {});
+      navigator.serviceWorker.register("sw.js").then(r => {
+        r.update();
+        // アプリに もどってきた ときも あたらしい版を さがす(スマホは アプリが ひらきっぱなしに なるため)
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(() => {}); });
+      }).catch(() => {});
     }
   }
   document.addEventListener("DOMContentLoaded", init);

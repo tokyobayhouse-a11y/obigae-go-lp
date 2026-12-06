@@ -1228,3 +1228,4 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .zc.locked.r-ultra { --rc1: #7a55a8; --rc2: #261047; }
 .zc.locked.r-legend { --rc1: #a8893a; --rc2: #4a2c05; }
 .zc.locked .zc-rar { background: var(--rl); opacity: 0.75; }
+.ver-tag { text-align: center; margin-top: 14px; font-size: 11px; color: rgba(201,210,224,0.45); }
