@@ -13,7 +13,7 @@
      ============================================================ */
   let bt = null;
 
-  function maxHp(k) { return 50 + k.guard * 10 + k.size * 4; }
+  function lvOf(k) { return Sim.getLv(k.id).lv; }
 
   function openBattle() {
     bt = { mode: null, phase: "mode" };
@@ -28,7 +28,9 @@
         <button class="btn" id="bt-cpu">${ic("robot")} コンピューターと たたかう</button>
         <button class="btn warm" id="bt-2p">${ic("users")} ふたりで たいせん！</button>
       </div>
-      <div class="mode-note">わざを えらんで こうげき！<br>あいての HP を さきに ゼロに したら かち！</div>`;
+      <div class="mode-note">わざを えらんで こうげき！<br>あいての HP を さきに ゼロに したら かち！<br>たたかうと かいじゅうの レベルが あがって あたらしい わざを おぼえるよ！</div>
+      <div class="dt-sec-title">${ic("gem")} どうぐばこ</div>
+      <div class="item-chips">${Sim.itemChipsHTML(false)}</div>`;
     $("bt-cpu").addEventListener("click", () => { SFX.tap(); bt.mode = "cpu"; bt.phase = "pick1"; renderBattlePick(); });
     $("bt-2p").addEventListener("click", () => { SFX.tap(); bt.mode = "2p"; bt.phase = "pick1"; renderBattlePick(); });
   }
@@ -37,14 +39,17 @@
     const who = bt.phase === "pick1"
       ? (bt.mode === "2p" ? "プレイヤー1の かいじゅうを えらぼう！" : "じぶんの かいじゅうを えらぼう！")
       : "プレイヤー2の かいじゅうを えらぼう！";
+    // レベルの たかい じゅんに ならべる
+    const list = KAIJU_DATA.map((k, i) => ({ k, i, lv: lvOf(k) })).sort((a, b) => b.lv - a.lv || a.i - b.i);
     $("battle-body").innerHTML = `
       <div class="bt-vs-label">${who}</div>
       <div class="bt-pick-grid">
-        ${KAIJU_DATA.map(k => `
+        ${list.map(({ k, lv }) => `
           <button class="bt-pick" data-kid="${k.id}">
+            <span class="bt-pick-lv">Lv.${lv}</span>
             <img src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span class="n">${k.name}</span>
-            <span class="p">HP${maxHp(k)}・こうげき${k.power}</span>
+            <span class="p">HP${Sim.battleHp(k, lv)}・わざ${Sim.movesFor(k, lv).length}こ</span>
           </button>`).join("")}
       </div>`;
     $("battle-body").scrollTop = 0;
@@ -53,28 +58,34 @@
         SFX.tap();
         const k = KAIJU_DATA.find(x => x.id === b.dataset.kid);
         if (bt.phase === "pick1") {
-          bt.f1 = mkFighter(k, bt.mode === "2p" ? "プレイヤー1" : "じぶん");
+          bt.f1 = mkFighter(k, bt.mode === "2p" ? "プレイヤー1" : "じぶん", lvOf(k));
           if (bt.mode === "2p") { bt.phase = "pick2"; renderBattlePick(); }
           else {
             let e; do { e = KAIJU_DATA[rnd(KAIJU_DATA.length)]; } while (e.id === k.id);
-            bt.f2 = mkFighter(e, "コンピューター");
+            // あいての レベルは じぶん ±1
+            const elv = Math.max(1, Math.min(Sim.MAX_LV, bt.f1.lv + rnd(3) - 1));
+            bt.f2 = mkFighter(e, "コンピューター", elv);
             startFight();
           }
         } else {
-          bt.f2 = mkFighter(k, "プレイヤー2");
+          bt.f2 = mkFighter(k, "プレイヤー2", lvOf(k));
           startFight();
         }
       });
     });
   }
 
-  function mkFighter(k, owner) {
-    return { k, owner, hp: maxHp(k), max: maxHp(k), charge: false };
+  function mkFighter(k, owner, lv) {
+    const max = Sim.battleHp(k, lv);
+    return { k, owner, lv, hp: max, max, charge: false, guard: 0, atkDown: 1, powerUp: 1, used: {} };
   }
 
   function startFight() {
     bt.phase = "fight";
     bt.busy = false;
+    bt.showItems = false;
+    bt.f1 = mkFighter(bt.f1.k, bt.f1.owner, bt.f1.lv);
+    bt.f2 = mkFighter(bt.f2.k, bt.f2.owner, bt.f2.lv);
     bt.turn = bt.f1.k.speed >= bt.f2.k.speed ? 1 : 2;
     renderArena(`${bt.turn === 1 ? bt.f1.k.name : bt.f2.k.name}が すばやさで せんこう！`);
     App.speak("バトル スタート！");
@@ -86,20 +97,48 @@
 
   function hpClass(f) { const r = f.hp / f.max; return r < 0.3 ? "low" : r < 0.6 ? "mid" : ""; }
 
+  function statusTags(f) {
+    const t = [];
+    if (f.charge) t.push(`<span class="st-tag ch">ためた</span>`);
+    if (f.guard) t.push(`<span class="st-tag gd">${f.guard === 2 ? "たて" : "まもり"}</span>`);
+    if (f.powerUp > 1) t.push(`<span class="st-tag pw">パワー</span>`);
+    if (f.atkDown < 1) t.push(`<span class="st-tag dn">こうげき↓</span>`);
+    return t.join("");
+  }
+
   function fighterHTML(f, side) {
     return `
       <div class="bt-fighter" id="bt-f${side}">
         <img class="bt-face" src="images/${f.k.id}-1.jpg" alt="${f.k.name}" onerror="this.style.display='none'">
         <div class="bt-name">${f.k.name}</div>
-        <div class="bt-owner">${f.owner}</div>
+        <div class="bt-owner">${f.owner}・<b class="bt-lv">Lv.${f.lv}</b></div>
         <div class="hp-wrap">
           <div class="hp-bar"><div class="hp-fill ${hpClass(f)}" id="bt-hp${side}" style="width:${f.hp / f.max * 100}%"></div></div>
           <div class="hp-num" id="bt-hpn${side}">${f.hp} / ${f.max}</div>
         </div>
+        <div class="st-tags" id="bt-st${side}">${statusTags(f)}</div>
       </div>`;
   }
 
-  function renderArena(logText, logSub) {
+  function movesHTML(cur) {
+    if (bt.showItems) {
+      const items = Sim.ITEM_ORDER.filter(key => Sim.ITEMS[key].battle).map(key => {
+        const it = Sim.ITEMS[key], n = Sim.itemCount(key);
+        return `<button class="mv-btn it" data-item="${key}" ${n ? "" : "disabled"}><span class="mv-ic">${ic(it.ic)}</span><span><span class="mv-name">${it.name} ×${n}</span><span class="mv-desc">${it.desc}</span></span></button>`;
+      }).join("");
+      return `<div class="bt-moves">${items}<button class="btn ghost" id="bt-items-back">わざに もどる</button></div>`;
+    }
+    const moves = Sim.movesFor(cur.k, cur.lv).map(m => {
+      const off = (m.id === "charge" && cur.charge) || (m.once && cur.used[m.id]) || (m.id === "heal" && cur.hp >= cur.max);
+      return `<button class="mv-btn ${m.cls}" data-mv="${m.id}" ${off ? "disabled" : ""}><span class="mv-ic">${ic(m.ic)}</span><span><span class="mv-name">${m.name}</span><span class="mv-desc">${m.once && cur.used[m.id] ? "もう つかった" : m.desc}</span></span></button>`;
+    }).join("");
+    const itemBtn = bt.mode === "cpu"
+      ? `<button class="mv-btn it" id="bt-items"><span class="mv-ic">${ic("gem")}</span><span><span class="mv-name">どうぐを つかう</span><span class="mv-desc">かいふくのみ・パワーのもと など</span></span></button>`
+      : "";
+    return `<div class="bt-moves">${moves}${itemBtn}</div>`;
+  }
+
+  function renderArena(logText, logSub, resultHtml) {
     const cur = fighter(bt.turn);
     const isHuman = !(isCpuTurn());
     const over = bt.phase === "over";
@@ -116,29 +155,32 @@
       </div>
       <div id="bt-controls">
         ${over ? `
+          ${resultHtml || ""}
           <div class="btn-row">
             <button class="btn" id="bt-again">${ic("zap")} もういちど</button>
             <button class="btn ghost" id="bt-change">かえる</button>
-          </div>` : isHuman ? `
-          <div class="bt-moves">
-            <button class="mv-btn" data-mv="attack"><span class="mv-ic">${ic("zap")}</span><span><span class="mv-name">たいあたり</span><span class="mv-desc">かならず あたる こうげき</span></span></button>
-            <button class="mv-btn sp" data-mv="special"><span class="mv-ic">${ic("flame")}</span><span><span class="mv-name">${cur.k.skill}</span><span class="mv-desc">つよいけど たまに はずれる</span></span></button>
-            <button class="mv-btn ch" data-mv="charge" ${cur.charge ? "disabled" : ""}><span class="mv-ic">${ic("up")}</span><span><span class="mv-name">ためる</span><span class="mv-desc">つぎの こうげきが 2ばい！</span></span></button>
-          </div>` : `
+          </div>` : isHuman ? movesHTML(cur) : `
           <div class="mode-note">コンピューターが かんがえちゅう…</div>`}
       </div>`;
     if (bt.f1.charge) $("bt-f1").classList.add("charge");
     if (bt.f2.charge) $("bt-f2").classList.add("charge");
     if (!over && isHuman) {
-      document.querySelectorAll("#bt-controls .mv-btn").forEach(b => {
+      document.querySelectorAll("#bt-controls [data-mv]").forEach(b => {
         b.addEventListener("click", () => { if (!bt.busy) doMove(b.dataset.mv); });
       });
+      document.querySelectorAll("#bt-controls [data-item]").forEach(b => {
+        b.addEventListener("click", () => { if (!bt.busy) doItem(b.dataset.item); });
+      });
+      const ib = $("bt-items");
+      if (ib) ib.addEventListener("click", () => { SFX.tap(); bt.showItems = true; renderArena($("bt-log").innerHTML); });
+      const bb = $("bt-items-back");
+      if (bb) bb.addEventListener("click", () => { SFX.tap(); bt.showItems = false; renderArena($("bt-log").innerHTML); });
     }
     if (over) {
       $("bt-again").addEventListener("click", () => {
         SFX.tap();
-        bt.f1 = mkFighter(bt.f1.k, bt.f1.owner);
-        bt.f2 = mkFighter(bt.f2.k, bt.f2.owner);
+        bt.f1.lv = lvOf(bt.f1.k);
+        if (bt.mode === "2p") bt.f2.lv = lvOf(bt.f2.k);
         startFight();
       });
       $("bt-change").addEventListener("click", () => { SFX.tap(); openBattle(); });
@@ -151,6 +193,8 @@
     if (fill) { fill.style.width = (f.hp / f.max * 100) + "%"; fill.className = "hp-fill " + hpClass(f); }
     const n = $("bt-hpn" + side);
     if (n) n.textContent = `${f.hp} / ${f.max}`;
+    const st = $("bt-st" + side);
+    if (st) st.innerHTML = statusTags(f);
   }
 
   function setLog(t, sub) {
@@ -168,10 +212,46 @@
     setTimeout(() => d.remove(), 900);
   }
 
+  function lockControls() {
+    document.querySelectorAll("#bt-controls button").forEach(b => { b.disabled = true; });
+  }
+
+  function doItem(key) {
+    const atkSide = bt.turn;
+    const A = fighter(atkSide);
+    if (!Sim.useItem(key)) return;
+    bt.busy = true;
+    bt.showItems = false;
+    lockControls();
+    const it = Sim.ITEMS[key];
+    if (key === "berry") {
+      const heal = Math.max(1, Math.round(A.max * 0.4));
+      A.hp = Math.min(A.max, A.hp + heal);
+      SFX.good();
+      floatDmg(atkSide, "+" + heal, "heal");
+      setLog(`${it.name}を つかった！`, `HPが ${heal} かいふく`);
+    } else if (key === "power") {
+      A.powerUp = 1.3;
+      SFX.charge();
+      floatDmg(atkSide, "パワー！", "gold");
+      setLog(`${it.name}を つかった！`, "この バトルの あいだ こうげき 1.3ばい");
+    } else if (key === "shield") {
+      A.guard = 2;
+      SFX.charge();
+      floatDmg(atkSide, "たて！", "gold");
+      setLog(`${it.name}を つかった！`, "つぎの こうげきを ふせぐ");
+    }
+    updateHp(atkSide);
+    endTurn(1100);
+  }
+
   function doMove(mv) {
     bt.busy = true;
+    lockControls();
     const atkSide = bt.turn, defSide = bt.turn === 1 ? 2 : 1;
     const A = fighter(atkSide), D = fighter(defSide);
+    const mvDef = Sim.allMoves(A.k).find(m => m.id === mv);
+    if (mvDef && mvDef.once) A.used[mv] = true;
 
     if (mv === "charge") {
       A.charge = true;
@@ -179,50 +259,92 @@
       $("bt-f" + atkSide).classList.add("charge");
       setLog(`${A.k.name}は ちからを ためた！`, "つぎの こうげきが 2ばいに なる");
       floatDmg(atkSide, "ためた！", "gold");
+      updateHp(atkSide);
       return endTurn(900);
     }
+    if (mv === "guard") {
+      A.guard = Math.max(A.guard, 1);
+      SFX.charge();
+      setLog(`${A.k.name}は みを まもった！`, "つぎの ダメージが はんぶんに なる");
+      floatDmg(atkSide, "まもる！", "gold");
+      updateHp(atkSide);
+      return endTurn(900);
+    }
+    if (mv === "roar") {
+      D.atkDown = Math.max(0.6, D.atkDown * 0.8);
+      if (window.Roar && Roar.playType) { window.BGM && BGM.duck(); Roar.playType(A.k.roar); setTimeout(() => window.BGM && BGM.unduck(), 1800); }
+      setLog(`${A.k.name}の ほえる！`, `${D.k.name}の こうげきが さがった`);
+      floatDmg(defSide, "こうげき↓", "miss");
+      updateHp(defSide);
+      return endTurn(1300);
+    }
+    if (mv === "heal") {
+      const heal = Math.max(1, Math.round(A.max / 3));
+      A.hp = Math.min(A.max, A.hp + heal);
+      SFX.good();
+      setLog(`${A.k.name}は ひとやすみ した！`, `HPが ${heal} かいふく`);
+      floatDmg(atkSide, "+" + heal, "heal");
+      updateHp(atkSide);
+      return endTurn(1100);
+    }
 
-    const isSp = mv === "special";
-    let dmg = isSp ? 10 + A.k.power * 2.2 + rnd(7) : 6 + A.k.power * 1.2 + rnd(5);
+    const isSp = mv === "special" || mv === "ultra";
+    let dmg = mv === "ultra" ? 22 + A.k.power * 4 + rnd(9)
+      : isSp ? 10 + A.k.power * 2.2 + rnd(7)
+      : 6 + A.k.power * 1.2 + rnd(5);
+    dmg *= Sim.powerMul(A.lv) * A.powerUp * A.atkDown;
     if (A.charge) { dmg *= 2; A.charge = false; $("bt-f" + atkSide).classList.remove("charge"); }
+    let blocked = "";
+    if (D.guard === 2) { dmg = 0; blocked = "たてで ふせいだ！"; }
+    else if (D.guard === 1) { dmg *= 0.5; blocked = "まもって はんぶんに！"; }
     dmg = Math.round(dmg);
 
     // 命中判定
-    let hitChance = isSp ? 0.74 + (A.k.speed - D.k.speed) * 0.012 : 0.95 + (A.k.speed - D.k.speed) * 0.008;
+    let hitChance = mv === "ultra" ? 0.85
+      : isSp ? 0.74 + (A.k.speed - D.k.speed) * 0.012
+      : 0.95 + (A.k.speed - D.k.speed) * 0.008;
     hitChance = Math.max(0.5, Math.min(0.97, hitChance));
     const hit = Math.random() < hitChance;
 
-    setLog(`${A.k.name}の ${isSp ? A.k.skill : "たいあたり"}！`);
+    const mvName = mv === "attack" ? "たいあたり" : (mvDef ? mvDef.name : A.k.skill);
+    setLog(`${A.k.name}の ${mvName}！`);
     if (isSp && window.Roar && Roar.playType) {
       window.BGM && BGM.duck();
       Roar.playType(A.k.roar);
       setTimeout(() => window.BGM && BGM.unduck(), 1800);
     }
+    if (mv === "ultra") $("bt-stage").classList.add("ultra-flash");
 
     setTimeout(() => {
       if (!$("bt-stage")) return; // 画面を離れた
+      $("bt-stage").classList.remove("ultra-flash");
       if (!hit) {
         SFX.miss();
         floatDmg(defSide, "ミス！", "miss");
         setLog(`${D.k.name}は ひらりと かわした！`);
+        updateHp(atkSide);
         return endTurn(1100);
       }
+      if (D.guard) D.guard = 0;
       D.hp = Math.max(0, D.hp - dmg);
       (isSp || dmg >= 30) ? SFX.bigHit() : SFX.hit();
-      $("bt-f" + defSide).classList.add("hit");
-      $("bt-stage").classList.add("stage-shake");
-      setTimeout(() => {
-        const el1 = $("bt-f" + defSide), el2 = $("bt-stage");
-        el1 && el1.classList.remove("hit");
-        el2 && el2.classList.remove("stage-shake");
-      }, 480);
+      if (dmg > 0) {
+        $("bt-f" + defSide).classList.add("hit");
+        $("bt-stage").classList.add("stage-shake");
+        setTimeout(() => {
+          const el1 = $("bt-f" + defSide), el2 = $("bt-stage");
+          el1 && el1.classList.remove("hit");
+          el2 && el2.classList.remove("stage-shake");
+        }, 480);
+      }
       floatDmg(defSide, "-" + dmg);
       updateHp(defSide);
-      setLog(`${D.k.name}に ${dmg} ダメージ！`);
+      updateHp(atkSide);
+      setLog(`${D.k.name}に ${dmg} ダメージ！`, blocked);
 
       if (D.hp <= 0) return setTimeout(() => finishBattle(atkSide, defSide), 700);
       endTurn(1200);
-    }, isSp ? 950 : 450);
+    }, mv === "ultra" ? 1300 : isSp ? 950 : 450);
   }
 
   function endTurn(delay) {
@@ -237,9 +359,14 @@
 
   function cpuMove() {
     if (!bt || bt.phase !== "fight" || !$("bt-stage")) return;
-    const me = bt.f2;
+    const me = bt.f2, you = bt.f1;
+    const can = id => Sim.movesFor(me.k, me.lv).some(m => m.id === id) && !me.used[id];
     let mv;
-    if (!me.charge && me.hp / me.max > 0.45 && Math.random() < 0.25) mv = "charge";
+    if (can("heal") && me.hp / me.max < 0.35 && Math.random() < 0.7) mv = "heal";
+    else if (can("ultra") && Math.random() < 0.3) mv = "ultra";
+    else if (can("roar") && you.atkDown >= 1 && Math.random() < 0.2) mv = "roar";
+    else if (can("guard") && !me.guard && Math.random() < 0.12) mv = "guard";
+    else if (!me.charge && me.hp / me.max > 0.45 && Math.random() < 0.2) mv = "charge";
     else if (Math.random() < 0.55) mv = "special";
     else mv = "attack";
     doMove(mv);
@@ -248,14 +375,37 @@
   function finishBattle(winSide, loseSide) {
     bt.phase = "over";
     const W = fighter(winSide), L = fighter(loseSide);
-    renderArena(`${W.k.name}の かち！`, `${L.k.name}は たおれた…`);
+    const lines = [];
+    const ups = [];
+    let gotItem = null;
+    if (bt.mode === "cpu") {
+      const youWon = winSide === 1;
+      const exp = youWon ? 40 + bt.f2.lv * 5 : 15;
+      const r = Sim.addExp(bt.f1.k.id, exp);
+      lines.push(`${bt.f1.k.name} けいけんち +${exp}`);
+      if (r.after > r.before) ups.push([bt.f1.k, r]);
+      if (youWon) gotItem = Sim.giveRandomItem("");
+      else if (Math.random() < 0.4) gotItem = Sim.giveRandomItem("", { berry: 1 });
+      App.addXp(youWon ? 18 : 6);
+    } else {
+      [[W, 30], [L, 15]].forEach(([f, exp]) => {
+        const r = Sim.addExp(f.k.id, exp);
+        lines.push(`${f.k.name} けいけんち +${exp}`);
+        if (r.after > r.before) ups.push([f.k, r]);
+      });
+      App.addXp(14);
+    }
+    if (gotItem) lines.push(`${Sim.ITEMS[gotItem].name}を ゲット！`);
+    ups.forEach(([k, r]) => lines.push(`${k.name}が Lv.${r.after}に！${r.newMoves.length ? ` 「${r.newMoves.join("・")}」を おぼえた！` : ""}`));
+    const resultHtml = `<div class="bt-reward">${lines.map(l => `<div>${l}</div>`).join("")}</div>`;
+
+    renderArena(`${W.k.name}の かち！`, `${L.k.name}は たおれた…`, resultHtml);
     $("bt-f" + loseSide).classList.add("ko");
     SFX.victory();
     App.confetti(130);
     const youWon = bt.mode === "cpu" && winSide === 1;
-    if (bt.mode === "cpu") App.addXp(youWon ? 18 : 6, youWon ? "バトルに かった！" : "よく たたかった！");
-    else App.addXp(14, "バトル けっしょう！");
     App.speak(`${W.k.name}の かち！ ${youWon ? "おめでとう！" : ""}`);
+    ups.forEach(([k, r], i) => setTimeout(() => Sim.announceLevelUp(k, r), 1600 + i * 400));
   }
 
   /* ============================================================
@@ -398,6 +548,7 @@
           <div class="btn-row"><button class="btn" id="qz-re">もういちど</button><button class="btn ghost" id="qz-menu">メニューへ</button></div>
         </div>`;
       App.addXp(bonus);
+      if (qz.score >= 8) Sim.giveRandomItem("クイズの ごほうび");
     }
     SFX.victory(); App.confetti(120);
     $("qz-re").addEventListener("click", () => { SFX.tap(); startQuizRound(qz.mode); });
@@ -504,6 +655,7 @@
         <div class="btn-row"><button class="btn" id="rq-re">もういちど</button><button class="btn ghost" id="rq-home">ホームへ</button></div>
       </div>`;
     App.addXp(bonus);
+    if (rq.score >= 6) Sim.giveRandomItem("なきごえクイズの ごほうび");
     SFX.victory(); App.confetti(120);
     $("rq-re").addEventListener("click", () => { SFX.tap(); openRoarQuiz(); });
     $("rq-home").addEventListener("click", () => { SFX.tap(); App.back(); });
@@ -585,6 +737,7 @@
         if (mem.matched.size === 8) {
           setTimeout(() => {
             SFX.victory(); App.confetti(120); App.addXp(14, "めくってクリア！");
+            setTimeout(() => Sim.giveRandomItem("めくっての ごほうび", { candy: 1 }), 1500);
             renderMemory();
           }, 350);
         } else setTimeout(renderMemory, 250);
@@ -743,6 +896,7 @@
     SFX.victory();
     if (isBest) App.confetti(130);
     App.addXp(Math.min(30, Math.max(3, score)) + (isBest ? 10 : 0), "かいじゅうたたき おわり！");
+    if (score >= 25) setTimeout(() => Sim.giveRandomItem("たたきの ごほうび"), 1500);
     App.speak(isBest ? `おしまい！ ${score}てん！ しんきろく おめでとう！` : `おしまい！ ${score}てん！`);
     $("whack-body").innerHTML = `
       <div class="result-panel">
@@ -781,10 +935,12 @@
 
   function startPuzzle(k, n) {
     const pieces = Array.from({ length: n * n }, (_, i) => ({ correct: i, cur: i }));
-    for (let i = pieces.length - 1; i > 0; i--) {
-      const j = rnd(i + 1);
-      [pieces[i].cur, pieces[j].cur] = [pieces[j].cur, pieces[i].cur];
-    }
+    do {
+      for (let i = pieces.length - 1; i > 0; i--) {
+        const j = rnd(i + 1);
+        [pieces[i].cur, pieces[j].cur] = [pieces[j].cur, pieces[i].cur];
+      }
+    } while (pieces.every(p => p.correct === p.cur));
     pz = { k, n, pieces, sel: null, moves: 0, t0: Date.now(), done: false };
     renderPuzzle();
   }
@@ -802,9 +958,8 @@
       <div class="pz-board" style="--n:${n}">
         ${placed.map((p, i) => {
           const row = Math.floor(p.correct / n), col = p.correct % n;
-          return `<div class="pz-cell ${p.correct === p.cur ? "ok" : ""} ${pz.sel === i ? "sel" : ""}" data-i="${i}"
-            style="background-image:url('images/${k.id}-1.jpg');background-position:${col * step}% ${row * step}%">
-            <span class="num">${p.correct + 1}</span></div>`;
+          return `<div class="pz-cell ${pz.sel === i ? "sel" : ""}" data-i="${i}"
+            style="background-image:url('images/${k.id}-1.jpg');background-position:${col * step}% ${row * step}%"></div>`;
         }).join("")}
       </div>
       ${done ? `<div class="result-panel">
@@ -834,6 +989,7 @@
         pz.done = true;
         SFX.victory(); App.confetti(120);
         App.addXp(pz.n === 2 ? 8 : pz.n === 3 ? 14 : 22, "パズル かんせい！");
+        if (pz.n >= 3) setTimeout(() => Sim.giveRandomItem("パズルの ごほうび", { candy: 1 }), 1500);
         App.speak(`やったね！ ${pz.k.name} かんせい！`);
       }
     }

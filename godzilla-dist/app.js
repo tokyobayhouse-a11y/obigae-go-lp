@@ -354,7 +354,7 @@
     return r >= 1 ? `とうきょうタワーの ${r.toFixed(1)}ばい` : `とうきょうタワーの ${Math.round(r * 100)}%`;
   }
 
-  function renderDetail() {
+  function renderDetail(quiet) {
     const k = KAIJU_DATA[detailIdx];
     const rar = RARITY_INFO[k.rarity];
     document.getElementById("detail-counter").textContent = `${detailIdx + 1} / ${KAIJU_DATA.length}`;
@@ -367,8 +367,9 @@
     }
 
     let relatedHtml = "";
-    if (k.relatedIds && k.relatedIds.length) {
-      const items = k.relatedIds.map(rid => {
+    const relIds = (k.relatedIds || []).filter(rid => KAIJU_DATA.some(x => x.id === rid));
+    if (relIds.length) {
+      const items = relIds.map(rid => {
         const r = KAIJU_DATA.find(x => x.id === rid);
         if (!r) return "";
         return `<button class="rel-item" data-kid="${r.id}"><img src="images/${r.id}-1.jpg" alt="${r.name}" loading="lazy" onerror="this.style.display='none'"><span>${r.name}</span></button>`;
@@ -411,12 +412,14 @@
         <div class="fact wide fun"><div class="fact-label">${icon("bulb")} まめちしき</div><div class="fact-value">${k.funFact}</div></div>
       </div>
       ${photos.length ? `<div class="dt-sec-title">${icon("photo")} もっと しゃしん</div><div class="extra-imgs">${photos.join("")}</div>` : ""}
+      ${window.Sim ? Sim.growHTML(k) : ""}
       ${relatedHtml}
       <div class="swipe-tip">← よこに スワイプで つぎのかいじゅう →</div>
     `;
 
     const body = document.getElementById("detail-body");
     body.scrollTop = 0;
+    if (window.Sim) Sim.bindGrow(k, () => { const y = body.scrollTop; renderDetail(true); body.scrollTop = y; });
 
     body.querySelector("#speak-btn").addEventListener("click", () => {
       window.SFX && SFX.tap();
@@ -452,8 +455,7 @@
       b.addEventListener("click", () => { window.SFX && SFX.tap(); openDetailById(b.dataset.kid); });
     });
 
-    own(k.id, "view");
-    setTimeout(() => {
+    if (!quiet) setTimeout(() => {
       if (document.getElementById("screen-detail").classList.contains("active")) {
         const btn = body.querySelector("#speak-btn");
         btn && btn.classList.add("playing");

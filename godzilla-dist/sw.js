@@ -1,6 +1,6 @@
 // ゴジラずかん v20 - Service Worker
 // コード類はプリキャッシュ、画像は初回取得時にランタイムキャッシュ(不変なのでcache-first)
-const CACHE = "godzilla-zukan-v20";
+const CACHE = "godzilla-zukan-v21";
 const IMG_CACHE = "godzilla-zukan-img-v1";
 const ASSETS = [
   "./",
@@ -12,6 +12,7 @@ const ASSETS = [
   "./sfx.js",
   "./bgm.js",
   "./roar.js",
+  "./sim.js",
   "./games.js",
   "./extras.js",
   "./manifest.json",

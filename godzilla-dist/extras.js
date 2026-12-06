@@ -133,6 +133,8 @@
     btn.disabled = true;
     $("gacha-side").textContent = `のこり${gachaLeft()}`;
     $("gacha-body").querySelector(".gacha-pips").innerHTML = gachaPips();
+    const left = gachaLeft();
+    $("gacha-body").querySelector(".gacha-note").textContent = left > 0 ? `きょうは あと ${left}かい ひけるよ！` : "きょうの ぶんは おしまい！ また あした！";
 
     setTimeout(() => {
       if (!$("g-card")) { gachaBusy = false; return; } // 画面を離れた
@@ -149,10 +151,11 @@
         : res.starUp
           ? `<span class="g-tag-dup">★アップ！ いまは ★${App.stars(k.id)}</span>`
           : `<span class="g-tag-dup">もってた！ +XP</span>`;
+      if (!res.isNew) Sim.addItem("candy", 1);
       $("g-result").innerHTML = `
         <div class="rn">${k.name}</div>
         <div class="rt">${rar.label}・${k.title}</div>
-        ${tag}`;
+        ${tag}${res.isNew ? "" : `<span class="g-tag-dup">けいけんアメ +1</span>`}`;
       App.speak(`${rar.label}！ ${k.name}！`);
 
       // めくれたカードをタップで詳細へ
