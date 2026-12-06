@@ -667,7 +667,23 @@
   }
 
   /* ================= 初期化 ================= */
+  // リセット用リンク: ?reset=cards で カード・ガチャ・かいじゅうレベルを さいしょから
+  function checkReset() {
+    const q = new URLSearchParams(location.search);
+    if (q.get("reset") !== "cards") return;
+    history.replaceState(null, "", location.pathname);
+    if (!confirm("カードを ぜんぶ けして、さいしょから はじめる？")) return;
+    try {
+      localStorage.setItem(COLL_KEY, "{}");
+      localStorage.removeItem(OLD_STAMP_KEY);
+      localStorage.removeItem("godzilla_zukan_gacha_v20");
+      localStorage.removeItem("godzilla_zukan_kaiju_lv_v21");
+    } catch {}
+    setTimeout(() => toast("カードを リセットしたよ！ ガチャから はじめよう"), 600);
+  }
+
   function init() {
+    checkReset();
     injectIcons();
     document.querySelectorAll(".back-btn span").forEach(sp => { sp.innerHTML = icon("back"); });
     document.getElementById("bgm-btn").innerHTML =
