@@ -149,7 +149,7 @@
       const tag = res.isNew
         ? `<span class="g-tag-new">NEW! はじめての カード！</span>`
         : res.starUp
-          ? `<span class="g-tag-dup">★アップ！ いまは ★${App.stars(k.id)}</span>`
+          ? `<span class="g-tag-dup">おなじ カード！</span>`
           : `<span class="g-tag-dup">もってた！ +XP</span>`;
       if (!res.isNew) Sim.addItem("candy", 1);
       $("g-result").innerHTML = `

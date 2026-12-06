@@ -48,7 +48,7 @@
       return;
     }
     const list = owned.map((k, i) => ({ k, i, lv: lvOf(k) })).sort((a, b) => b.lv - a.lv || a.i - b.i);
-    const RC = { L: "r-legend", UR: "r-ultra", SR: "r-super", R: "r-rare" };
+    const RC = { L: "r-legend", UR: "r-ultra", SR: "r-super", R: "r-rare", N: "r-normal" };
     $("battle-body").innerHTML = `
       <div class="msg-box" style="min-height:48px">${who}</div>
       <div class="gallery">

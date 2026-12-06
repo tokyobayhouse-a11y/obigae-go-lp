@@ -1229,3 +1229,10 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .zc.locked.r-legend { --rc1: #a8893a; --rc2: #4a2c05; }
 .zc.locked .zc-rar { background: var(--rl); opacity: 0.75; }
 .ver-tag { text-align: center; margin-top: 14px; font-size: 11px; color: rgba(201,210,224,0.45); }
+/* ---- ★1 ふつう(みどり) ---- */
+.zc.r-normal { --rc1: #6fcf7a; --rc2: #1d4d24; --rl: #2f8a3c; }
+.zc.locked.r-normal { --rc1: #4a7a50; --rc2: #13301a; }
+.k-card.r-normal::before { background: linear-gradient(160deg, #6fcf7a, rgba(111, 207, 122, 0.25)); }
+.tab.r-N:not(.active) { background: linear-gradient(180deg, #6fcf7a, #1d4d24); }
+.zc-rar { color: #ffe27a; letter-spacing: 0.04em; font-size: 12px; }
+.dt-rar { color: #fff; }

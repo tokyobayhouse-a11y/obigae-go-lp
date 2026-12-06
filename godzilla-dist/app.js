@@ -121,7 +121,9 @@
     saveProf(p);
     const after = levelInfo(p.xp).lv;
     if (label) toast(`${icon("star", "")} <span class="gold">+${n} XP</span> ${label}`);
-    if (after > before) setTimeout(() => showLevelUp(after), label ? 900 : 100);
+    // ガチャの カードを みている あいだは レベルアップを あとで だす
+    const onGacha = document.getElementById("screen-gacha").classList.contains("active");
+    if (after > before) setTimeout(() => showLevelUp(after), onGacha ? 3200 : label ? 900 : 100);
     renderProf();
   }
   function showLevelUp(lv) {
@@ -181,7 +183,7 @@
       saveColl(coll);
       res = { isNew: false, starUp };
       if (starUp) {
-        toast(`${icon("star")} <span class="gold">★アップ！</span> ${k ? k.name : ""} ★${e.s}`);
+        toast(`${icon("star")} <span class="gold">おなじ カード！</span> ${k ? k.name : ""}`);
         addXp(6);
       } else if (via === "gacha") {
         addXp(4);
@@ -283,7 +285,7 @@
           </div>
           <div class="tc-foot">
             <span class="k-rar">${rar.label}</span>
-            ${st > 0 && !locked ? `<span class="k-stars">${"★".repeat(st)}</span>` : `<span class="tc-year">${k.year}</span>`}
+            <span class="tc-year">${k.year}</span>
           </div>
         </div>
         ${holo ? `<div class="tc-holo"></div>` : ""}
@@ -332,11 +334,11 @@
       case "godzilla": return KAIJU_DATA.filter(k => k.type === "godzilla");
       case "kaiju": return KAIJU_DATA.filter(k => k.type === "kaiju");
       case "owned": return KAIJU_DATA.filter(k => isOwned(k.id));
-      case "R": case "SR": case "UR": case "L": return KAIJU_DATA.filter(k => k.rarity === zukanFilter);
+      case "N": case "R": case "SR": case "UR": case "L": return KAIJU_DATA.filter(k => k.rarity === zukanFilter);
       default: return KAIJU_DATA;
     }
   }
-  const RAR_SHORT = { L: "レジェンド", UR: "ウルトラレア", SR: "スーパーレア", R: "レア" };
+  const RAR_SHORT = { L: "★★★★★", UR: "★★★★", SR: "★★★", R: "★★", N: "★" };
   function zcHTML(k, i) {
     const owned = isOwned(k.id);
     const rar = RARITY_INFO[k.rarity];
@@ -353,7 +355,6 @@
         <img class="zc-img" src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy">
         <div class="zc-shade"></div>
         <span class="zc-rar">${RAR_SHORT[k.rarity]}</span>
-        ${st ? `<span class="zc-stars">${"★".repeat(st)}</span>` : ""}
         ${lv > 1 ? `<span class="zc-lv">Lv.${lv}</span>` : ""}
         <div class="zc-name">${k.name}</div>
         <div class="zc-no">No.${no}</div>
@@ -467,7 +468,7 @@
 
     const body = document.getElementById("detail-body");
     body.innerHTML = `
-      <span class="dt-rar" style="--rl:${{ L: "#e08a0c", UR: "#7a2fe0", SR: "#1f6fe0", R: "#e0191f" }[k.rarity]}">${rar.label}</span>
+      <span class="dt-rar" style="--rl:${{ L: "#e08a0c", UR: "#7a2fe0", SR: "#1f6fe0", R: "#e0191f", N: "#3f8a4a" }[k.rarity]}">${rar.label}</span>
       <button class="dt-photo" data-full="${Media.img(k.id, 1)}"><img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}" decoding="async"></button>
       <div class="dt-play">
         <button class="act-btn" id="speak-btn">${icon("sound")} よんでもらう</button>
