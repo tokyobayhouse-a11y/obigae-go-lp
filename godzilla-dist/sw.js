@@ -1,7 +1,7 @@
-// ゴジラずかん v22 - Service Worker
+// ゴジラずかん v30 - Service Worker
 // ページとコードはネット優先(更新が1回目で届く)、画像は保存優先
-const CACHE = "godzilla-zukan-v22";
-const IMG_CACHE = "godzilla-zukan-img-v1";
+const CACHE = "godzilla-zukan-v30";
+const IMG_CACHE = "godzilla-zukan-img-v30";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,10 @@ const ASSETS = [
   "./sim.js",
   "./games.js",
   "./extras.js",
+  "./media.js",
+  "./media-manifest.js",
+  "./assets/ui/bg.jpg",
+  "./assets/ui/logo.png",
   "./manifest.json",
   "./sounds/godzilla-theme.m4a",
   "./sounds/godzilla-roar.m4a"
@@ -38,7 +42,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  const isImage = url.pathname.includes("/images/") || url.pathname.includes("/icons/");
+  const isImage = url.pathname.includes("/assets/") || url.pathname.includes("/images-old/") || url.pathname.includes("/icons/");
   if (isImage) {
     // 画像は かわらないので 保存したものを さきに
     e.respondWith(

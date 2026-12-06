@@ -24,12 +24,12 @@
   function renderBattleMode() {
     $("battle-side").textContent = "";
     $("battle-body").innerHTML = `
-      <div class="mode-list">
-        <button class="btn" id="bt-cpu">${ic("robot")} コンピューターと たたかう</button>
-        <button class="btn warm" id="bt-2p">${ic("users")} ふたりで たいせん！</button>
+      <div class="home-menu" style="grid-template-columns:1fr">
+        <button class="big-btn red" id="bt-cpu"><span class="bi">${ic("robot")}</span><span class="bt">ひとりで たたかう</span></button>
+        <button class="big-btn blue" id="bt-2p"><span class="bi">${ic("users")}</span><span class="bt">ふたりで たいせん</span></button>
       </div>
-      <div class="mode-note">わざを えらんで こうげき！<br>あいての HP を さきに ゼロに したら かち！<br>たたかうと かいじゅうの レベルが あがって あたらしい わざを おぼえるよ！</div>
-      <div class="dt-sec-title">${ic("gem")} どうぐばこ</div>
+      <div class="parch" style="margin:16px 0">わざを えらんで こうげき！<br>あいての HPを さきに ゼロに したら かち！<br>かつと レベルが あがって あたらしい わざを おぼえるよ。</div>
+      <span class="sec-tag">どうぐばこ</span>
       <div class="item-chips">${Sim.itemChipsHTML(false)}</div>`;
     $("bt-cpu").addEventListener("click", () => { SFX.tap(); bt.mode = "cpu"; bt.phase = "pick1"; renderBattlePick(); });
     $("bt-2p").addEventListener("click", () => { SFX.tap(); bt.mode = "2p"; bt.phase = "pick1"; renderBattlePick(); });
@@ -37,23 +37,35 @@
 
   function renderBattlePick() {
     const who = bt.phase === "pick1"
-      ? (bt.mode === "2p" ? "プレイヤー1の かいじゅうを えらぼう！" : "じぶんの かいじゅうを えらぼう！")
+      ? (bt.mode === "2p" ? "プレイヤー1の かいじゅうを えらぼう！" : "たたかう かいじゅうを えらぼう！")
       : "プレイヤー2の かいじゅうを えらぼう！";
-    // レベルの たかい じゅんに ならべる
-    const list = KAIJU_DATA.map((k, i) => ({ k, i, lv: lvOf(k) })).sort((a, b) => b.lv - a.lv || a.i - b.i);
+    const owned = KAIJU_DATA.filter(k => App.isOwned(k.id));
+    if (!owned.length) {
+      $("battle-body").innerHTML = `<div class="msg-box">まだ カードが ないよ！<br><span class="sub">ガチャで カードを あてると たたかえるよ</span></div>
+        <button class="btn warm" id="bt-to-gacha" style="width:100%;height:60px;font-size:20px">ガチャへ いく</button>`;
+      $("bt-to-gacha").addEventListener("click", () => { SFX.tap(); App.route("gacha"); });
+      App.speak("まだ カードが ないよ。ガチャで カードを あてると たたかえるよ。");
+      return;
+    }
+    const list = owned.map((k, i) => ({ k, i, lv: lvOf(k) })).sort((a, b) => b.lv - a.lv || a.i - b.i);
+    const RC = { L: "r-legend", UR: "r-ultra", SR: "r-super", R: "r-rare" };
     $("battle-body").innerHTML = `
-      <div class="bt-vs-label">${who}</div>
-      <div class="bt-pick-grid">
-        ${list.map(({ k, lv }) => `
-          <button class="bt-pick" data-kid="${k.id}">
-            <span class="bt-pick-lv">Lv.${lv}</span>
-            <img src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
-            <span class="n">${k.name}</span>
-            <span class="p">HP${Sim.battleHp(k, lv)}・わざ${Sim.movesFor(k, lv).length}こ</span>
+      <div class="msg-box" style="min-height:48px">${who}</div>
+      <div class="gallery">
+        ${list.map(({ k, lv }, n) => `
+          <button class="zc ${RC[k.rarity]}" data-kid="${k.id}" style="animation-delay:${n % 12 * 0.03}s">
+            <div class="zc-in">
+              <img class="zc-img" src="${Media.img(k.id, 1)}" alt="" loading="lazy">
+              <div class="zc-shade"></div>
+              <span class="zc-rar">HP ${Sim.battleHp(k, lv)}</span>
+              <span class="zc-lv">Lv.${lv}</span>
+              <div class="zc-name">${k.name}</div>
+              <div class="zc-no">わざ ${Sim.movesFor(k, lv).length}こ</div>
+            </div>
           </button>`).join("")}
       </div>`;
     $("battle-body").scrollTop = 0;
-    document.querySelectorAll("#battle-body .bt-pick").forEach(b => {
+    document.querySelectorAll("#battle-body .zc").forEach(b => {
       b.addEventListener("click", () => {
         SFX.tap();
         const k = KAIJU_DATA.find(x => x.id === b.dataset.kid);
@@ -62,9 +74,8 @@
           if (bt.mode === "2p") { bt.phase = "pick2"; renderBattlePick(); }
           else {
             let e; do { e = KAIJU_DATA[rnd(KAIJU_DATA.length)]; } while (e.id === k.id);
-            // あいての レベルは じぶん ±1
             const elv = Math.max(1, Math.min(Sim.MAX_LV, bt.f1.lv + rnd(3) - 1));
-            bt.f2 = mkFighter(e, "コンピューター", elv);
+            bt.f2 = mkFighter(e, "あいて", elv);
             startFight();
           }
         } else {
@@ -106,36 +117,31 @@
     return t.join("");
   }
 
-  function fighterHTML(f, side) {
+  function plateHTML(f, side) {
     return `
-      <div class="bt-fighter" id="bt-f${side}">
-        <img class="bt-face" src="images/${f.k.id}-1.jpg" alt="${f.k.name}" onerror="this.style.display='none'">
-        <div class="bt-name">${f.k.name}</div>
-        <div class="bt-owner">${f.owner}・<b class="bt-lv">Lv.${f.lv}</b></div>
-        <div class="hp-wrap">
-          <div class="hp-bar"><div class="hp-fill ${hpClass(f)}" id="bt-hp${side}" style="width:${f.hp / f.max * 100}%"></div></div>
-          <div class="hp-num" id="bt-hpn${side}">${f.hp} / ${f.max}</div>
-        </div>
+      <div class="hp-plate p${side}">
+        <span class="nm">${f.k.name}</span>
+        <div class="hpn"><span class="lvt">Lv.${f.lv}</span><span>HP <b id="bt-hpn${side}">${f.hp}</b>/${f.max}</span></div>
+        <div class="hp-bar"><div class="hp-fill ${hpClass(f)}" id="bt-hp${side}" style="width:${f.hp / f.max * 100}%"></div></div>
         <div class="st-tags" id="bt-st${side}">${statusTags(f)}</div>
       </div>`;
   }
-
+  const MV_COLOR = { attack: "red", special: "blue", charge: "gold", guard: "steel", roar: "purple", heal: "green", ultra: "red" };
   function movesHTML(cur) {
     if (bt.showItems) {
       const items = Sim.ITEM_ORDER.filter(key => Sim.ITEMS[key].battle).map(key => {
         const it = Sim.ITEMS[key], n = Sim.itemCount(key);
-        return `<button class="mv-btn it" data-item="${key}" ${n ? "" : "disabled"}><span class="mv-ic">${ic(it.ic)}</span><span><span class="mv-name">${it.name} ×${n}</span><span class="mv-desc">${it.desc}</span></span></button>`;
+        return `<button class="mv2 green" data-item="${key}" ${n ? "" : "disabled"}>${ic(it.ic)}<span>${it.name}<small>のこり ${n}こ</small></span></button>`;
       }).join("");
-      return `<div class="bt-moves">${items}<button class="btn ghost" id="bt-items-back">わざに もどる</button></div>`;
+      return `<div class="mv-grid">${items}<button class="mv2 steel" id="bt-items-back"><span>わざに もどる</span></button></div>`;
     }
     const moves = Sim.movesFor(cur.k, cur.lv).map(m => {
       const off = (m.id === "charge" && cur.charge) || (m.once && cur.used[m.id]) || (m.id === "heal" && cur.hp >= cur.max);
-      return `<button class="mv-btn ${m.cls}" data-mv="${m.id}" ${off ? "disabled" : ""}><span class="mv-ic">${ic(m.ic)}</span><span><span class="mv-name">${m.name}</span><span class="mv-desc">${m.once && cur.used[m.id] ? "もう つかった" : m.desc}</span></span></button>`;
+      const color = m.id === "ultra" ? "gold" : MV_COLOR[m.id] || "blue";
+      return `<button class="mv2 ${color} ${m.name.length > 6 ? "long" : ""}" data-mv="${m.id}" ${off ? "disabled" : ""}>${ic(m.ic)}<span>${m.name}<small>${m.once && cur.used[m.id] ? "もう つかった" : m.desc}</small></span></button>`;
     }).join("");
-    const itemBtn = bt.mode === "cpu"
-      ? `<button class="mv-btn it" id="bt-items"><span class="mv-ic">${ic("gem")}</span><span><span class="mv-name">どうぐを つかう</span><span class="mv-desc">かいふくのみ・パワーのもと など</span></span></button>`
-      : "";
-    return `<div class="bt-moves">${moves}${itemBtn}</div>`;
+    const itemBtn = bt.mode === "cpu" ? `<button class="mv2 green" id="bt-items">${ic("gem")}<span>どうぐ<small>かいふく など</small></span></button>` : "";
+    return `<div class="mv-grid">${moves}${itemBtn}</div>`;
   }
 
   function renderArena(logText, logSub, resultHtml) {
@@ -144,23 +150,22 @@
     const over = bt.phase === "over";
     $("battle-side").textContent = "";
     $("battle-body").innerHTML = `
-      ${over ? "" : `<div class="bt-turn-tag">${cur.owner}（${cur.k.name}）の ターン</div>`}
-      <div class="bt-stage" id="bt-stage">
-        <div class="bt-row">
-          ${fighterHTML(bt.f1, 1)}
-          <div class="bt-vs">VS</div>
-          ${fighterHTML(bt.f2, 2)}
-        </div>
-        <div class="bt-log" id="bt-log">${logText || ""}${logSub ? `<div class="sub">${logSub}</div>` : ""}</div>
+      <div class="bt2-top">${plateHTML(bt.f1, 1)}<span class="vs-mark">VS</span>${plateHTML(bt.f2, 2)}</div>
+      <div class="arena" id="bt-stage">
+        <div class="arena-bg"></div>
+        <div class="ftr f1" id="bt-f1"><img src="${Media.img(bt.f1.k.id, 1)}" alt=""></div>
+        <div class="ftr f2" id="bt-f2"><img src="${Media.img(bt.f2.k.id, 1)}" alt=""></div>
+        <div class="beam" id="bt-beam"></div>
       </div>
+      ${over ? "" : `<span class="turn-tag">${cur.owner}の ターン</span>`}
+      <div class="msg-box" id="bt-log">${logText || ""}${logSub ? `<div class="sub">${logSub}</div>` : ""}</div>
       <div id="bt-controls">
         ${over ? `
           ${resultHtml || ""}
-          <div class="btn-row">
-            <button class="btn" id="bt-again">${ic("zap")} もういちど</button>
-            <button class="btn ghost" id="bt-change">かえる</button>
-          </div>` : isHuman ? movesHTML(cur) : `
-          <div class="mode-note">コンピューターが かんがえちゅう…</div>`}
+          <div class="mv-grid">
+            <button class="mv2 red" id="bt-again">${ic("zap")}<span>もういちど</span></button>
+            <button class="mv2 steel" id="bt-change"><span>かいじゅうを かえる</span></button>
+          </div>` : isHuman ? movesHTML(cur) : `<div class="msg-box" style="min-height:40px;font-size:14px">あいてが かんがえちゅう…</div>`}
       </div>`;
     if (bt.f1.charge) $("bt-f1").classList.add("charge");
     if (bt.f2.charge) $("bt-f2").classList.add("charge");
@@ -192,7 +197,7 @@
     const fill = $("bt-hp" + side);
     if (fill) { fill.style.width = (f.hp / f.max * 100) + "%"; fill.className = "hp-fill " + hpClass(f); }
     const n = $("bt-hpn" + side);
-    if (n) n.textContent = `${f.hp} / ${f.max}`;
+    if (n) n.textContent = f.hp;
     const st = $("bt-st" + side);
     if (st) st.innerHTML = statusTags(f);
   }
@@ -203,13 +208,26 @@
   }
 
   function floatDmg(side, text, cls) {
-    const f = $("bt-f" + side);
-    if (!f) return;
+    const st = $("bt-stage");
+    if (!st) return;
     const d = document.createElement("div");
-    d.className = "dmg-float " + (cls || "");
+    const c = cls === "heal" ? "heal" : (cls === "miss" || cls === "gold") ? "miss" : "";
+    d.className = `burst s${side} ${c}`;
     d.textContent = text;
-    f.appendChild(d);
-    setTimeout(() => d.remove(), 900);
+    st.appendChild(d);
+    setTimeout(() => d.remove(), 950);
+  }
+  // こうげきの えんしゅつ: とびかかる / ひっさつは ビーム
+  const BEAM_COLORS = { godzilla: "#4fd3ff" };
+  function attackFx(side, sp, k) {
+    const f = $("bt-f" + side);
+    if (f) { f.classList.add("lunge"); setTimeout(() => f.classList.remove("lunge"), 380); }
+    if (!sp) return;
+    const b = $("bt-beam");
+    if (!b) return;
+    b.style.setProperty("--bc", BEAM_COLORS[k.type] || "#ffb020");
+    b.className = "beam go" + side;
+    setTimeout(() => { b.className = "beam"; }, 720);
   }
 
   function lockControls() {
@@ -314,6 +332,7 @@
       setTimeout(() => window.BGM && BGM.unduck(), 1800);
     }
     if (mv === "ultra") $("bt-stage").classList.add("ultra-flash");
+    setTimeout(() => attackFx(atkSide, isSp, A.k), isSp ? 350 : 120);
 
     setTimeout(() => {
       if (!$("bt-stage")) return; // 画面を離れた
@@ -488,7 +507,7 @@
       <div class="q-prog">${qz.dots.map((d, i) => `<div class="q-dot ${d === true ? "ok" : d === false ? "ng" : i === qz.num ? "now" : ""}"></div>`).join("")}</div>
       ${qz.mode === "2p" ? `<div class="q-turn">プレイヤー${qz.num % 2 + 1}の ばん！</div>` : ""}
       <div class="q-question">これ だーれだ？</div>
-      <div class="q-img-wrap"><img id="qz-img" class="zm${qz.zoom}" style="transform-origin:${ox}% ${oy}%" src="images/${correct.id}-1.jpg" alt="?"></div>
+      <div class="q-img-wrap"><img id="qz-img" class="zm${qz.zoom}" style="transform-origin:${ox}% ${oy}%" src="${Media.img(correct.id, 1)}" alt="?"></div>
       <button class="hint-btn" id="qz-hint">${ic("bulb")} ヒント（ちょっと ひく）</button>
       <div class="q-opts" style="${qz.diff === "hard" ? "grid-template-columns:1fr 1fr;" : ""}">
         ${options.map(o => `<button class="q-opt" data-id="${o.id}">${o.name}</button>`).join("")}
@@ -620,7 +639,7 @@
       <div class="q-opts">
         ${rq.cur.options.map(o => `
           <button class="q-opt q-opt-img" data-id="${o.id}">
-            <img src="images/${o.id}-1.jpg" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.img(o.id, 1)}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
             <span>${o.name}</span>
           </button>`).join("")}
       </div>
@@ -713,7 +732,7 @@
             <div class="mem-card ${open ? "open" : ""} ${got ? "got" : ""}" data-i="${i}">
               <div class="mem-in">
                 <div class="mem-f">${ic("gem")}</div>
-                <div class="mem-b"><img src="images/${c.k.id}-1.jpg" alt="" loading="lazy"></div>
+                <div class="mem-b"><img src="${Media.img(c.k.id, 1)}" alt="" loading="lazy"></div>
               </div>
             </div>`;
         }).join("")}
@@ -782,7 +801,7 @@
         <div class="wh-rules">
           <div class="wh-rule">${ic("hammer")} かいじゅうを タップ <b>+1てん</b></div>
           <div class="wh-rule">${ic("flame")} 3れんぞくで コンボ <b>+2てん</b></div>
-          <div class="wh-rule no"><img src="images/minilla-1.jpg" alt="ミニラ"> ミニラは たたいちゃダメ <b>-2てん</b></div>
+          <div class="wh-rule no"><img src="${Media.img("minilla", 1)}" alt="ミニラ"> ミニラは たたいちゃダメ <b>-2てん</b></div>
         </div>
         ${best > 0 ? `<div class="wh-best">さいこうきろく ${best}てん</div>` : ""}
         <button class="btn warm" id="wh-start">${ic("hammer")} スタート！</button>
@@ -850,7 +869,7 @@
       : (() => { let k; do { k = KAIJU_DATA[rnd(KAIJU_DATA.length)]; } while (k.id === "minilla"); return k; })();
     const pop = $("wh-pop-" + h);
     if (pop) {
-      pop.innerHTML = `<img src="images/${wh.k.id}-1.jpg" alt="" draggable="false">`;
+      pop.innerHTML = `<img src="${Media.img(wh.k.id, 1)}" alt="" draggable="false">`;
       pop.classList.add("up");
       pop.classList.toggle("minilla", isMinilla);
     }
@@ -927,17 +946,19 @@
   const PZ_POOL = ["showa-kingkong", "showa-mothra", "showa-ghidorah", "heisei-biollante", "heisei-mothra", "heisei-ghidorah", "heisei-spacegodzilla", "mothra", "king-ghidorah", "biollante", "kingkong", "ebirah", "manda", "jet-jaguar", "rodan", "godzilla-vs-kong"];
 
   function openPuzzle() {
+    $("puzzle-side").textContent = "";
     $("puzzle-body").innerHTML = `
-      <div class="q-question">どの レベルで あそぶ？</div>
-      <div class="pz-levels">
-        <button class="btn" data-n="2">かんたん（4ピース）</button>
-        <button class="btn" data-n="3">ふつう（9ピース）</button>
-        <button class="btn warm" data-n="4">むずかしい（16ピース）</button>
+      <div class="msg-box">どの むずかしさで あそぶ？</div>
+      <div class="home-menu" style="grid-template-columns:1fr">
+        <button class="big-btn blue" data-n="2"><span class="bt">かんたん 4ピース</span></button>
+        <button class="big-btn purple" data-n="3"><span class="bt">ふつう 9ピース</span></button>
+        <button class="big-btn red" data-n="4"><span class="bt">むずかしい 16ピース</span></button>
       </div>`;
     document.querySelectorAll("#puzzle-body [data-n]").forEach(b => {
       b.addEventListener("click", () => {
         SFX.tap();
-        const pool = KAIJU_DATA.filter(k => PZ_POOL.includes(k.id));
+        const owned = KAIJU_DATA.filter(k => App.isOwned(k.id));
+        const pool = owned.length >= 3 ? owned : KAIJU_DATA.filter(k => PZ_POOL.includes(k.id));
         startPuzzle(pool[rnd(pool.length)], parseInt(b.dataset.n));
       });
     });
@@ -945,66 +966,99 @@
   }
 
   function startPuzzle(k, n) {
-    const pieces = Array.from({ length: n * n }, (_, i) => ({ correct: i, cur: i }));
-    do {
-      for (let i = pieces.length - 1; i > 0; i--) {
-        const j = rnd(i + 1);
-        [pieces[i].cur, pieces[j].cur] = [pieces[j].cur, pieces[i].cur];
-      }
-    } while (pieces.every(p => p.correct === p.cur));
-    pz = { k, n, pieces, sel: null, moves: 0, t0: Date.now(), done: false };
-    renderPuzzle();
+    const order = shuffle(Array.from({ length: n * n }, (_, i) => i));
+    pz = { k, n, order, placed: {}, moves: 0, t0: Date.now(), done: false, sel: null, src: Media.img(k.id, 1), ratio: 1 };
+    const im = new Image();
+    im.onload = () => { pz.ratio = Math.max(1, Math.min(1.6, im.naturalWidth / im.naturalHeight)); renderPuzzle(); };
+    im.onerror = () => renderPuzzle();
+    im.src = pz.src;
+  }
+
+  function pieceStyle(idx) {
+    const n = pz.n, step = n > 1 ? 100 / (n - 1) : 0;
+    const row = Math.floor(idx / n), col = idx % n;
+    return `background-image:url('${pz.src}');background-size:${n * 100}% ${n * 100}%;background-position:${col * step}% ${row * step}%`;
   }
 
   function renderPuzzle() {
-    const { k, n, pieces } = pz;
-    const done = pieces.every(p => p.correct === p.cur);
-    const sec = Math.floor((Date.now() - pz.t0) / 1000);
-    const placed = new Array(n * n);
-    pieces.forEach(p => { placed[p.cur] = p; });
-    const step = n > 1 ? 100 / (n - 1) : 0;
+    const { k, n } = pz;
+    const left = pz.order.filter(i => !pz.placed[i]);
+    $("puzzle-side").textContent = `${Object.keys(pz.placed).length} / ${n * n} ピース`;
     $("puzzle-body").innerHTML = `
-      <div class="pz-info"><span>うごかした <b>${pz.moves}</b> かい</span><span>タイム <b>${sec}</b> びょう</span></div>
-      <div class="pz-hint"><img src="images/${k.id}-1.jpg" alt="かんせいず"><span>かんせいず</span></div>
-      <div class="pz-board" style="--n:${n}">
-        ${placed.map((p, i) => {
-          const row = Math.floor(p.correct / n), col = p.correct % n;
-          return `<div class="pz-cell ${pz.sel === i ? "sel" : ""}" data-i="${i}"
-            style="background-image:url('images/${k.id}-1.jpg');background-position:${col * step}% ${row * step}%"></div>`;
-        }).join("")}
+      <div class="pz2-board ${n === 2 ? "ghost" : ""}" id="pz-board" style="--n:${n};--ghost:url('${pz.src}');--ar:${pz.ratio}">
+        ${Array.from({ length: n * n }, (_, i) => pz.placed[i]
+          ? `<div class="pz2-slot filled" data-slot="${i}" style="${pieceStyle(i)}"></div>`
+          : `<div class="pz2-slot" data-slot="${i}"></div>`).join("")}
       </div>
-      ${done ? `<div class="result-panel">
-          <div class="result-title">かんせい！</div>
-          <div class="result-score">${sec}<small> びょう</small></div>
-          <div class="result-xp">+${n === 2 ? 8 : n === 3 ? 14 : 22} XP</div>
-          <button class="btn" id="pz-re">もういちど</button>
-        </div>` : `<div class="pz-help">いれかえたい 2まいを じゅんばんに タップ</div>`}`;
-    document.querySelectorAll("#puzzle-body .pz-cell").forEach(c =>
-      c.addEventListener("click", () => tapPz(parseInt(c.dataset.i))));
+      ${pz.done ? `<div class="msg-box"><b>かんせい！ ${k.name}</b><span class="sub">${Math.floor((Date.now() - pz.t0) / 1000)}びょう で できたよ</span></div>
+        <div class="mv-grid"><button class="mv2 red wide" id="pz-re"><span style="text-align:center">もういちど</span></button></div>`
+      : `<div class="pz2-hint"><img src="${pz.src}" alt=""><span>ピースを ゆびで ひっぱって<br>ただしい ばしょに おこう！<br><small>ひだりが おてほん</small></span></div>
+         <div class="pz2-tray" style="--n:${n};--ar:${pz.ratio}">${left.map(i => `<div class="pz2-piece" data-p="${i}" style="${pieceStyle(i)}"></div>`).join("")}</div>`}`;
     const re = $("pz-re");
     if (re) re.addEventListener("click", () => { SFX.tap(); openPuzzle(); });
+    document.querySelectorAll("#puzzle-body .pz2-piece").forEach(el => bindPiece(el));
+    document.querySelectorAll("#puzzle-body .pz2-slot:not(.filled)").forEach(sl =>
+      sl.addEventListener("click", () => { if (pz.sel !== null) tryPlace(pz.sel, parseInt(sl.dataset.slot)); }));
   }
 
-  function tapPz(i) {
-    if (pz.done) return;
-    SFX.tap();
-    if (pz.sel === null) pz.sel = i;
-    else if (pz.sel === i) pz.sel = null;
-    else {
-      const a = pz.pieces.find(p => p.cur === i);
-      const b = pz.pieces.find(p => p.cur === pz.sel);
-      [a.cur, b.cur] = [b.cur, a.cur];
-      pz.sel = null;
-      pz.moves++;
-      if (pz.pieces.every(p => p.correct === p.cur)) {
+  function tryPlace(p, slot) {
+    pz.moves++;
+    if (p === slot) {
+      pz.placed[p] = true; pz.sel = null;
+      SFX.good ? SFX.good() : SFX.tap();
+      if (Object.keys(pz.placed).length === pz.n * pz.n) {
         pz.done = true;
-        SFX.victory(); App.confetti(120);
+        SFX.victory(); App.confetti(140);
         App.addXp(pz.n === 2 ? 8 : pz.n === 3 ? 14 : 22, "パズル かんせい！");
         if (pz.n >= 3) setTimeout(() => Sim.giveRandomItem("パズルの ごほうび", { candy: 1 }), 1500);
         App.speak(`やったね！ ${pz.k.name} かんせい！`);
       }
+      renderPuzzle();
+      return true;
     }
-    renderPuzzle();
+    SFX.miss();
+    const sl = document.querySelector(`#pz-board [data-slot="${slot}"]`);
+    if (sl) { sl.classList.add("nope"); setTimeout(() => sl.classList.remove("nope"), 400); }
+    return false;
+  }
+
+  function bindPiece(el) {
+    const p = parseInt(el.dataset.p);
+    el.addEventListener("pointerdown", e => {
+      if (pz.done) return;
+      e.preventDefault();
+      const board = $("pz-board");
+      const cell = board.getBoundingClientRect().width / pz.n;
+      const ghost = el.cloneNode();
+      ghost.className = "pz2-piece dragging";
+      ghost.style.width = cell + "px"; ghost.style.height = (cell / pz.ratio) + "px";
+      document.body.appendChild(ghost);
+      el.classList.add("lifted");
+      const move = ev => { ghost.style.left = (ev.clientX - cell / 2) + "px"; ghost.style.top = (ev.clientY - cell / pz.ratio / 2) + "px"; };
+      move(e);
+      SFX.tap();
+      let moved = false;
+      const sx = e.clientX, sy = e.clientY;
+      const onMove = ev => { if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 6) moved = true; move(ev); };
+      const onUp = ev => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        ghost.remove();
+        el.classList.remove("lifted");
+        if (!moved) { // タップで えらぶ → ばしょを タップ でも おける
+          pz.sel = pz.sel === p ? null : p;
+          document.querySelectorAll("#puzzle-body .pz2-piece").forEach(x => x.classList.toggle("sel", parseInt(x.dataset.p) === pz.sel));
+          return;
+        }
+        const under = document.elementFromPoint(ev.clientX, ev.clientY);
+        const slot = under && under.closest && under.closest(".pz2-slot:not(.filled)");
+        if (slot) tryPlace(p, parseInt(slot.dataset.slot));
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
   }
 
   /* ================= 公開 ================= */

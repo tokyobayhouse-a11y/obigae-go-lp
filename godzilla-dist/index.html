@@ -6,251 +6,199 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ゴジラずかん">
-  <meta name="theme-color" content="#070a12">
+  <meta name="theme-color" content="#05070d">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <title>ゴジラずかん</title>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
   <div class="app-bg"></div>
 
   <!-- ============ ホーム ============ -->
   <div id="screen-home" class="screen active">
-    <header class="hd">
-      <div class="icon-btn" style="visibility:hidden"></div>
-      <h1 class="hd-title grad">ゴジラずかん</h1>
-      <button class="icon-btn on" id="bgm-btn" aria-label="BGM"></button>
-    </header>
-    <div class="screen-body">
-      <div id="home-prof"></div>
+    <div class="home-top">
+      <button class="yomi-btn" id="home-yomi" aria-label="よみあげ">よみあげ</button>
+      <button class="bgm-btn on" id="bgm-btn" aria-label="BGM"></button>
+    </div>
+    <div class="screen-body home-body">
+      <h1 class="logo"><img src="assets/ui/logo.png" alt="ゴジラずかん" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-text',textContent:'ゴジラずかん'}))"></h1>
       <div id="home-hero-wrap"></div>
-
-      <div class="sec-label">あつめる</div>
-      <div class="menu-grid">
-        <button class="tile tile-big" data-target="zukan">
-          <span class="tile-ic" data-icon="book"></span>
-          <span class="tile-tx">
-            <span class="tile-name">ずかん</span>
-            <span class="tile-sub" id="zukan-tile-sub">51たいの かいじゅう</span>
-          </span>
-        </button>
-        <button class="tile tile-big goldy" data-target="gacha">
-          <span class="badge-new">NEW!</span>
-          <span class="tile-ic" data-icon="sparkles"></span>
-          <span class="tile-tx">
-            <span class="tile-name">カードガチャ</span>
-            <span class="tile-sub" id="gacha-tile-sub">1にち 3かい ひける！</span>
-          </span>
-        </button>
+      <div id="home-prof"></div>
+      <div class="home-menu">
+        <button class="big-btn red" data-target="zukan"><span class="bi" data-icon="book"></span><span class="bt">ずかん</span></button>
+        <button class="big-btn purple" data-target="gacha"><span class="bi gacha-orb"></span><span class="bt">ガチャ</span><span class="bsub" id="gacha-tile-sub">カードガチャ 1日3回</span></button>
+        <button class="big-btn red" data-target="battle"><span class="bi" data-icon="swords"></span><span class="bt">バトル</span></button>
+        <button class="big-btn blue" data-target="play"><span class="bi" data-icon="pad"></span><span class="bt">あそぶ</span></button>
       </div>
-
-      <div class="sec-label">あそぶ</div>
-      <div class="menu-grid">
-        <button class="tile warm" data-target="battle">
-          <span class="badge-new">NEW!</span>
-          <span class="tile-ic" data-icon="zap"></span>
-          <span class="tile-tx"><span class="tile-name">バトル</span><span class="tile-sub">わざを えらんで たたかえ</span></span>
-        </button>
-        <button class="tile" data-target="quiz">
-          <span class="tile-ic" data-icon="quiz"></span>
-          <span class="tile-tx"><span class="tile-name">クイズ</span><span class="tile-sub">これ だーれだ？</span></span>
-        </button>
-        <button class="tile" data-target="roarquiz">
-          <span class="tile-ic" data-icon="sound"></span>
-          <span class="tile-tx"><span class="tile-name">なきごえクイズ</span><span class="tile-sub">こえで あてよう</span></span>
-        </button>
-        <button class="tile" data-target="memory">
-          <span class="tile-ic" data-icon="cards"></span>
-          <span class="tile-tx"><span class="tile-name">めくって</span><span class="tile-sub">ペアを さがそう</span></span>
-        </button>
-        <button class="tile warm" data-target="whack">
-          <span class="tile-ic" data-icon="hammer"></span>
-          <span class="tile-tx"><span class="tile-name">かいじゅうたたき</span><span class="tile-sub">30びょう しょうぶ</span></span>
-        </button>
-        <button class="tile" data-target="puzzle">
-          <span class="tile-ic" data-icon="puzzle"></span>
-          <span class="tile-tx"><span class="tile-name">パズル</span><span class="tile-sub">ばらばらを なおそう</span></span>
-        </button>
-      </div>
-
-      <div class="sec-label">しらべる</div>
-      <div class="menu-grid">
-        <button class="tile" data-target="timeline">
-          <span class="tile-ic" data-icon="clock"></span>
-          <span class="tile-tx"><span class="tile-name">ねんぴょう</span><span class="tile-sub">70ねんの れきし</span></span>
-        </button>
-        <button class="tile" data-target="family">
-          <span class="tile-ic" data-icon="users"></span>
-          <span class="tile-tx"><span class="tile-name">かんけい</span><span class="tile-sub">なかま と ライバル</span></span>
-        </button>
-        <button class="tile" data-target="ranking">
-          <span class="tile-ic" data-icon="trophy"></span>
-          <span class="tile-tx"><span class="tile-name">ランキング</span><span class="tile-sub">だれが いちばん？</span></span>
-        </button>
-        <button class="tile" data-target="compare">
-          <span class="tile-ic" data-icon="ruler"></span>
-          <span class="tile-tx"><span class="tile-name">サイズくらべ</span><span class="tile-sub">とうきょうタワーと</span></span>
-        </button>
-      </div>
-      <div class="empty-note" style="padding:18px 0 4px">ゴジラずかん v20</div>
     </div>
   </div>
 
-  <!-- ============ ずかん ============ -->
+  <div id="screen-play" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>あそぶ</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="play-side"></div>
+    <div class="screen-body">
+      <div class="play-grid">
+        <button class="play-btn red" data-target="quiz"><span class="pi" data-icon="quiz"></span><b>アップクイズ</b><small>これ だーれだ？</small></button>
+        <button class="play-btn blue" data-target="roarquiz"><span class="pi" data-icon="sound"></span><b>なきごえクイズ</b><small>こえで あてよう</small></button>
+        <button class="play-btn purple" data-target="memory"><span class="pi" data-icon="cards"></span><b>めくって</b><small>ペアを さがそう</small></button>
+        <button class="play-btn red" data-target="whack"><span class="pi" data-icon="hammer"></span><b>かいじゅうたたき</b><small>30びょう しょうぶ</small></button>
+        <button class="play-btn blue" data-target="puzzle"><span class="pi" data-icon="puzzle"></span><b>パズル</b><small>ばらばらを なおそう</small></button>
+        <button class="play-btn gold" data-target="ranking"><span class="pi" data-icon="trophy"></span><b>ランキング</b><small>だれが いちばん？</small></button>
+        <button class="play-btn steel" data-target="timeline"><span class="pi" data-icon="clock"></span><b>ねんぴょう</b><small>70ねんの れきし</small></button>
+        <button class="play-btn steel" data-target="family"><span class="pi" data-icon="users"></span><b>かんけい</b><small>なかまと ライバル</small></button>
+        <button class="play-btn steel wide" data-target="compare"><span class="pi" data-icon="ruler"></span><b>サイズくらべ</b><small>とうきょうタワーと くらべよう</small></button>
+      </div>
+    </div>
+  </div>
+
   <div id="screen-zukan" class="screen">
     <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">ずかん</h2>
-      <div class="hd-side" id="zukan-count"></div>
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>ずかん</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
     </header>
-    <div class="chips" id="zukan-chips">
-      <button class="chip active" data-filter="all">ぜんぶ</button>
-      <button class="chip" data-filter="godzilla">ゴジラ</button>
-      <button class="chip" data-filter="kaiju">かいじゅう</button>
-      <button class="chip" data-filter="owned">あつめた</button>
-      <button class="chip" data-filter="legend">レジェンド</button>
+    <div class="hd-side" id="zukan-side"></div>
+    <div class="sub-bar"><div class="coll-plate" id="zukan-coll"></div></div>
+    <div class="tabs" id="zukan-chips">
+      <button class="tab active" data-filter="all">すべて</button>
+      <button class="tab" data-filter="godzilla">ゴジラ</button>
+      <button class="tab" data-filter="kaiju">かいじゅう</button>
+      <button class="tab" data-filter="owned">もってる</button>
+      <button class="tab legend" data-filter="legend">レジェンド</button>
     </div>
-    <div class="screen-body">
-      <div class="gallery" id="gallery"></div>
-    </div>
+    <div class="screen-body"><div class="gallery" id="gallery"></div></div>
   </div>
-
-  <!-- ============ 詳細 ============ -->
   <div id="screen-detail" class="screen">
     <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title" id="detail-title"></h2>
-      <div class="hd-side" id="detail-counter"></div>
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span><span id="detail-title"></span></span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
     </header>
+    <div class="hd-side" id="detail-side"></div>
     <div class="screen-body" id="detail-body"></div>
+  </div>
+  <div id="screen-gacha" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>ガチャ</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="gacha-side"></div>
+    <div class="screen-body" id="gacha-body"></div>
+  </div>
+  <div id="screen-battle" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>バトル</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="battle-side"></div>
+    <div class="screen-body" id="battle-body"></div>
+  </div>
+  <div id="screen-quiz" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>アップクイズ</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="quiz-side"></div>
+    <div class="screen-body" id="quiz-body"></div>
+  </div>
+  <div id="screen-roarquiz" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span class="long">なきごえクイズ</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="roarquiz-side"></div>
+    <div class="screen-body" id="roarquiz-body"></div>
+  </div>
+  <div id="screen-memory" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>めくって</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="memory-side"></div>
+    <div class="screen-body" id="memory-body"></div>
+  </div>
+  <div id="screen-whack" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span class="long">かいじゅうたたき</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="whack-side"></div>
+    <div class="screen-body" id="whack-body"></div>
+  </div>
+  <div id="screen-puzzle" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>パズル</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="puzzle-side"></div>
+    <div class="screen-body" id="puzzle-body"></div>
+  </div>
+  <div id="screen-timeline" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>ねんぴょう</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="timeline-side"></div>
+    <div class="screen-body" id="timeline-body"></div>
+  </div>
+  <div id="screen-family" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>かんけい</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="family-side"></div>
+    <div class="screen-body" id="family-body"></div>
+  </div>
+  <div id="screen-ranking" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span>ランキング</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="ranking-side"></div>
+    <div class="tabs" id="rank-chips"></div>
+    <div class="screen-body" id="ranking-body"></div>
+  </div>
+  <div id="screen-compare" class="screen">
+    <header class="hd">
+      <button class="back-btn" aria-label="もどる"><span></span></button>
+      <h2 class="banner"><span class="long">サイズくらべ</span></h2>
+      <button class="yomi-btn" aria-label="よみあげ">よみあげ</button>
+    </header>
+    <div class="hd-side" id="compare-side"></div>
+    <div class="screen-body" id="compare-body"></div>
   </div>
 
   <!-- ============ 全画面ビューア ============ -->
   <div id="screen-fullimg" class="screen fullimg-screen">
     <img id="fullimg-img" alt="">
-    <button class="icon-btn fullimg-close" id="fullimg-close" data-icon="close" aria-label="とじる"></button>
+    <button class="back-btn fullimg-close" id="fullimg-close" aria-label="とじる"><span></span></button>
   </div>
 
-  <!-- ============ ガチャ ============ -->
-  <div id="screen-gacha" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">カードガチャ</h2>
-      <div class="hd-side" id="gacha-side"></div>
-    </header>
-    <div class="screen-body" id="gacha-body"></div>
-  </div>
-
-  <!-- ============ バトル ============ -->
-  <div id="screen-battle" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">かいじゅうバトル</h2>
-      <div class="hd-side" id="battle-side"></div>
-    </header>
-    <div class="screen-body" id="battle-body"></div>
-  </div>
-
-  <!-- ============ アップクイズ ============ -->
-  <div id="screen-quiz" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">アップクイズ</h2>
-      <div class="hd-side" id="quiz-side"></div>
-    </header>
-    <div class="screen-body" id="quiz-body"></div>
-  </div>
-
-  <!-- ============ なきごえクイズ ============ -->
-  <div id="screen-roarquiz" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">なきごえクイズ</h2>
-      <div class="hd-side" id="roarquiz-side"></div>
-    </header>
-    <div class="screen-body" id="roarquiz-body"></div>
-  </div>
-
-  <!-- ============ めくってあわせ ============ -->
-  <div id="screen-memory" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">めくってあわせ</h2>
-      <div class="hd-side" id="memory-side"></div>
-    </header>
-    <div class="screen-body" id="memory-body"></div>
-  </div>
-
-  <!-- ============ かいじゅうたたき ============ -->
-  <div id="screen-whack" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">かいじゅうたたき</h2>
-      <div class="hd-side"></div>
-    </header>
-    <div class="screen-body" id="whack-body"></div>
-  </div>
-
-  <!-- ============ パズル ============ -->
-  <div id="screen-puzzle" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">ジグソーパズル</h2>
-      <div class="hd-side"></div>
-    </header>
-    <div class="screen-body" id="puzzle-body"></div>
-  </div>
-
-  <!-- ============ ねんぴょう ============ -->
-  <div id="screen-timeline" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">ねんぴょう</h2>
-      <div class="hd-side"></div>
-    </header>
-    <div class="screen-body" id="timeline-body"></div>
-  </div>
-
-  <!-- ============ かんけい ============ -->
-  <div id="screen-family" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">かんけいマップ</h2>
-      <div class="hd-side"></div>
-    </header>
-    <div class="screen-body" id="family-body"></div>
-  </div>
-
-  <!-- ============ ランキング ============ -->
-  <div id="screen-ranking" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">ランキング</h2>
-      <div class="hd-side"></div>
-    </header>
-    <div class="chips" id="rank-chips"></div>
-    <div class="screen-body" id="ranking-body"></div>
-  </div>
-
-  <!-- ============ サイズくらべ ============ -->
-  <div id="screen-compare" class="screen">
-    <header class="hd">
-      <button class="icon-btn back-btn" data-icon="back" aria-label="もどる"></button>
-      <h2 class="hd-title">サイズくらべ</h2>
-      <div class="hd-side"></div>
-    </header>
-    <div class="screen-body" id="compare-body"></div>
-  </div>
-
-  <script src="data.js?v=22"></script>
-  <script src="data-stats.js?v=22"></script>
-  <script src="sfx.js?v=22"></script>
-  <script src="roar.js?v=22"></script>
-  <script src="bgm.js?v=22"></script>
-  <script src="sim.js?v=22"></script>
-  <script src="app.js?v=22"></script>
-  <script src="games.js?v=22"></script>
-  <script src="extras.js?v=22"></script>
+  <script src="data.js?v=30"></script>
+  <script src="data-stats.js?v=30"></script>
+  <script src="media-manifest.js?v=30"></script>
+  <script src="media.js?v=30"></script>
+  <script src="sfx.js?v=30"></script>
+  <script src="roar.js?v=30"></script>
+  <script src="bgm.js?v=30"></script>
+  <script src="sim.js?v=30"></script>
+  <script src="app.js?v=30"></script>
+  <script src="games.js?v=30"></script>
+  <script src="extras.js?v=30"></script>
 </body>
 </html>

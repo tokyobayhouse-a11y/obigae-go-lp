@@ -163,7 +163,7 @@
     ov.className = "lvup-overlay";
     ov.innerHTML = `
       <div class="lvup-box">
-        <img class="lvup-face" src="images/${k.id}-1.jpg" alt="">
+        <img class="lvup-face" src="${Media.img(k.id, 1)}" alt="">
         <div class="lvup-label">${k.name}</div>
         <div class="lvup-num">Lv.${r.after}</div>
         ${r.newMoves.length ? `<div class="lvup-title">あたらしい わざ<br><b>${r.newMoves.join("・")}</b><br>を おぼえた！</div>` : `<div class="lvup-title">つよく なった！</div>`}

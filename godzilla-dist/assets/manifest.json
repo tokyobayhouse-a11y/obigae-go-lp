@@ -1,0 +1,1221 @@
+{
+ "showa-1954": {
+  "images": [
+   {
+    "file": "images/showa-1954-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/7d/G54_Blockade_02.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_%281954_film%29/Gallery"
+   },
+   {
+    "file": "images/showa-1954-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/c8/G54_Blockade_01.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_%281954_film%29/Gallery"
+   },
+   {
+    "file": "images/showa-1954-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/39/G54_Godzilla_emerges_at_Hachiman_02.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_%281954_film%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/showa-1954.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/80/Godzilla_%2750s_standard_roar.ogg"
+  },
+  "notes": ""
+ },
+ "showa-kingkong": {
+  "images": [
+   {
+    "file": "images/showa-kingkong-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/43/KKVG_-_Godzilla_and_Helicopter.jpg",
+    "page": "https://wikizilla.org/wiki/King_Kong_vs._Godzilla/Gallery"
+   },
+   {
+    "file": "images/showa-kingkong-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/1e/KKVG_-_Godzilla_Close_Up.jpg",
+    "page": "https://wikizilla.org/wiki/King_Kong_vs._Godzilla/Gallery"
+   },
+   {
+    "file": "images/showa-kingkong-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/50/King_Kong_vs._Godzilla_-_37_-_Pose.png",
+    "page": "https://wikizilla.org/wiki/King_Kong_vs._Godzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/showa-kingkong.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b8/Godzilla_1962-1975_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(5体で共用)"
+ },
+ "showa-mothra": {
+  "images": [
+   {
+    "file": "images/showa-mothra-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/10/MVG_-_Godzilla.jpg",
+    "page": "https://wikizilla.org/wiki/Mothra_vs._Godzilla/Gallery"
+   },
+   {
+    "file": "images/showa-mothra-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/7f/MVG_-_Godzilla_On_the_Rampage.jpg",
+    "page": "https://wikizilla.org/wiki/Mothra_vs._Godzilla/Gallery"
+   },
+   {
+    "file": "images/showa-mothra-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3d/MVG_-_Godzilla_and_Mothra.jpg",
+    "page": "https://wikizilla.org/wiki/Mothra_vs._Godzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/showa-mothra.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b8/Godzilla_1962-1975_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(5体で共用)"
+ },
+ "showa-ghidorah": {
+  "images": [
+   {
+    "file": "images/showa-ghidorah-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/ec/GT3HM_-_Godzilla_Emerges.jpg",
+    "page": "https://wikizilla.org/wiki/Ghidorah%2C_the_Three-Headed_Monster/Gallery"
+   },
+   {
+    "file": "images/showa-ghidorah-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/ca/GT3HM_Rodan_and_Godzilla_Guignols.jpeg",
+    "page": "https://wikizilla.org/wiki/Ghidorah%2C_the_Three-Headed_Monster/Gallery"
+   },
+   {
+    "file": "images/showa-ghidorah-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/db/GT3HM_-_Godzilla_and_Rodan.jpg",
+    "page": "https://wikizilla.org/wiki/Ghidorah%2C_the_Three-Headed_Monster/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/showa-ghidorah.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b8/Godzilla_1962-1975_SFX.ogg"
+  },
+  "notes": "白黒スチル中心でやや低解像度 / 鳴き声は同時代の共通音源(5体で共用)"
+ },
+ "showa-hedora": {
+  "images": [
+   {
+    "file": "images/showa-hedora-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/60/GVH_-_Godzilla_Holding_Hedorah%27s_Eggs.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Hedorah/Gallery"
+   },
+   {
+    "file": "images/showa-hedora-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/ca/GODZILLA-VS-THE-SMOG-MONSTER.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Hedorah/Gallery"
+   },
+   {
+    "file": "images/showa-hedora-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/8c/GVH_-_Godzilla_Kicks_Hedorah.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Hedorah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/showa-hedora.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b8/Godzilla_1962-1975_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(5体で共用)"
+ },
+ "showa-mechagodzilla": {
+  "images": [
+   {
+    "file": "images/showa-mechagodzilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/ce/TOMG_-_Godzilla.jpg",
+    "page": "https://wikizilla.org/wiki/Terror_of_Mechagodzilla/Gallery"
+   },
+   {
+    "file": "images/showa-mechagodzilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/c5/TOMG_-_Godzilla_vs._MechaGodzilla_and_Titanosaurus.jpg",
+    "page": "https://wikizilla.org/wiki/Terror_of_Mechagodzilla/Gallery"
+   },
+   {
+    "file": "images/showa-mechagodzilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b5/TOMG_-_Godzilla_vs._Titanosaurus.jpg",
+    "page": "https://wikizilla.org/wiki/Terror_of_Mechagodzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/showa-mechagodzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b8/Godzilla_1962-1975_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(5体で共用)"
+ },
+ "heisei-1984": {
+  "images": [
+   {
+    "file": "images/heisei-1984-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/32/Super_X_vs_Godzilla.jpg",
+    "page": "https://wikizilla.org/wiki/The_Return_of_Godzilla/Gallery"
+   },
+   {
+    "file": "images/heisei-1984-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/45/RoG2.png",
+    "page": "https://wikizilla.org/wiki/The_Return_of_Godzilla/Gallery"
+   },
+   {
+    "file": "images/heisei-1984-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/cf/G84_-_Godzilla_finds_a_train.jpg",
+    "page": "https://wikizilla.org/wiki/The_Return_of_Godzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/heisei-1984.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fd/Godzilla_1984-1991_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(3体で共用)"
+ },
+ "heisei-biollante": {
+  "images": [
+   {
+    "file": "images/heisei-biollante-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/83/GVB_-_Godzilla_On_the_Rampage.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Biollante/Gallery"
+   },
+   {
+    "file": "images/heisei-biollante-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/9b/GodzillavsBiollante_Still04.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Biollante/Gallery"
+   },
+   {
+    "file": "images/heisei-biollante-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/cd/GVB_-_Godzilla_the_dentist.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Biollante/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/heisei-biollante.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fd/Godzilla_1984-1991_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(3体で共用)"
+ },
+ "heisei-ghidorah": {
+  "images": [
+   {
+    "file": "images/heisei-ghidorah-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/17/GVKG_-_Godzilla_Confronts_Mecha-King_Ghidorah.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._King_Ghidorah/Gallery"
+   },
+   {
+    "file": "images/heisei-ghidorah-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/e2/GvKG_91_021.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._King_Ghidorah/Gallery"
+   },
+   {
+    "file": "images/heisei-ghidorah-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/89/GvKG_BioGojira_07.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._King_Ghidorah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/heisei-ghidorah.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fd/Godzilla_1984-1991_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(3体で共用)"
+ },
+ "heisei-mothra": {
+  "images": [
+   {
+    "file": "images/heisei-mothra-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/94/Batogoji_0001.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mothra/Gallery"
+   },
+   {
+    "file": "images/heisei-mothra-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b2/Fxck8PFaYAEZE9j.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mothra/Gallery"
+   },
+   {
+    "file": "images/heisei-mothra-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/f4/182145274_206191567758584_5269794116604132024_n.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mothra/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/heisei-mothra.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/85/Godzilla_1992-1995_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(3体で共用)"
+ },
+ "heisei-mechagodzilla": {
+  "images": [
+   {
+    "file": "images/heisei-mechagodzilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/4e/GVMG2_radogoji_07.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mechagodzilla_II/Gallery"
+   },
+   {
+    "file": "images/heisei-mechagodzilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/9c/GVMG2_-_Godzilla_vs._Super_MechaGodzilla.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mechagodzilla_II/Gallery"
+   },
+   {
+    "file": "images/heisei-mechagodzilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/ee/GVMG93_-_Spiral_Heat_Ray_3.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mechagodzilla_II/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/heisei-mechagodzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/85/Godzilla_1992-1995_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(3体で共用)"
+ },
+ "heisei-spacegodzilla": {
+  "images": [
+   {
+    "file": "images/heisei-spacegodzilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/a0/GVSG_-_Godzilla_Attacks_Fukuoka_Tower.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._SpaceGodzilla/Gallery"
+   },
+   {
+    "file": "images/heisei-spacegodzilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/e3/GVSG_-_Spiral_Heat_Ray_2.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._SpaceGodzilla/Gallery"
+   },
+   {
+    "file": "images/heisei-spacegodzilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/55/SvSG_-_4_-_Gojira_Apuairusu.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._SpaceGodzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/heisei-spacegodzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/85/Godzilla_1992-1995_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(3体で共用)"
+ },
+ "burning-godzilla": {
+  "images": [
+   {
+    "file": "images/burning-godzilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/2a/GVD_-_Godzilla_On_the_Rampage.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Destoroyah/Gallery"
+   },
+   {
+    "file": "images/burning-godzilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/37/GVD_-_Godzilla_vs._Aggregate_Destroyahs.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Destoroyah/Gallery"
+   },
+   {
+    "file": "images/burning-godzilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/f1/GVD_-_Spiral_Heat_Ray_15.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Destoroyah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/burning-godzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/35/Burning_Godzilla_SFX.ogg"
+  },
+  "notes": ""
+ },
+ "hollywood-1998": {
+  "images": [
+   {
+    "file": "images/hollywood-1998-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/0d/Godzilla_1998_-_Godzilla_Meets_Broderick.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_%281998_film%29/Gallery"
+   },
+   {
+    "file": "images/hollywood-1998-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/8c/Godzilla_1998_-_Godzilla_Walks_Down_The_Street.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_%281998_film%29/Gallery"
+   },
+   {
+    "file": "images/hollywood-1998-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/6b/GODZILLA_1998.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_%281998_film%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/hollywood-1998.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/44/Zilla_Roars.ogg"
+  },
+  "notes": "ギャラリーにグッズ写真が多く映画スチルから厳選。鳴き声はZilla_Roarsの冒頭 / 鳴き声は同時代の共通音源(2体で共用)"
+ },
+ "millennium-2000": {
+  "images": [
+   {
+    "file": "images/millennium-2000-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/f7/Godzillareborn04.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_2000%3A_Millennium/Gallery"
+   },
+   {
+    "file": "images/millennium-2000-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b3/G2k117.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_2000%3A_Millennium/Gallery"
+   },
+   {
+    "file": "images/millennium-2000-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/a4/Godzilla_2000_boat_chewing.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_2000%3A_Millennium/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/millennium-2000.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/6b/Godzilla_1999-2004_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(2体で共用)"
+ },
+ "final-wars": {
+  "images": [
+   {
+    "file": "images/final-wars-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/8b/GFW_Roar_2004.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_Final_Wars/Gallery"
+   },
+   {
+    "file": "images/final-wars-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b3/GFW_-_Godzilla%27s_searching_for_Kamacuras.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_Final_Wars/Gallery"
+   },
+   {
+    "file": "images/final-wars-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/9f/GFW_-_Roar_For_Warn.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_Final_Wars/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/final-wars.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/6b/Godzilla_1999-2004_SFX.ogg"
+  },
+  "notes": "鳴き声は同時代の共通音源(2体で共用)"
+ },
+ "zilla": {
+  "images": [
+   {
+    "file": "images/zilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/9b/Godzilla_Final_Wars_-_2-2_Zilla.png",
+    "page": "https://wikizilla.org/wiki/Zilla/Gallery"
+   },
+   {
+    "file": "images/zilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/c4/Zilla_Brightened.jpg",
+    "page": "https://wikizilla.org/wiki/Zilla/Gallery"
+   },
+   {
+    "file": "images/zilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3a/Zilla_avoid_blast.jpeg",
+    "page": "https://wikizilla.org/wiki/Zilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/zilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/44/Zilla_Roars.ogg"
+  },
+  "notes": "鳴き声はZilla_Roarsの後半区間(1998年版とは別区間) / 鳴き声は同時代の共通音源(2体で共用)"
+ },
+ "hollywood-2014": {
+  "images": [
+   {
+    "file": "images/hollywood-2014-1.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/9/9a/Full_Godzilla_2014_side.jpg/revision/latest?cb=20140502235929",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28MonsterVerse%29/Gallery"
+   },
+   {
+    "file": "images/hollywood-2014-2.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/6/67/Godzilla_2014_Bleeds.jpg/revision/latest?cb=20140510161802",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28MonsterVerse%29/Gallery"
+   },
+   {
+    "file": "images/hollywood-2014-3.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/1/11/Godzilla2014-500.jpg/revision/latest?cb=20150531190632",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28MonsterVerse%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/hollywood-2014.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/9f/Godzilla_2014_Roar.ogg"
+  },
+  "notes": ""
+ },
+ "shin-godzilla": {
+  "images": [
+   {
+    "file": "images/shin-godzilla-1.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/0/02/Shin_Godzilla.png/revision/latest?cb=20160812180631",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28Shin_Godzilla%29/Gallery"
+   },
+   {
+    "file": "images/shin-godzilla-2.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/6/60/Shin_Gojira_-_Trailer_1_-_00006.png/revision/latest?cb=20170401054008",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28Shin_Godzilla%29/Gallery"
+   },
+   {
+    "file": "images/shin-godzilla-3.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/f/f9/Shin_Gojira_-_Trailer_2_-_00018.png/revision/latest?cb=20170401013700",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28Shin_Godzilla%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/shin-godzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/55/Shin_Godzilla_4th_Form_roar.ogg"
+  },
+  "notes": ""
+ },
+ "godzilla-earth": {
+  "images": [
+   {
+    "file": "images/godzilla-earth-1.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/d/d2/Godzilla_Planet_of_the_Monsters_-_Godzilla_Earth_render_-_00004.jpg/revision/latest?cb=20180312211240",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_Earth/Gallery"
+   },
+   {
+    "file": "images/godzilla-earth-2.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/e/e3/Godzilla_Planet_of_the_Monsters_-_Character_trailer_-_00034.png/revision/latest?cb=20171219212426",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_Earth/Gallery"
+   },
+   {
+    "file": "images/godzilla-earth-3.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/e/ed/Godzilla_The_Planet_Eater_-_Trailer_1_-_00030.png/revision/latest?cb=20181010203136",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_Earth/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/godzilla-earth.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/5c/Godzilla_Earth_Roar.mp3"
+  },
+  "notes": ""
+ },
+ "king-of-monsters": {
+  "images": [
+   {
+    "file": "images/king-of-monsters-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/1e/KOTM_-_Godzilla_Side.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla%3A_King_of_the_Monsters/Gallery"
+   },
+   {
+    "file": "images/king-of-monsters-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/96/GKOTM_-_Godzilla_vs._King_Ghidorah.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla%3A_King_of_the_Monsters/Gallery"
+   },
+   {
+    "file": "images/king-of-monsters-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/4c/Kotm_-_1954_roar.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla%3A_King_of_the_Monsters/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/king-of-monsters.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/2e/Godzilla_2019_roar.wav"
+  },
+  "notes": ""
+ },
+ "godzilla-vs-kong": {
+  "images": [
+   {
+    "file": "images/godzilla-vs-kong-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/8d/GvK_-_Godzilla_walking_up_to_MG.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Kong/Gallery"
+   },
+   {
+    "file": "images/godzilla-vs-kong-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/0e/GVK_-_Godzilla_Before_Engaging_Beam_Lock.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Kong/Gallery"
+   },
+   {
+    "file": "images/godzilla-vs-kong-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3d/GVK_-_Godzilla_Roaring_Before_Charging.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Kong/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/godzilla-vs-kong.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/1a/Godzilla_2021_SFX_2_Better.ogg"
+  },
+  "notes": ""
+ },
+ "godzilla-minus-one": {
+  "images": [
+   {
+    "file": "images/godzilla-minus-one-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/03/G-1.0_-_Leaning_Down_To_Noriko.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_Minus_One/Gallery"
+   },
+   {
+    "file": "images/godzilla-minus-one-2.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/2/21/Godzilla_Minus_One_-_Godzilla_walking_away_from_the_ruined_Nippon_Theater.jpg/revision/latest?cb=20260929015744",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28Minus_One%29/Gallery"
+   },
+   {
+    "file": "images/godzilla-minus-one-3.jpg",
+    "source": "https://static.wikia.nocookie.net/godzilla/images/c/c4/Godzilla_Minus_One_-_Godzilla%27s_furious_roar_after_being_mortally_wounded_by_decompression_strategy_2.jpg/revision/latest?cb=20261112161045",
+    "page": "https://wikizilla.org/wiki/fandom%3AGodzilla_%28Minus_One%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/godzilla-minus-one.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b3/Godzilla_Minus_One_Roar.mp3"
+  },
+  "notes": ""
+ },
+ "mothra": {
+  "images": [
+   {
+    "file": "images/mothra-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/a3/Mothra51.JPG",
+    "page": "https://wikizilla.org/wiki/Mothra_%281961_film%29/Gallery"
+   },
+   {
+    "file": "images/mothra-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/55/Mothra_over_NKC_2.png",
+    "page": "https://wikizilla.org/wiki/Mothra_%281961_film%29/Gallery"
+   },
+   {
+    "file": "images/mothra-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/27/Mothra40.JPG",
+    "page": "https://wikizilla.org/wiki/Mothra_%281961_film%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/mothra.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/36/Mothra_%281961%29_Roar_01.ogg"
+  },
+  "notes": ""
+ },
+ "king-ghidorah": {
+  "images": [
+   {
+    "file": "images/king-ghidorah-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/f8/GT3HM_King_Ghidorah_64.jpeg",
+    "page": "https://wikizilla.org/wiki/King_Ghidorah/Gallery"
+   },
+   {
+    "file": "images/king-ghidorah-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/bf/IOAM_-_King_Ghidorah_Regaining_Consciousness.png",
+    "page": "https://wikizilla.org/wiki/King_Ghidorah/Gallery"
+   },
+   {
+    "file": "images/king-ghidorah-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/86/RoM3_King_Ghidorah.jpg",
+    "page": "https://wikizilla.org/wiki/King_Ghidorah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/king-ghidorah.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fd/King_Ghidorah_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "mechagodzilla": {
+  "images": [
+   {
+    "file": "images/mechagodzilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/14/GVMG74_-_MechaGodzilla.png",
+    "page": "https://wikizilla.org/wiki/Mechagodzilla_%28Showa%29/Gallery"
+   },
+   {
+    "file": "images/mechagodzilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/1d/Mechagodzilla_1974_Mecha_Promo_006.jpg",
+    "page": "https://wikizilla.org/wiki/Mechagodzilla_%28Showa%29/Gallery"
+   },
+   {
+    "file": "images/mechagodzilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/8e/TOMG_-_Mechagodzilla_2_poses.jpg",
+    "page": "https://wikizilla.org/wiki/Mechagodzilla_%28Showa%29/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/mechagodzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fa/MechaGodzilla_Showa_Roar.ogg"
+  },
+  "notes": ""
+ },
+ "rodan": {
+  "images": [
+   {
+    "file": "images/rodan-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/50/Rodan_wakes_up.png",
+    "page": "https://wikizilla.org/wiki/Rodan/Gallery"
+   },
+   {
+    "file": "images/rodan-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/f9/Rodan.JPG",
+    "page": "https://wikizilla.org/wiki/Rodan/Gallery"
+   },
+   {
+    "file": "images/rodan-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/69/Rodan_carries_a_rock.png",
+    "page": "https://wikizilla.org/wiki/Rodan/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/rodan.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/a0/Rodan_%2856%29_Roar.ogg"
+  },
+  "notes": ""
+ },
+ "biollante": {
+  "images": [
+   {
+    "file": "images/biollante-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3b/Gvsb.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Biollante/Gallery"
+   },
+   {
+    "file": "images/biollante-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/ae/G8UagqHXIAYXF9E.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Biollante/Gallery"
+   },
+   {
+    "file": "images/biollante-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/e8/G8UagqPWgAMa3Un.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Biollante/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/biollante.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/d2/Biollante_Roar_Heisei.ogg"
+  },
+  "notes": ""
+ },
+ "destoroyah": {
+  "images": [
+   {
+    "file": "images/destoroyah-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/4d/GvD_Destoroyah_05.jpeg",
+    "page": "https://wikizilla.org/wiki/Destoroyah/Gallery"
+   },
+   {
+    "file": "images/destoroyah-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/71/GVD_-_Burning_Godzilla_vs_Destoroyah_while_he_is_flying.jpg",
+    "page": "https://wikizilla.org/wiki/Destoroyah/Gallery"
+   },
+   {
+    "file": "images/destoroyah-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/76/GvD_Destoroyah_03.jpeg",
+    "page": "https://wikizilla.org/wiki/Destoroyah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/destoroyah.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/a4/Destoroyah_Final_Form_Roar.ogg"
+  },
+  "notes": ""
+ },
+ "space-godzilla": {
+  "images": [
+   {
+    "file": "images/space-godzilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/ad/GVSG_-_SpaceGodzilla_on_Water.jpg",
+    "page": "https://wikizilla.org/wiki/SpaceGodzilla/Gallery"
+   },
+   {
+    "file": "images/space-godzilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fd/Godzilla.jp_-_SpaceGodzilla_%28Extended%29.jpg",
+    "page": "https://wikizilla.org/wiki/SpaceGodzilla/Gallery"
+   },
+   {
+    "file": "images/space-godzilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/52/SpaceGodzilla_Close-Up.jpg",
+    "page": "https://wikizilla.org/wiki/SpaceGodzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/space-godzilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/0e/SpaceGodzilla_Roar_Heisei.ogg"
+  },
+  "notes": ""
+ },
+ "anguirus": {
+  "images": [
+   {
+    "file": "images/anguirus-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/bd/GvG_Anguirus_04.jpeg",
+    "page": "https://wikizilla.org/wiki/Anguirus/Gallery"
+   },
+   {
+    "file": "images/anguirus-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/84/Anguirus_DAM.jpg",
+    "page": "https://wikizilla.org/wiki/Anguirus/Gallery"
+   },
+   {
+    "file": "images/anguirus-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/6a/Godzilla_vs_Anguirus_Castle.jpg",
+    "page": "https://wikizilla.org/wiki/Anguirus/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/anguirus.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/2f/Anguirus_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "gigan": {
+  "images": [
+   {
+    "file": "images/gigan-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/2c/GVM_-_Gigan.jpg",
+    "page": "https://wikizilla.org/wiki/Gigan/Gallery"
+   },
+   {
+    "file": "images/gigan-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/91/GVG_-_Gigan.jpg",
+    "page": "https://wikizilla.org/wiki/Gigan/Gallery"
+   },
+   {
+    "file": "images/gigan-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/28/GVG_-_Gigan_and_King_Ghidorah_in_the_City.jpg",
+    "page": "https://wikizilla.org/wiki/Gigan/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/gigan.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/0c/Showa_Gigan_SFX.ogg"
+  },
+  "notes": "鳴き声の元音源が短い(約1.35秒)"
+ },
+ "hedorah": {
+  "images": [
+   {
+    "file": "images/hedorah-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/a5/GVH_-_Bright_Hedorah.jpg",
+    "page": "https://wikizilla.org/wiki/Hedorah/Gallery"
+   },
+   {
+    "file": "images/hedorah-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/7f/GVH_-_Hedorah_Inhalling_Pollution.jpg",
+    "page": "https://wikizilla.org/wiki/Hedorah/Gallery"
+   },
+   {
+    "file": "images/hedorah-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3e/Hedorah_land.jpg",
+    "page": "https://wikizilla.org/wiki/Hedorah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/hedorah.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/34/Hedorah_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "battra": {
+  "images": [
+   {
+    "file": "images/battra-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/e6/Godzilla_And_Mothra_The_Battle_For_Earth_-_-_5_-_But_Battra_keeps_pushing_on.png",
+    "page": "https://wikizilla.org/wiki/Battra/Gallery"
+   },
+   {
+    "file": "images/battra-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/88/Battra_2.JPG",
+    "page": "https://wikizilla.org/wiki/Battra/Gallery"
+   },
+   {
+    "file": "images/battra-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/b2/Battra_noms_on_godxilla_.jpeg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Mothra/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/battra.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/7b/Battra_Roar_Heisei.ogg"
+  },
+  "notes": "画像はやや低解像度"
+ },
+ "minilla": {
+  "images": [
+   {
+    "file": "images/minilla-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/d9/DAM_-_Minilla_Stands.png",
+    "page": "https://wikizilla.org/wiki/Minilla/Gallery"
+   },
+   {
+    "file": "images/minilla-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3c/DAM_-_Minya_and_Anguirus.jpg",
+    "page": "https://wikizilla.org/wiki/Minilla/Gallery"
+   },
+   {
+    "file": "images/minilla-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/63/SOG_-_Minya%27s_First_Heat_Ray.jpg",
+    "page": "https://wikizilla.org/wiki/Minilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/minilla.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/88/Minilla_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "kamacuras": {
+  "images": [
+   {
+    "file": "images/kamacuras-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/c3/Son_of_Godzilla_2_-_Kamacuras.png",
+    "page": "https://wikizilla.org/wiki/Kamacuras/Gallery"
+   },
+   {
+    "file": "images/kamacuras-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/04/SOG_-_Kamacuras.jpg",
+    "page": "https://wikizilla.org/wiki/Kamacuras/Gallery"
+   },
+   {
+    "file": "images/kamacuras-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/38/All_Monsters_Attack_-_Kamacuras_and_Kamacuras.png",
+    "page": "https://wikizilla.org/wiki/Kamacuras/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/kamacuras.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/ab/Kamacuras_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "kumonga": {
+  "images": [
+   {
+    "file": "images/kumonga-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/29/ShodaiKumo_Spiga.jpg",
+    "page": "https://wikizilla.org/wiki/Kumonga/Gallery"
+   },
+   {
+    "file": "images/kumonga-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/5d/Kumonga_Spiga_ShodaiKumo_Fires_Web_Attack_Beam.png",
+    "page": "https://wikizilla.org/wiki/Kumonga/Gallery"
+   },
+   {
+    "file": "images/kumonga-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/03/KumongaDAM.jpg",
+    "page": "https://wikizilla.org/wiki/Kumonga/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/kumonga.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/ed/Kumonga_Roar_Showa.ogg"
+  },
+  "notes": "鳴き声の元音源が短い(約0.9秒)"
+ },
+ "kingkong": {
+  "images": [
+   {
+    "file": "images/kingkong-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/78/King_Kong_vs._Godzilla_-_38_-_Pose.png",
+    "page": "https://wikizilla.org/wiki/King_Kong/Gallery"
+   },
+   {
+    "file": "images/kingkong-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/5d/King_Kong_vs._Godzilla_-_22_-_KK.png",
+    "page": "https://wikizilla.org/wiki/King_Kong/Gallery"
+   },
+   {
+    "file": "images/kingkong-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/ce/King_Kong_hugging_Godzilla.jpg",
+    "page": "https://wikizilla.org/wiki/King_Kong/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/kingkong.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/ad/Toho_King_Kong_Roar.ogg"
+  },
+  "notes": ""
+ },
+ "jet-jaguar": {
+  "images": [
+   {
+    "file": "images/jet-jaguar-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/9f/GVM_-_Jet_Jaguar_Action_Pose.jpg",
+    "page": "https://wikizilla.org/wiki/Jet_Jaguar/Gallery"
+   },
+   {
+    "file": "images/jet-jaguar-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/8b/GVM_-_Godzilla_and_Jet_Jaguar_Side_by_Side.jpg",
+    "page": "https://wikizilla.org/wiki/Jet_Jaguar/Gallery"
+   },
+   {
+    "file": "images/jet-jaguar-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/ce/Godzilla_vs._Megalon_9_-_Godzilla_and_Jet_Jaguar_Team_Up.png",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Megalon/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/jet-jaguar.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/ee/Jet_Jaguar_Roar_Showa.ogg"
+  },
+  "notes": "鳴き声(音声)の元音源が短い(約1.3秒)"
+ },
+ "ebirah": {
+  "images": [
+   {
+    "file": "images/ebirah-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/da/EHOTD_-_Man_Sees_Godzilla_and_Ebirah_Battle.jpg",
+    "page": "https://wikizilla.org/wiki/Ebirah/Gallery"
+   },
+   {
+    "file": "images/ebirah-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/35/All_Monsters_Attack_-_Ebirah_and_DaisensoGoji_appear_via_stock_footage_5.png",
+    "page": "https://wikizilla.org/wiki/Ebirah/Gallery"
+   },
+   {
+    "file": "images/ebirah-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/49/EHOTD_-_Godzilla_and_Ebirah_Hug_Battle_With_a_Spotlight.jpg",
+    "page": "https://wikizilla.org/wiki/Ebirah/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/ebirah.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fd/Ebirah_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "megalon": {
+  "images": [
+   {
+    "file": "images/megalon-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/26/GVM_-_Megalon_On_the_Battlefield.jpg",
+    "page": "https://wikizilla.org/wiki/Megalon/Gallery"
+   },
+   {
+    "file": "images/megalon-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/27/Godzilla_vs._Megalon_2_-_Megalon.png",
+    "page": "https://wikizilla.org/wiki/Megalon/Gallery"
+   },
+   {
+    "file": "images/megalon-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/38/Megalon09.jpg",
+    "page": "https://wikizilla.org/wiki/Megalon/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/megalon.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/cd/Megalon_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "titanosaurus": {
+  "images": [
+   {
+    "file": "images/titanosaurus-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/c6/TOMG_-_Titanosaurus.jpg",
+    "page": "https://wikizilla.org/wiki/Titanosaurus/Gallery"
+   },
+   {
+    "file": "images/titanosaurus-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/44/Titanosaurus2015January02.jpg",
+    "page": "https://wikizilla.org/wiki/Titanosaurus/Gallery"
+   },
+   {
+    "file": "images/titanosaurus-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/74/MechaGodzilla_Flies_With_Titanosaurus_Around.jpg",
+    "page": "https://wikizilla.org/wiki/Terror_of_Mechagodzilla/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/titanosaurus.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3c/Titanosaurus_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "manda": {
+  "images": [
+   {
+    "file": "images/manda-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/ec/Manda-1.jpg",
+    "page": "https://wikizilla.org/wiki/Manda/Gallery"
+   },
+   {
+    "file": "images/manda-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/5b/SoshingekiManda_wraps_around_the_SoshingekiBridge.jpg",
+    "page": "https://wikizilla.org/wiki/Manda/Gallery"
+   },
+   {
+    "file": "images/manda-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/e3/Manda_wraps_around_a_highway.jpg",
+    "page": "https://wikizilla.org/wiki/Manda/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/manda.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/dd/Manda_Roar_Showa.ogg"
+  },
+  "notes": "鳴き声の元音源が短い(約1.4秒)"
+ },
+ "gabara": {
+  "images": [
+   {
+    "file": "images/gabara-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/16/AMA_-_Gabara.jpg",
+    "page": "https://wikizilla.org/wiki/Gabara/Gallery"
+   },
+   {
+    "file": "images/gabara-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/09/All_Monsters_Attack_-_Gabara_is_angry_now.png",
+    "page": "https://wikizilla.org/wiki/Gabara/Gallery"
+   },
+   {
+    "file": "images/gabara-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/f0/AMA_-_Minilla_vs._Gabara.jpg",
+    "page": "https://wikizilla.org/wiki/All_Monsters_Attack/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/gabara.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/60/Gabara_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "varan": {
+  "images": [
+   {
+    "file": "images/varan-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/2/23/Varan_on_Monsterland_2.png",
+    "page": "https://wikizilla.org/wiki/Varan/Gallery"
+   },
+   {
+    "file": "images/varan-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/43/Flying_varan07.jpg",
+    "page": "https://wikizilla.org/wiki/Varan/Gallery"
+   },
+   {
+    "file": "images/varan-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/1/12/Varan05.jpg",
+    "page": "https://wikizilla.org/wiki/Varan/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/varan.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/6f/Varan%2C_Gorosaurus_and_Baragon_Roar_Showa.ogg"
+  },
+  "notes": ""
+ },
+ "megaguirus": {
+  "images": [
+   {
+    "file": "images/megaguirus-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/d9/GXM_-_Godzilla_vs._Megaguirus.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Megaguirus/Gallery"
+   },
+   {
+    "file": "images/megaguirus-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/5/55/GXM_-_Megaguirus.jpg",
+    "page": "https://wikizilla.org/wiki/Megaguirus/Gallery"
+   },
+   {
+    "file": "images/megaguirus-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/45/GXM_-_Megaguirus_Bites_Godzilla.jpg",
+    "page": "https://wikizilla.org/wiki/Godzilla_vs._Megaguirus/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/megaguirus.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/a/af/Megaguirus_roar_HQ.ogg"
+  },
+  "notes": ""
+ },
+ "frankenstein": {
+  "images": [
+   {
+    "file": "images/frankenstein-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/3/3d/Frankenstein_vs._Baragon.png",
+    "page": "https://wikizilla.org/wiki/Frankenstein/Gallery"
+   },
+   {
+    "file": "images/frankenstein-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/d9/Frankenstein.png",
+    "page": "https://wikizilla.org/wiki/Frankenstein/Gallery"
+   },
+   {
+    "file": "images/frankenstein-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/47/Frankenstein_Conquers_the_World_-_1.jpg",
+    "page": "https://wikizilla.org/wiki/Frankenstein/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/frankenstein.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/9/97/Frankenstein_Roar_Showa.ogg"
+  },
+  "notes": "画像はやや低解像度・2枚目は衣装の宣材写真"
+ },
+ "gorosaurus": {
+  "images": [
+   {
+    "file": "images/gorosaurus-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/b/bb/Gorosaurus_thumb.jpg",
+    "page": "https://wikizilla.org/wiki/Gorosaurus/Gallery"
+   },
+   {
+    "file": "images/gorosaurus-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/6/6b/Kke_king_kong_vs_gorosaurus.jpg",
+    "page": "https://wikizilla.org/wiki/Gorosaurus/Gallery"
+   },
+   {
+    "file": "images/gorosaurus-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/4a/DAM_-_Gorosaurus_Attacks_Paris.jpg",
+    "page": "https://wikizilla.org/wiki/Gorosaurus/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/gorosaurus.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/0b/Gorosaurus_%281967%29_Roar_.ogg"
+  },
+  "notes": ""
+ },
+ "orga": {
+  "images": [
+   {
+    "file": "images/orga-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/ef/Orga.png",
+    "page": "https://wikizilla.org/wiki/Orga/Gallery"
+   },
+   {
+    "file": "images/orga-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/d0/G2K_-_Orga_Phase_I.png",
+    "page": "https://wikizilla.org/wiki/Orga/Gallery"
+   },
+   {
+    "file": "images/orga-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/0/07/Orga_0.jpg",
+    "page": "https://wikizilla.org/wiki/Orga/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/orga.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/f/fc/Orga_Roar_Millennium.ogg"
+  },
+  "notes": ""
+ },
+ "meganulon": {
+  "images": [
+   {
+    "file": "images/meganulon-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/73/Godzilla_vs._Megaguirus_-_Meganula_gets_out_of_the_Meganulon_skin.png",
+    "page": "https://wikizilla.org/wiki/Meganulon/Gallery"
+   },
+   {
+    "file": "images/meganulon-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/4/4e/Godzilla_vs._Megaguirus_-_Meganula_die.png",
+    "page": "https://wikizilla.org/wiki/Meganulon/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/meganulon.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/7/75/Meganulon_Roar_Showa.ogg"
+  },
+  "notes": "画像2枚のみ(3枚目候補は暗く不鮮明で除外)"
+ },
+ "muto": {
+  "images": [
+   {
+    "file": "images/muto-1.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/d/dd/G14_-_Male_MUTO.png",
+    "page": "https://wikizilla.org/wiki/MUTO/Gallery"
+   },
+   {
+    "file": "images/muto-2.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/8/88/G14_-_MUTO_Female.png",
+    "page": "https://wikizilla.org/wiki/MUTO/Gallery"
+   },
+   {
+    "file": "images/muto-3.jpg",
+    "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/c/ca/KOTM_-_MUTO_back.jpg",
+    "page": "https://wikizilla.org/wiki/MUTO/Gallery"
+   }
+  ],
+  "sound": {
+   "file": "sounds/muto.m4a",
+   "source": "https://wikizilla-images.s3.us-east-va.perf.cloud.ovh.us/e/eb/Mael_Mutawh_Rawr.ogg"
+  },
+  "notes": "3枚目は暗めのシーン"
+ }
+}

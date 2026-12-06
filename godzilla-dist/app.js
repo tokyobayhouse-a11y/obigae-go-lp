@@ -33,6 +33,8 @@
     robot: '<rect x="4" y="8" width="16" height="11" rx="3"/><circle cx="9" cy="13.5" r="1.3"/><circle cx="15" cy="13.5" r="1.3"/><path d="M12 8V4M8.5 4h7"/>',
     up: '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
     "bgm-note": '<path d="M9 18V6l11-2.5V15"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="17.4" cy="15" r="2.6"/>',
+    swords: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6M8 16l-4 4M5 21l-2-2"/>',
+    pad: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/>',
     gem: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9.5 3L8 9l4 12M14.5 3L16 9l-4 12"/>'
   };
   function icon(name, cls) {
@@ -212,6 +214,7 @@
 
   const ROUTES = {
     zukan: () => openZukan(),
+    play: () => show("screen-play"),
     gacha: () => window.Extras.openGacha(),
     battle: () => window.Games.openBattle(),
     quiz: () => window.Games.openQuiz(),
@@ -234,7 +237,7 @@
   /* ================= 音声よみあげ ================= */
   function stopSpeak() {
     if (window.speechSynthesis) window.speechSynthesis.cancel();
-    document.querySelectorAll(".act-btn.playing, .listen-btn.playing").forEach(b => b.classList.remove("playing"));
+    document.querySelectorAll(".act-btn.playing, .listen-btn.playing, .yomi-btn.playing").forEach(b => b.classList.remove("playing"));
   }
   function speak(text, onend) {
     if (!window.speechSynthesis) { onend && onend(); return; }
@@ -270,7 +273,7 @@
             <span class="tc-hp">${locked ? "" : `HP<b>${hp}</b>`}</span>
           </div>
           <div class="tc-art">
-            <img class="k-img" src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <img class="k-img" src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span class="k-type ${typeCls}">${typeLabel}</span>
             ${!locked && lv > 1 ? `<span class="tc-lv">Lv.${lv}</span>` : ""}
           </div>
@@ -333,18 +336,50 @@
       default: return KAIJU_DATA;
     }
   }
+  const RAR_SHORT = { L: "レジェンド", UR: "ウルトラレア", SR: "スーパーレア", R: "レア" };
+  function zcHTML(k, i) {
+    const owned = isOwned(k.id);
+    const rar = RARITY_INFO[k.rarity];
+    const no = String(KAIJU_DATA.indexOf(k) + 1).padStart(3, "0");
+    if (!owned) {
+      return `<button class="zc locked" data-kid="${k.id}" data-locked="1" style="animation-delay:${i % 12 * 0.03}s">
+        <div class="zc-in"><span class="zc-rar">？？？</span><div class="zc-q">？</div>
+        <div class="zc-name">？？？</div><div class="zc-no">No.${no}</div></div></button>`;
+    }
+    const lv = window.Sim ? Sim.getLv(k.id).lv : 1;
+    const st = stars(k.id);
+    return `<button class="zc ${rar.cls}" data-kid="${k.id}" style="animation-delay:${i % 12 * 0.03}s">
+      <div class="zc-in">
+        <img class="zc-img" src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy">
+        <div class="zc-shade"></div>
+        <span class="zc-rar">${RAR_SHORT[k.rarity]}</span>
+        ${st ? `<span class="zc-stars">${"★".repeat(st)}</span>` : ""}
+        ${lv > 1 ? `<span class="zc-lv">Lv.${lv}</span>` : ""}
+        <div class="zc-name">${k.name}</div>
+        <div class="zc-no">No.${no}</div>
+      </div></button>`;
+  }
   function renderGallery() {
     const data = getFiltered();
-    document.getElementById("zukan-count").textContent = `${data.length}たい`;
+    document.getElementById("zukan-coll").innerHTML = `あつめた カード <b>${ownedCount()}</b><small>/ ${KAIJU_DATA.length}</small>`;
+    document.querySelectorAll("#zukan-chips .tab").forEach(ch =>
+      ch.classList.toggle("active", ch.dataset.filter === zukanFilter));
     const g = document.getElementById("gallery");
     if (data.length === 0) {
-      g.innerHTML = `<div class="empty-note" style="grid-column:1/-1">まだ ここには いないよ。<br>ずかんを みたり ガチャを ひいたり してみよう！</div>`;
+      g.innerHTML = `<div class="empty-note" style="grid-column:1/-1">まだ 1まいも ないよ。<br>ガチャを ひいて カードを あつめよう！</div>`;
       return;
     }
-    g.innerHTML = data.map((k, i) => cardHTML(k, { idx: i })).join("");
-    bindCards(g);
-    document.querySelectorAll("#zukan-chips .chip").forEach(ch =>
-      ch.classList.toggle("active", ch.dataset.filter === zukanFilter));
+    g.innerHTML = data.map((k, i) => zcHTML(k, i)).join("");
+    g.querySelectorAll(".zc").forEach(c => c.addEventListener("click", () => {
+      if (c.dataset.locked) {
+        window.SFX && SFX.bad && SFX.bad();
+        toast(`この カードは まだ もってないよ。ガチャで さがそう！`);
+        speak("この カードは まだ もってないよ。ガチャで さがそう！");
+        return;
+      }
+      window.SFX && SFX.tap();
+      openDetailById(c.dataset.kid);
+    }));
   }
 
   /* ================= 詳細 ================= */
@@ -390,107 +425,112 @@
     return r >= 1 ? `とうきょうタワーの ${r.toFixed(1)}ばい` : `とうきょうタワーの ${Math.round(r * 100)}%`;
   }
 
+  const STAT_COLORS = { power: "#ff3b30", speed: "#ffcc00", guard: "#34c759", special: "#2f9bff", size: "#b45cff" };
+  const STAT_ICONS = { power: "flame", speed: "zap", guard: "shield", special: "sparkles", size: "ruler" };
   function renderDetail(quiet) {
     const k = KAIJU_DATA[detailIdx];
     const rar = RARITY_INFO[k.rarity];
-    document.getElementById("detail-counter").textContent = `${detailIdx + 1} / ${KAIJU_DATA.length}`;
-    document.getElementById("detail-title").textContent = k.type === "godzilla" ? "ゴジラ" : "かいじゅう";
+    const no = String(detailIdx + 1).padStart(3, "0");
+    const tEl = document.getElementById("detail-title");
+    tEl.textContent = k.name;
+    tEl.parentElement.className = k.name.length > 8 ? "xlong" : k.name.length > 5 ? "long" : "";
+    document.getElementById("detail-side").innerHTML = `No.${no}　${k.title}`;
 
+    const L = window.Sim ? Sim.getLv(k.id) : { lv: 1, exp: 0, need: 1, max: false };
+    const pct = L.max ? 100 : Math.round(L.exp / L.need * 100);
+    const moves = window.Sim ? Sim.allMoves(k) : [];
+    const sp = moves.find(m => m.id === "special");
+    const ul = moves.find(m => m.id === "ultra");
+    const candy = window.Sim ? Sim.itemCount("candy") : 0;
+
+    const statRows = STAT_AXES.map(ax => {
+      const v = Math.round(k[ax.key] / 2);
+      return `<div class="st-row" style="--sc:${STAT_COLORS[ax.key]}">
+        <span class="st-ic">${icon(STAT_ICONS[ax.key])}</span><span class="st-name">${ax.label}</span>
+        <span class="st-seg">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= v ? "on" : ""}"></i>`).join("")}</span></div>`;
+    }).join("");
+
+    const nPh = Math.min(Media.imgCount(k.id), 6);
     const photos = [];
-    const total = k.type === "kaiju" ? 3 : 2;
-    for (let i = 2; i <= total; i++) {
-      photos.push(`<button class="ph" data-full="images/${k.id}-${i}.jpg"><img src="images/${k.id}-${i}.jpg" alt="${k.name}${i}" loading="lazy" onerror="this.parentElement.style.display='none'"></button>`);
+    for (let i = 2; i <= nPh; i++) {
+      photos.push(`<button class="ph" data-full="${Media.img(k.id, i)}"><img src="${Media.img(k.id, i)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></button>`);
     }
-
     let relatedHtml = "";
     const relIds = (k.relatedIds || []).filter(rid => KAIJU_DATA.some(x => x.id === rid));
     if (relIds.length) {
-      const items = relIds.map(rid => {
+      relatedHtml = `<span class="sec-tag">いっしょに でた かいじゅう</span><div class="rel-row">${relIds.map(rid => {
         const r = KAIJU_DATA.find(x => x.id === rid);
-        if (!r) return "";
-        return `<button class="rel-item" data-kid="${r.id}"><img src="images/${r.id}-1.jpg" alt="${r.name}" loading="lazy" onerror="this.style.display='none'"><span>${r.name}</span></button>`;
-      }).join("");
-      relatedHtml = `<div class="dt-sec-title">${icon("link")} いっしょに たたかった</div><div class="rel-row">${items}</div>`;
+        const ow = isOwned(r.id);
+        return `<button class="rel-item" data-kid="${r.id}" data-locked="${ow ? "" : "1"}">${ow ? `<img src="${Media.img(r.id, 1)}" alt="" loading="lazy">` : `<span class="rel-q">？</span>`}<span>${ow ? r.name : "？？？"}</span></button>`;
+      }).join("")}</div>`;
     }
 
-    const statRows = STAT_AXES.map(ax => `
-      <div class="sn-row"><span style="width:52px;flex:none">${ax.label}</span>
-        <span class="sn-bar"><span class="sn-fill" style="width:${k[ax.key] * 10}%"></span></span>
-        <b>${k[ax.key]}</b></div>`).join("");
-
-    document.getElementById("detail-body").innerHTML = `
-      <div class="dt-hero" data-full="images/${k.id}-1.jpg">
-        <img src="images/${k.id}-1.jpg" alt="${k.name}" onerror="this.style.display='none'">
-        <div class="dt-hero-grad"></div>
-      </div>
-      <div class="dt-head">
-        <div class="dt-title">${k.title}</div>
-        <div class="dt-name">${k.name}</div>
-        <div class="dt-sub">
-          <span class="pill" style="color:${k.rarity === "L" ? "var(--gold)" : "inherit"}">${rar.label}</span>
-          <span class="pill">${k.year}ねん</span>
-          <span class="pill">${k.era}</span>
-          ${stars(k.id) ? `<span class="pill" style="color:var(--gold)">${"★".repeat(stars(k.id))}</span>` : ""}
-        </div>
-      </div>
-      <div class="dt-actions">
+    const body = document.getElementById("detail-body");
+    body.innerHTML = `
+      <span class="dt-rar" style="--rl:${{ L: "#e08a0c", UR: "#7a2fe0", SR: "#1f6fe0", R: "#e0191f" }[k.rarity]}">${rar.label}</span>
+      <button class="dt-photo" data-full="${Media.img(k.id, 1)}"><img src="${Media.img(k.id, 1)}" alt="${k.name}"></button>
+      <div class="dt-play">
         <button class="act-btn" id="speak-btn">${icon("sound")} よんでもらう</button>
         <button class="act-btn roar" id="roar-btn">${icon("wave")} なきごえ</button>
       </div>
-      <div class="dt-desc">${k.description}</div>
-      <div class="stat-wrap">${radarSVG(k)}<div class="stat-nums">${statRows}</div></div>
-      <div class="facts">
+      <div class="dt-row">
+        <div class="parch">${k.description}</div>
+        <div class="strength metal"><span class="sec-tag">つよさ</span>${statRows}</div>
+      </div>
+      <span class="sec-tag">ひっさつわざ</span>
+      <div class="waza-list metal">
+        <div class="waza">${k.skill}</div>
+        ${ul ? `<div class="waza alt ${L.lv >= ul.lv ? "" : "locked"}">${L.lv >= ul.lv ? ul.name : `Lv.${ul.lv}で ${ul.name}`}</div>` : ""}
+      </div>
+      <div class="dt-actions2">
+        <div class="lv-plate metal"><div class="l1">レベル<b>${L.lv}</b>/ ${window.Sim ? Sim.MAX_LV : 20}</div>
+          <div class="lv-bar"><i style="width:${pct}%"></i></div></div>
+        <button class="sq-btn green" id="grow-btn" ${candy && !L.max ? "" : "disabled"}>${icon("up")}そだてる<small style="font-size:10px">アメ ${candy}こ</small></button>
+        <button class="sq-btn blue" id="tool-btn">${icon("gem")}どうぐ</button>
+      </div>
+      <span class="sec-tag">おぼえる わざ</span>
+      <div class="grow-box">${moves.map(m => {
+        const got = m.lv <= L.lv;
+        return `<div class="gw-move ${got ? "" : "locked"}"><span class="gw-mv-ic ${m.cls}">${icon(m.ic)}</span>
+          <span class="gw-mv-tx"><b>${got ? m.name : "？？？"}</b><small>${got ? m.desc : `Lv.${m.lv}で おぼえる`}</small></span></div>`;
+      }).join("")}</div>
+      <span class="sec-tag">データ</span>
+      <div class="dt-facts">
         <div class="fact"><div class="fact-label">${icon("ruler")} しんちょう</div><div class="fact-value">${k.height}m</div><div class="fact-sub">${towerCompare(k.height)}</div></div>
-        <div class="fact"><div class="fact-label">${icon("shield")} たいじゅう</div><div class="fact-value">${k.weight.toLocaleString()}t</div><div class="fact-sub">ぞうさん ${Math.round(k.weight / 6).toLocaleString()}とうぶん</div></div>
-        <div class="fact wide"><div class="fact-label">${icon("zap")} ひっさつわざ</div><div class="fact-value">${k.skill}</div></div>
+        <div class="fact"><div class="fact-label">${icon("shield")} たいじゅう</div><div class="fact-value">${k.weight.toLocaleString()}t</div><div class="fact-sub">ぞう ${Math.round(k.weight / 6).toLocaleString()}とうぶん</div></div>
         <div class="fact"><div class="fact-label">${icon("food")} すきなもの</div><div class="fact-value" style="font-size:13px">${k.likes}</div></div>
         <div class="fact"><div class="fact-label">${icon("alert")} よわいもの</div><div class="fact-value" style="font-size:13px">${k.weak}</div></div>
-        <div class="fact wide fun"><div class="fact-label">${icon("bulb")} まめちしき</div><div class="fact-value">${k.funFact}</div></div>
+        <div class="fact wide fun" style="grid-column:1/-1"><div class="fact-label">${icon("bulb")} まめちしき</div><div class="fact-value">${k.funFact}</div></div>
+        <div class="fact"><div class="fact-label">${icon("clock")} はじめて でた</div><div class="fact-value">${k.year}ねん</div></div>
+        <div class="fact"><div class="fact-label">${icon("book")} じだい</div><div class="fact-value" style="font-size:14px">${k.era}</div></div>
       </div>
-      ${photos.length ? `<div class="dt-sec-title">${icon("photo")} もっと しゃしん</div><div class="extra-imgs">${photos.join("")}</div>` : ""}
-      ${window.Sim ? Sim.growHTML(k) : ""}
+      ${photos.length ? `<span class="sec-tag">もっと しゃしん</span><div class="extra-imgs">${photos.join("")}</div>` : ""}
       ${relatedHtml}
-      <div class="swipe-tip">← よこに スワイプで つぎのかいじゅう →</div>
-    `;
+      <div class="swipe-tip">← よこに スワイプで つぎの カード →</div>`;
+    if (!quiet) body.scrollTop = 0;
 
-    const body = document.getElementById("detail-body");
-    body.scrollTop = 0;
-    if (window.Sim) Sim.bindGrow(k, () => { const y = body.scrollTop; renderDetail(true); body.scrollTop = y; });
-
+    body.querySelector("#grow-btn").addEventListener("click", () => {
+      if (!window.Sim || !Sim.useItem("candy")) return;
+      window.SFX && SFX.good();
+      const r = Sim.addExp(k.id, 60);
+      Sim.announceLevelUp(k, r);
+      const y = body.scrollTop; renderDetail(true); body.scrollTop = y;
+    });
+    body.querySelector("#tool-btn").addEventListener("click", () => {
+      window.SFX && SFX.tap();
+      toast(`もっている どうぐ<br>${window.Sim ? Sim.ITEM_ORDER.map(key => `${Sim.ITEMS[key].name} ×${Sim.itemCount(key)}`).join("<br>") : ""}`);
+    });
     body.querySelector("#speak-btn").addEventListener("click", () => {
       window.SFX && SFX.tap();
-      const btn = body.querySelector("#speak-btn");
-      btn.classList.add("playing");
+      body.querySelector("#speak-btn").classList.add("playing");
       speakKaiju(k);
     });
-    body.querySelector("#roar-btn").addEventListener("click", () => {
-      stopSpeak();
-      const btn = body.querySelector("#roar-btn");
-      btn.classList.add("playing");
-      window.BGM && BGM.duck();
-      let waitMs;
-      if (k.type === "godzilla") {
-        window.Roar && Roar.playGodzilla();
-        waitMs = 14000; // 本物の音源は最後まで
-      } else {
-        const dur = (window.Roar && Roar.playType) ? Roar.playType(k.roar) : 0;
-        waitMs = Math.max(1800, (dur || 1.5) * 1000 + 500);
-      }
-      setTimeout(() => {
-        window.BGM && BGM.unduck();
-        btn.classList.remove("playing");
-      }, waitMs);
-    });
-    body.querySelectorAll("[data-full]").forEach(el => {
-      el.addEventListener("click", e => {
-        e.stopPropagation();
-        openFullImg(el.dataset.full);
-      });
-    });
-    body.querySelectorAll(".rel-item").forEach(b => {
-      b.addEventListener("click", () => { window.SFX && SFX.tap(); openDetailById(b.dataset.kid); });
-    });
-
+    body.querySelector("#roar-btn").addEventListener("click", () => playRoar(k, body.querySelector("#roar-btn")));
+    body.querySelectorAll("[data-full]").forEach(el => el.addEventListener("click", e => { e.stopPropagation(); openFullImg(el.dataset.full); }));
+    body.querySelectorAll(".rel-item").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.locked) { toast("まだ もってない カードだよ"); return; }
+      window.SFX && SFX.tap(); openDetailById(b.dataset.kid);
+    }));
     if (!quiet) setTimeout(() => {
       if (document.getElementById("screen-detail").classList.contains("active")) {
         const btn = body.querySelector("#speak-btn");
@@ -500,13 +540,41 @@
     }, 650);
   }
 
+  // なきごえ: 本物の音源(assets)→ なければ 加工した咆哮
+  let roarAudio = null;
+  function playRoar(k, btn) {
+    stopSpeak();
+    if (roarAudio) { roarAudio.pause(); roarAudio = null; }
+    btn && btn.classList.add("playing");
+    window.BGM && BGM.duck();
+    const done = () => { window.BGM && BGM.unduck(); btn && btn.classList.remove("playing"); };
+    const src = Media.roar(k.id);
+    if (src) {
+      const a = new Audio(src);
+      roarAudio = a;
+      a.onended = done; a.onerror = () => { roarAudio = null; fallback(); };
+      a.play().catch(() => fallback());
+      setTimeout(() => { if (roarAudio === a && a.currentTime > 9) { a.pause(); done(); } }, 9500);
+      return;
+    }
+    fallback();
+    function fallback() {
+      let waitMs;
+      if (k.type === "godzilla") { window.Roar && Roar.playGodzilla(); waitMs = 14000; }
+      else { const dur = (window.Roar && Roar.playType) ? Roar.playType(k.roar) : 0; waitMs = Math.max(1800, (dur || 1.5) * 1000 + 500); }
+      setTimeout(done, waitMs);
+    }
+  }
+
   function speakKaiju(k) {
     speak(`${k.name}！ ${k.title}！ ${k.description} しんちょう ${k.height}メートル、たいじゅう ${k.weight.toLocaleString()}トン。 ひっさつわざは ${k.skillReading}。 ${k.funFact}`,
       () => document.querySelectorAll(".act-btn.playing").forEach(b => b.classList.remove("playing")));
   }
 
   function nextKaiju(dir) {
-    detailIdx = (detailIdx + dir + KAIJU_DATA.length) % KAIJU_DATA.length;
+    let n = KAIJU_DATA.length, i = detailIdx;
+    do { i = (i + dir + n) % n; } while (!isOwned(KAIJU_DATA[i].id) && i !== detailIdx);
+    detailIdx = i;
     renderDetail();
   }
   function setupSwipe() {
@@ -541,47 +609,69 @@
     const el = document.getElementById("home-prof");
     if (!el) return;
     const info = levelInfo(loadProf().xp);
-    el.innerHTML = `
-      <div class="prof">
-        <div class="prof-badge">${info.lv}</div>
-        <div class="prof-info">
-          <div class="prof-name">${info.title}</div>
-          <div class="prof-sub">つぎのレベルまで あと ${info.need - info.rest} XP</div>
-          <div class="xp-bar"><div class="xp-fill" style="width:${Math.round(info.rest / info.need * 100)}%"></div></div>
-        </div>
-        <div class="prof-coll"><b>${ownedCount()}<small style="font-size:11px;color:var(--dim)">/${KAIJU_DATA.length}</small></b><span>カード</span></div>
-      </div>`;
+    el.innerHTML = `<div class="prof"><span class="pf-l">はかせレベル</span><b class="pf-n">${info.lv}</b><span class="pf-t">${info.title}</span></div>`;
+  }
+  function homeReco() {
+    // もっている カードから きょうの おすすめ(なければ きょうの ゴジラ)
+    const owned = KAIJU_DATA.filter(k => isOwned(k.id));
+    const t = new Date();
+    const seed = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate();
+    return owned.length ? owned[seed % owned.length] : todaysGodzilla();
   }
   function renderHome() {
     renderProf();
-    const k = todaysGodzilla();
-    const t = new Date();
+    const k = homeReco();
+    const owned = isOwned(k.id);
     document.getElementById("home-hero-wrap").innerHTML = `
+      <span class="reco-label">きょうの おすすめ</span>
       <button class="hero" data-kid="${k.id}">
-        <img src="images/${k.id}-1.jpg" alt="${k.name}">
+        <img src="${Media.img(k.id, 1)}" alt="${k.name}">
         <div class="hero-grad"></div>
-        <div class="hero-tag">きょうの ゴジラ ${t.getMonth() + 1}/${t.getDate()}</div>
-        <div class="hero-info">
-          <div class="hero-name">${k.name}</div>
-          <div class="hero-sub"><span>${k.title}</span><span class="hero-cta">みてみる →</span></div>
-        </div>
+        <div class="hero-name">${k.name}</div>
       </button>`;
-    document.querySelector("#home-hero-wrap .hero").addEventListener("click", e => {
+    document.querySelector("#home-hero-wrap .hero").addEventListener("click", () => {
       window.SFX && SFX.tap();
-      openDetailById(e.currentTarget.dataset.kid);
+      if (owned) openDetailById(k.id);
+      else { toast("ガチャで カードを あてると くわしく みられるよ！"); speak("ガチャで カードを あてると くわしく みられるよ！"); }
     });
     const gs = window.Extras && Extras.gachaLeft ? Extras.gachaLeft() : null;
     if (gs !== null && gs !== undefined) {
-      document.getElementById("gacha-tile-sub").textContent = gs > 0 ? `きょう あと ${gs}かい ひける！` : "また あした ひける！";
+      document.getElementById("gacha-tile-sub").textContent = gs > 0 ? `きょう あと ${gs}かい` : "また あした";
     }
+  }
+
+  // よみあげボタン: その画面の あそびかたを よむ
+  const YOMI = {
+    "screen-home": () => `ゴジラずかん！ ずかんで カードを みる。ガチャで カードを あつめる。バトルで たたかう。あそぶで ゲーム。ガチャは 1にち 3かい ひけるよ。`,
+    "screen-play": () => `あそびを えらんでね。クイズ、なきごえクイズ、めくって、かいじゅうたたき、パズル などが あるよ。`,
+    "screen-zukan": () => `あつめた カードは ${ownedCount()}まい。はてなの カードは ガチャで さがそう！`,
+    "screen-gacha": () => `ボタンを おして ガチャを ひこう！ 1にち 3かい ひけるよ。`,
+    "screen-battle": () => `かいじゅうを えらんで たたかおう！ わざの ボタンを おすと こうげきするよ。`,
+    "screen-quiz": () => `しゃしんの いちぶが うつっているよ。どの かいじゅうかな？`,
+    "screen-roarquiz": () => `なきごえを きいて、どの かいじゅうか あてよう！`,
+    "screen-memory": () => `カードを 2まい めくって、おなじ かいじゅうを みつけよう！`,
+    "screen-whack": () => `でてきた かいじゅうを タッチしよう！`,
+    "screen-puzzle": () => `ピースを うごかして えを もとに もどそう！`,
+    "screen-ranking": () => `だれが いちばん おおきいかな？ だれが いちばん つよいかな？`,
+    "screen-timeline": () => `ゴジラの えいがの れきしだよ。`,
+    "screen-family": () => `かいじゅうの なかまと ライバルだよ。`,
+    "screen-compare": () => `かいじゅうの おおきさを くらべよう！`
+  };
+  function yomi(btn) {
+    const sc = btn.closest(".screen");
+    if (!sc) return;
+    if (sc.id === "screen-detail") { speakKaiju(KAIJU_DATA[detailIdx]); return; }
+    const f = YOMI[sc.id];
+    btn.classList.add("playing");
+    speak(f ? f() : sc.querySelector(".banner").textContent, () => btn.classList.remove("playing"));
   }
 
   /* ================= 初期化 ================= */
   function init() {
     injectIcons();
+    document.querySelectorAll(".back-btn span").forEach(sp => { sp.innerHTML = icon("back"); });
     document.getElementById("bgm-btn").innerHTML =
       `<span class="i-bgm-on">${icon("bgm-note")}</span><span class="i-bgm-off">${icon("bgm-note")}</span>`;
-    document.getElementById("zukan-tile-sub").textContent = `${KAIJU_DATA.length}たいの かいじゅう`;
 
     document.querySelectorAll("[data-target]").forEach(t => {
       t.addEventListener("click", () => { window.SFX && SFX.tap(); route(t.dataset.target); });
@@ -591,7 +681,8 @@
     });
     document.getElementById("fullimg-close").addEventListener("click", back);
     document.getElementById("fullimg-img").addEventListener("click", back);
-    document.querySelectorAll("#zukan-chips .chip").forEach(ch => {
+    document.querySelectorAll(".yomi-btn").forEach(b => b.addEventListener("click", () => { window.SFX && SFX.tap(); yomi(b); }));
+    document.querySelectorAll("#zukan-chips .tab").forEach(ch => {
       ch.addEventListener("click", () => {
         window.SFX && SFX.tap();
         zukanFilter = ch.dataset.filter;
@@ -625,6 +716,6 @@
     speak, stopSpeak,
     addXp, own, ownedCount, stars, isOwned, levelInfo, loadProf,
     confetti, toast,
-    todaysGodzilla, renderHome
+    todaysGodzilla, renderHome, playRoar
   };
 })();

@@ -52,17 +52,12 @@
   }
 
   function emblemSVG() {
-    return `<svg class="emblem" viewBox="0 0 24 24" fill="none" stroke="#53d1ff" stroke-width="1.4" stroke-linecap="round">
-      <circle cx="12" cy="12" r="9.5" opacity="0.8"/>
-      <circle cx="12" cy="12" r="6.8" opacity="0.35"/>
-      <text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="900" fill="#53d1ff" stroke="none">G</text>
-    </svg>`;
+    return `<img class="g-logo" src="assets/ui/logo.png" alt=""><span class="g-q">？</span>`;
   }
 
   function renderGacha(result) {
     const left = gachaLeft();
     $("gacha-side").textContent = `のこり${left}`;
-    const collGrid = KAIJU_DATA.map((k, i) => App.cardHTML(k, { lockUnowned: true, idx: i })).join("");
     const owned = App.ownedCount();
     const pct = Math.round(owned / KAIJU_DATA.length * 100);
 
@@ -81,13 +76,12 @@
         </div>
       </div>
       <div class="g-result-name" id="g-result">${result || ""}</div>
-      <button class="btn warm" id="g-pull" ${left <= 0 ? "disabled" : ""}>${ic("sparkles")} ${left > 0 ? "ガチャを ひく！" : "また あした！"}</button>
-      <div class="coll-head"><span class="t">カードコレクション</span><span class="c">${owned} / ${KAIJU_DATA.length}（${pct}%）</span></div>
-      <div class="coll-bar"><div class="coll-fill" style="width:${pct}%"></div></div>
-      <div class="gallery" id="g-coll">${collGrid}</div>`;
+      <button class="big-btn purple g-pull" id="g-pull" ${left <= 0 ? "disabled" : ""}><span class="bt">${left > 0 ? "ガチャを ひく！" : "また あした！"}</span></button>
+      <div class="coll-plate" id="g-collplate" style="margin-top:16px">あつめた カード <b>${owned}</b><small>/ ${KAIJU_DATA.length}</small></div>
+      <button class="mv2 steel wide" id="g-tozukan" style="width:100%;margin-top:12px;justify-content:center"><span style="text-align:center">ずかんを みる</span></button>`;
 
     $("g-pull").onclick = onPullClick;
-    bindCollGrid();
+    $("g-tozukan").onclick = () => { SFX.tap(); App.openZukan(); };
   }
 
   function bindCollGrid() {
@@ -165,19 +159,12 @@
       // コレクション表示を更新
       const owned = App.ownedCount();
       const pct = Math.round(owned / KAIJU_DATA.length * 100);
-      const head = $("gacha-body").querySelector(".coll-head .c");
-      if (head) head.textContent = `${owned} / ${KAIJU_DATA.length}（${pct}%）`;
-      const fill = $("gacha-body").querySelector(".coll-fill");
-      if (fill) fill.style.width = pct + "%";
-      const collEl = $("g-coll");
-      if (collEl) {
-        collEl.innerHTML = KAIJU_DATA.map((x, i) => App.cardHTML(x, { lockUnowned: true, idx: i })).join("");
-        bindCollGrid();
-      }
+      const cp = $("g-collplate");
+      if (cp) cp.innerHTML = `あつめた カード <b>${owned}</b><small>/ ${KAIJU_DATA.length}</small>`;
 
       const left = gachaLeft();
       btn.disabled = left <= 0;
-      btn.innerHTML = `${ic("sparkles")} ${left > 0 ? "もういっかい ひく！" : "また あした！"}`;
+      btn.innerHTML = `<span class="bt">${left > 0 ? "もういっかい ひく！" : "また あした！"}</span>`;
       gachaBusy = false;
     }, 750);
   }
@@ -198,7 +185,7 @@
       <div class="tl-items">
         ${e.items.map(k => `
           <button class="tl-item" data-kid="${k.id}">
-            <img src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span>
               <span class="tl-year">${k.year}ねん</span>
               <div class="tl-name">${k.name}</div>
@@ -237,7 +224,7 @@
           <div class="fam-row">
             ${ms.map(k => `
               <button class="fam-m" data-kid="${k.id}">
-                <img src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+                <img src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
                 <span>${k.name}</span>
               </button>`).join("")}
           </div>
@@ -276,20 +263,20 @@
     $("ranking-body").innerHTML = `
       <div class="podium">
         <div class="pd-col second" data-kid="${g2.id}">
-          <img src="images/${g2.id}-1.jpg" alt="${g2.name}"><div class="pd-name">${g2.name}</div><div class="pd-val">${t.val(g2)}</div><div class="pd-base">2</div>
+          <img src="${Media.img(g2.id, 1)}" alt="${g2.name}"><div class="pd-name">${g2.name}</div><div class="pd-val">${t.val(g2)}</div><div class="pd-base">2</div>
         </div>
         <div class="pd-col first" data-kid="${g1.id}">
-          <img src="images/${g1.id}-1.jpg" alt="${g1.name}"><div class="pd-name">${g1.name}</div><div class="pd-val">${t.val(g1)}</div><div class="pd-base">1</div>
+          <img src="${Media.img(g1.id, 1)}" alt="${g1.name}"><div class="pd-name">${g1.name}</div><div class="pd-val">${t.val(g1)}</div><div class="pd-base">1</div>
         </div>
         <div class="pd-col third" data-kid="${g3.id}">
-          <img src="images/${g3.id}-1.jpg" alt="${g3.name}"><div class="pd-name">${g3.name}</div><div class="pd-val">${t.val(g3)}</div><div class="pd-base">3</div>
+          <img src="${Media.img(g3.id, 1)}" alt="${g3.name}"><div class="pd-name">${g3.name}</div><div class="pd-val">${t.val(g3)}</div><div class="pd-base">3</div>
         </div>
       </div>
       <div class="rank-list">
         ${sorted.slice(3, 20).map((k, i) => `
           <button class="rank-row" data-kid="${k.id}">
             <span class="rank-no">${i + 4}</span>
-            <img src="images/${k.id}-1.jpg" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.img(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
             <span class="rank-n">${k.name}</span>
             <span class="rank-v">${t.val(k)}</span>
           </button>`).join("")}
@@ -326,7 +313,7 @@
         <div class="cmp-grid">
           <div class="cmp-col">
             <div class="cmp-shape" style="height:${kaijuPct}%">
-              <img src="images/${k.id}-1.jpg" alt="${k.name}" onerror="this.style.display='none'">
+              <img src="${Media.img(k.id, 1)}" alt="${k.name}" onerror="this.style.display='none'">
               <span class="cmp-label">${k.height}m</span>
             </div>
             <div class="cmp-name">${k.name}</div>
@@ -351,7 +338,7 @@
       <div class="cmp-picker">
         ${KAIJU_DATA.map(x => `
           <button class="cmp-pk ${x.id === k.id ? "active" : ""}" data-kid="${x.id}">
-            <img src="images/${x.id}-1.jpg" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${Media.img(x.id, 1)}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">
             <span>${x.name}</span><small>${x.height}m</small>
           </button>`).join("")}
       </div>`;
