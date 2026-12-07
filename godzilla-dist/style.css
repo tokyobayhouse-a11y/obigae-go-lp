@@ -1298,3 +1298,43 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .jk-result { margin-top: 16px; text-align: center; font-size: 24px; font-weight: 900; text-shadow: var(--stroke); }
 .jk-final { text-align: center; font-size: 44px; font-weight: 900; margin: 4px 0 10px; }
 .jk-prize { text-align: center; font-weight: 900; color: #ffd166; margin-bottom: 12px; }
+
+/* ---- はたあげ / どっちが おおきい(ばん39) ---- */
+.play-btn b { word-break: keep-all; }
+.ha-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+.ha-cmd { text-align: center; font-size: 34px; font-weight: 900; text-shadow: var(--stroke); min-height: 50px; padding: 6px 4px; border-radius: 12px; background: rgba(0, 0, 0, 0.55); border: 3px solid var(--steel); }
+.ha-cmd.red { color: #ff6a5e; border-color: #ff4a3d; }
+.ha-cmd.white { color: #fff; border-color: #fff; }
+.ha-cmd.ok { color: #ffd166; border-color: #ffd166; }
+.ha-cmd.ng { color: #9fc4ff; border-color: #4aa3ff; font-size: 26px; line-height: 44px; }
+.ha-bar { height: 8px; margin: 8px 0 10px; background: #141924; border-radius: 4px; overflow: hidden; }
+.ha-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffd166, #ff9d2e); }
+.ha-stage { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 210px; margin-bottom: 14px; }
+.ha-photo { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid var(--steel-hi); }
+.ha-flag { position: relative; width: 70px; height: 190px; transform-origin: 50% 100%; transition: transform 0.2s ease-out; }
+.ha-flag::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 6px; height: 100%; margin-left: -3px; background: linear-gradient(90deg, #d8dde8, #7c8698); border-radius: 3px; }
+.ha-flag span { position: absolute; top: 2px; width: 52px; height: 40px; border: 2px solid #0b0d12; }
+.ha-flag.red span { right: 50%; margin-right: 3px; background: #ff3b30; }
+.ha-flag.white span { left: 50%; margin-left: 3px; background: #fff; }
+.ha-flag.red { transform: rotate(-115deg) scale(0.6); transform-origin: 80% 90%; opacity: 0.45; }
+.ha-flag.white { transform: rotate(115deg) scale(0.6); transform-origin: 20% 90%; opacity: 0.45; }
+.ha-flag.up { transform: rotate(0) scale(1); opacity: 1; }
+.ha-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ha-btn { display: flex; flex-direction: column; align-items: center; padding: 10px 0; border-radius: 16px; border: 3px solid #fff; font-size: 15px; font-weight: 900; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55); }
+.ha-btn b { font-size: 24px; font-weight: 900; }
+.ha-btn.red { background: linear-gradient(180deg, #ff4a3d, #b40d16); color: #fff; text-shadow: var(--stroke); }
+.ha-btn.white { background: linear-gradient(180deg, #ffffff, #c9d0dc); color: #141924; }
+.ha-btn.dn { filter: brightness(0.72); }
+.ha-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55); }
+.dc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.dc-card { position: relative; height: 300px; border: 4px solid var(--steel-hi); border-radius: 12px; overflow: hidden; background: #05070b; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55); color: #fff; }
+.dc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dc-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 4px; font-size: 15px; font-weight: 900; line-height: 1.15; background: rgba(0, 0, 0, 0.75); text-shadow: var(--stroke); }
+.dc-h { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); padding: 4px 14px; font-size: 30px; font-weight: 900; background: rgba(0, 0, 0, 0.78); border-radius: 12px; border: 2px solid #fff; }
+.dc-card.big { border-color: #ffd166; box-shadow: 0 0 18px rgba(255, 209, 102, 0.8); }
+.dc-card.big .dc-h { color: #ffd166; border-color: #ffd166; }
+.dc-card.small { opacity: 0.55; }
+.ha-stage { overflow: hidden; }
+.ha-flag.red, .ha-flag.white { transform: translateY(120px); transform-origin: 50% 100%; opacity: 0.5; }
+.ha-flag.up { transform: translateY(0); opacity: 1; }
+#dc-msg { font-size: 26px; line-height: 44px; white-space: nowrap; }
