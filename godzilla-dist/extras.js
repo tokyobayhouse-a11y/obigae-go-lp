@@ -22,7 +22,27 @@
     return { date: todayStr(), used: 0 };
   }
   function saveGacha(g) { try { localStorage.setItem(GACHA_KEY, JSON.stringify(g)); } catch {} }
-  function gachaLeft() { return Math.max(0, GACHA_DAILY - loadGacha().used); }
+  // ガチャけん: バトルに かつ / クイズで ぜんもん せいかい で もらえる(1にち 3まい まで)
+  const TICKET_KEY = "godzilla_zukan_ticket_v37";
+  const TICKET_DAILY_MAX = 3;
+  function tickets() { try { return Math.max(0, parseInt(localStorage.getItem(TICKET_KEY) || "0", 10) || 0); } catch { return 0; } }
+  function setTickets(n) { try { localStorage.setItem(TICKET_KEY, String(Math.max(0, n))); } catch {} }
+  function dailyLeft() { return Math.max(0, GACHA_DAILY - loadGacha().used); }
+  function gachaLeft() { return dailyLeft() + tickets(); }
+  function addTicket(why) {
+    const g = loadGacha();
+    if ((g.earned || 0) >= TICKET_DAILY_MAX) return false;
+    g.earned = (g.earned || 0) + 1;
+    saveGacha(g);
+    setTickets(tickets() + 1);
+    setTimeout(() => App.toast(`${ic("sparkles")} <span class="gold">ガチャけん</span> を 1まい もらった！${why ? " " + why : ""}`), 1200);
+    return true;
+  }
+  function gachaNote() {
+    const d = dailyLeft(), t = tickets();
+    if (d + t <= 0) return "きょうの ぶんは おしまい！ バトルに かつと ガチャけんが もらえるよ";
+    return `あと ${d + t}かい ひけるよ！${t ? `（ガチャけん ${t}まい）` : ""}`;
+  }
 
   function rollRarity() {
     const total = Object.values(GACHA_WEIGHTS).reduce((a, b) => a + b, 0);
@@ -48,7 +68,8 @@
 
   function gachaPips() {
     const used = loadGacha().used;
-    return Array.from({ length: GACHA_DAILY }, (_, i) => `<div class="g-pip ${i < GACHA_DAILY - used ? "on" : ""}"></div>`).join("");
+    return Array.from({ length: GACHA_DAILY }, (_, i) => `<div class="g-pip ${i < GACHA_DAILY - used ? "on" : ""}"></div>`).join("")
+      + Array.from({ length: Math.min(tickets(), 6) }, () => `<div class="g-pip tk on"></div>`).join("");
   }
 
   function emblemSVG() {
@@ -64,7 +85,7 @@
     $("gacha-body").innerHTML = `
       <div class="gacha-top">
         <div class="gacha-pips">${gachaPips()}</div>
-        <div class="gacha-note">${left > 0 ? `きょうは あと ${left}かい ひけるよ！` : "きょうの ぶんは おしまい！ また あした！"}</div>
+        <div class="gacha-note">${gachaNote()}</div>
       </div>
       <div class="gacha-stage">
         <div class="g-aura" id="g-aura"></div>
@@ -123,8 +144,8 @@
     if (gachaBusy || gachaLeft() <= 0) return;
     gachaBusy = true;
     const g = loadGacha();
-    g.used++;
-    saveGacha(g);
+    if (g.used < GACHA_DAILY) { g.used++; saveGacha(g); }
+    else setTickets(tickets() - 1);
 
     const k = rollKaiju();
     const rar = RARITY_INFO[k.rarity];
@@ -134,7 +155,7 @@
     $("gacha-side").textContent = `のこり${gachaLeft()}`;
     $("gacha-body").querySelector(".gacha-pips").innerHTML = gachaPips();
     const left = gachaLeft();
-    $("gacha-body").querySelector(".gacha-note").textContent = left > 0 ? `きょうは あと ${left}かい ひけるよ！` : "きょうの ぶんは おしまい！ また あした！";
+    $("gacha-body").querySelector(".gacha-note").textContent = gachaNote();
 
     setTimeout(() => {
       if (!$("g-card")) { gachaBusy = false; return; } // 画面を離れた
@@ -178,6 +199,28 @@
   /* ============================================================
      ねんぴょう (時代ごと)
      ============================================================ */
+  // もっていない かいじゅうは ？ で かくす
+  const own = k => App.isOwned(k.id);
+  const faceImg = (k, extra) => own(k)
+    ? `<img src="${Media.thumb(k.id, 1)}" alt="" loading="lazy" ${extra || ""}>`
+    : `<span class="lk-q">？</span>`;
+  const faceName = k => own(k) ? k.name : "？？？";
+  function tapFace(id) {
+    if (App.isOwned(id)) { SFX.tap(); App.openDetailById(id); }
+    else { SFX.flip(); App.toast("まだ もってない カードだよ。ガチャで さがそう！"); }
+  }
+  // えいがの なまえ(ひらがな)
+  const FILM = {
+    "showa-1954": "ゴジラ", "showa-kingkong": "キングコング たい ゴジラ", "showa-mothra": "モスラ たい ゴジラ",
+    "showa-ghidorah": "さんだいかいじゅう ちきゅう さいだいの けっせん", "showa-hedora": "ゴジラ たい ヘドラ",
+    "showa-mechagodzilla": "メカゴジラの ぎゃくしゅう", "heisei-1984": "ゴジラ", "heisei-biollante": "ゴジラ VS ビオランテ",
+    "heisei-ghidorah": "ゴジラ VS キングギドラ", "heisei-mothra": "ゴジラ VS モスラ", "heisei-mechagodzilla": "ゴジラ VS メカゴジラ",
+    "heisei-spacegodzilla": "ゴジラ VS スペースゴジラ", "burning-godzilla": "ゴジラ VS デストロイア", "hollywood-1998": "アメリカの ゴジラ",
+    "millennium-2000": "ゴジラ2000 ミレニアム", "final-wars": "ゴジラ ファイナル ウォーズ", "hollywood-2014": "アメリカの ゴジラ",
+    "shin-godzilla": "シン・ゴジラ", "godzilla-earth": "アニメの ゴジラ", "king-of-monsters": "ゴジラ キング・オブ・モンスターズ",
+    "godzilla-vs-kong": "ゴジラ VS コング", "godzilla-minus-one": "ゴジラ マイナスワン"
+  };
+
   function openTimeline() {
     const gs = KAIJU_DATA.filter(k => k.type === "godzilla").sort((a, b) => a.year - b.year);
     const eras = [];
@@ -191,16 +234,16 @@
       <div class="tl-items">
         ${e.items.map(k => `
           <button class="tl-item" data-kid="${k.id}">
-            <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
+            ${faceImg(k)}
             <span>
               <span class="tl-year">${k.year}ねん</span>
-              <div class="tl-name">${k.name}</div>
-              <div class="tl-sub">${k.fullName}</div>
+              <div class="tl-name">${faceName(k)}</div>
+              <div class="tl-sub">えいが「${FILM[k.id] || "ゴジラ"}」</div>
             </span>
           </button>`).join("")}
       </div>`).join("");
     document.querySelectorAll("#timeline-body .tl-item").forEach(b =>
-      b.addEventListener("click", () => { SFX.tap(); App.openDetailById(b.dataset.kid); }));
+      b.addEventListener("click", () => tapFace(b.dataset.kid)));
     App.show("screen-timeline");
   }
 
@@ -230,14 +273,14 @@
           <div class="fam-row">
             ${ms.map(k => `
               <button class="fam-m" data-kid="${k.id}">
-                <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
-                <span>${k.name}</span>
+                ${faceImg(k)}
+                <span>${faceName(k)}</span>
               </button>`).join("")}
           </div>
         </div>`;
     }).join("");
     document.querySelectorAll("#family-body .fam-m").forEach(b =>
-      b.addEventListener("click", () => { SFX.tap(); App.openDetailById(b.dataset.kid); }));
+      b.addEventListener("click", () => tapFace(b.dataset.kid)));
     App.show("screen-family");
   }
 
@@ -264,31 +307,32 @@
       });
     });
     const t = RANK_TYPES.find(x => x.key === rankType);
-    const sorted = [...KAIJU_DATA].sort(t.sort);
+    // たかさは「しんちょう」だけ(マンダの 150m は からだの ながさ なので はずす)
+    const sorted = KAIJU_DATA.filter(k => !(t.key === "height" && k.isLength)).sort(t.sort);
     const [g1, g2, g3] = sorted;
     $("ranking-body").innerHTML = `
       <div class="podium">
         <div class="pd-col second" data-kid="${g2.id}">
-          <img src="${Media.thumb(g2.id, 1)}" alt="${g2.name}"><div class="pd-name">${g2.name}</div><div class="pd-val">${t.val(g2)}</div><div class="pd-base">2</div>
+          ${faceImg(g2)}<div class="pd-name">${faceName(g2)}</div><div class="pd-val">${t.val(g2)}</div><div class="pd-base">2</div>
         </div>
         <div class="pd-col first" data-kid="${g1.id}">
-          <img src="${Media.thumb(g1.id, 1)}" alt="${g1.name}"><div class="pd-name">${g1.name}</div><div class="pd-val">${t.val(g1)}</div><div class="pd-base">1</div>
+          ${faceImg(g1)}<div class="pd-name">${faceName(g1)}</div><div class="pd-val">${t.val(g1)}</div><div class="pd-base">1</div>
         </div>
         <div class="pd-col third" data-kid="${g3.id}">
-          <img src="${Media.thumb(g3.id, 1)}" alt="${g3.name}"><div class="pd-name">${g3.name}</div><div class="pd-val">${t.val(g3)}</div><div class="pd-base">3</div>
+          ${faceImg(g3)}<div class="pd-name">${faceName(g3)}</div><div class="pd-val">${t.val(g3)}</div><div class="pd-base">3</div>
         </div>
       </div>
       <div class="rank-list">
         ${sorted.slice(3, 20).map((k, i) => `
           <button class="rank-row" data-kid="${k.id}">
             <span class="rank-no">${i + 4}</span>
-            <img src="${Media.thumb(k.id, 1)}" alt="${k.name}" loading="lazy" onerror="this.style.display='none'">
-            <span class="rank-n">${k.name}</span>
+            ${faceImg(k)}
+            <span class="rank-n">${faceName(k)}</span>
             <span class="rank-v">${t.val(k)}</span>
           </button>`).join("")}
       </div>`;
     document.querySelectorAll("#ranking-body [data-kid]").forEach(el =>
-      el.addEventListener("click", () => { SFX.tap(); App.openDetailById(el.dataset.kid); }));
+      el.addEventListener("click", () => tapFace(el.dataset.kid)));
     App.show("screen-ranking");
   }
 
@@ -303,7 +347,12 @@
   }
 
   function renderCompare() {
-    const k = KAIJU_DATA.find(x => x.id === cmpId) || KAIJU_DATA[0];
+    const pool = KAIJU_DATA.filter(x => App.isOwned(x.id) && !x.isLength);
+    if (!pool.length) {
+      $("compare-body").innerHTML = `<div class="msg-box">まだ くらべられる カードが ないよ！<br><span class="sub">ガチャで カードを あてると くらべられるよ</span></div>`;
+      return;
+    }
+    const k = pool.find(x => x.id === cmpId) || pool[0];
     const TOWER = 333;
     const maxH = Math.max(k.height, TOWER) * 1.12;
     const kaijuPct = k.height / maxH * 100;
@@ -342,7 +391,7 @@
       </div>
       <div class="cmp-pick-label">くらべたい かいじゅうを えらぼう</div>
       <div class="cmp-picker">
-        ${KAIJU_DATA.map(x => `
+        ${pool.map(x => `
           <button class="cmp-pk ${x.id === k.id ? "active" : ""}" data-kid="${x.id}">
             <img src="${Media.thumb(x.id, 1)}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">
             <span>${x.name}</span><small>${x.height}m</small>
@@ -360,5 +409,5 @@
   }
 
   /* ================= 公開 ================= */
-  window.Extras = { openGacha, gachaLeft, openTimeline, openFamily, openRanking, openCompare };
+  window.Extras = { openGacha, gachaLeft, addTicket, openTimeline, openFamily, openRanking, openCompare };
 })();

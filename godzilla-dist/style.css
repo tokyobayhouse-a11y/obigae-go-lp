@@ -1236,3 +1236,29 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .tab.r-N:not(.active) { background: linear-gradient(180deg, #6fcf7a, #1d4d24); }
 .zc-rar { color: #ffe27a; letter-spacing: 0.04em; font-size: 12px; }
 .dt-rar { color: #fff; }
+
+/* ---- ばん37 ---- */
+.hero::before { display: none !important; animation: none !important; }
+.lk-q { display: flex; align-items: center; justify-content: center; flex: none; font-weight: 900; color: var(--steel-hi); background: linear-gradient(180deg, #2a303c, #10141c); border: 2px solid var(--steel); }
+.tl-item .lk-q { width: 62px; height: 62px; border-radius: 11px; font-size: 30px; }
+.fam-m .lk-q { width: 64px; height: 64px; border-radius: 50%; font-size: 30px; margin: 0 auto; }
+.pd-col .lk-q { width: 72%; max-width: 92px; aspect-ratio: 1; border-radius: 50%; font-size: 34px; margin: 0 auto 6px; }
+.rank-row .lk-q { width: 44px; height: 44px; border-radius: 10px; font-size: 22px; }
+.g-pip.tk.on { background: linear-gradient(135deg, #ffe08a, #ff9d2e); box-shadow: 0 0 8px rgba(255, 190, 80, 0.7); border-radius: 3px; }
+.nm-s { display: block; font-size: 0.68em; line-height: 1.15; letter-spacing: -0.04em; white-space: nowrap; }
+.zc-name.two { line-height: 1.1; padding: 2px 0; }
+.zc-name.two .nm-s { font-size: 8.5px; overflow: hidden; text-overflow: clip; }
+.hero-name.two { line-height: 1.1; padding: 4px 34px; }
+.hero-name.two .nm-s { font-size: 12px; letter-spacing: 0; }
+.hp-plate .nm { display: flex; flex-direction: column; justify-content: center; min-height: 30px; line-height: 1.1; white-space: nowrap; }
+.hp-plate .nm .nm-s { font-size: 8.5px; }
+.side-nm { color: #fff; font-size: 15px; }
+.side-two { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; text-align: center; }
+.side-two .side-nm { white-space: nowrap; }
+.zc-name.two { white-space: normal; }
+.zc-name.two .nm-s { white-space: normal; word-break: keep-all; overflow: visible; }
+.hd-side { max-width: calc(100% - 16px); box-sizing: border-box; }
+.side-two .side-nm { font-size: 13px; }
+.side-two > span { font-size: 13px; }
+.rank-n { white-space: normal; word-break: keep-all; line-height: 1.25; }
+.q-opt { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; }

@@ -120,7 +120,7 @@
   function plateHTML(f, side) {
     return `
       <div class="hp-plate p${side}">
-        <span class="nm">${f.k.name}</span>
+        <span class="nm">${App.nm2(f.k)}</span>
         <div class="hpn"><span class="lvt">Lv.${f.lv}</span><span>HP <b id="bt-hpn${side}">${f.hp}</b>/${f.max}</span></div>
         <div class="hp-bar"><div class="hp-fill ${hpClass(f)}" id="bt-hp${side}" style="width:${f.hp / f.max * 100}%"></div></div>
         <div class="st-tags" id="bt-st${side}">${statusTags(f)}</div>
@@ -399,7 +399,7 @@
       const r = Sim.addExp(bt.f1.k.id, exp);
       lines.push(`${bt.f1.k.name} けいけんち +${exp}`);
       if (r.after > r.before) ups.push([bt.f1.k, r]);
-      if (youWon) gotItem = Sim.giveRandomItem("");
+      if (youWon) { gotItem = Sim.giveRandomItem(""); if (Extras.addTicket("")) lines.push("ガチャけんを 1まい ゲット！"); }
       else if (Math.random() < 0.4) gotItem = Sim.giveRandomItem("", { berry: 1 });
       App.addXp(youWon ? 18 : 6);
     } else {
@@ -465,7 +465,7 @@
 
   function startQuizRound(mode) {
     qz.mode = mode;
-    qz.num = 0; qz.score = 0; qz.scoreP2 = 0;
+    qz.num = 0; qz.score = 0; qz.scoreP2 = 0; qz.asked = [];
     qz.dots = Array(QUIZ_LEN).fill(null);
     nextQuizQ();
   }
@@ -473,13 +473,17 @@
   function nextQuizQ() {
     if (qz.num >= QUIZ_LEN) return quizResult();
     const pool = quizPool();
-    const correct = pool[rnd(pool.length)];
+    // おなじ かいじゅうは 2かい ださない
+    qz.asked = qz.asked || [];
+    let fresh = pool.filter(k => !qz.asked.includes(k.id));
+    if (!fresh.length) { qz.asked = []; fresh = pool; }
+    const correct = fresh[rnd(fresh.length)];
+    qz.asked.push(correct.id);
     const optCount = qz.diff === "hard" ? 6 : 4;
-    const wrong = [];
-    while (wrong.length < optCount - 1) {
-      const c = pool[rnd(pool.length)];
-      if (c.id !== correct.id && !wrong.find(w => w.id === c.id)) wrong.push(c);
-    }
+    // ゴジラどうしは しゃしんで みわけられないので、こたえの ほかに ゴジラは ださない
+    const cand = shuffle(KAIJU_DATA.filter(k => k.id !== correct.id && k.type === "kaiju"));
+    const inPool = cand.filter(k => pool.includes(k));
+    const wrong = [...inPool, ...cand.filter(k => !inPool.includes(k))].slice(0, optCount - 1);
     qz.cur = { correct, options: shuffle([correct, ...wrong]), revealed: false };
     renderQuizQ();
     setTimeout(() => App.speak(qz.mode === "2p" ? `プレイヤー${qz.num % 2 + 1}の ばん！ これ だーれだ？` : "これ だーれだ？"), 350);
@@ -577,6 +581,7 @@
         </div>`;
       App.addXp(bonus);
       if (qz.score >= 8) Sim.giveRandomItem("クイズの ごほうび");
+      if (qz.score === QUIZ_LEN) Extras.addTicket("ぜんもん せいかいの ごほうび");
     }
     SFX.victory(); App.confetti(120);
     $("qz-re").addEventListener("click", () => { SFX.tap(); startQuizRound(qz.mode); });

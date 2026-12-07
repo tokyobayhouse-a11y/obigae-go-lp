@@ -339,6 +339,12 @@
     }
   }
   const RAR_SHORT = { L: "★★★★★", UR: "★★★★", SR: "★★★", R: "★★", N: "★" };
+  // ながい なまえ(◯◯と たたかった ゴジラ)は 2だんに わける
+  function isLongG(k) { return k.name.length > 9 && / ゴジラ$/.test(k.name); }
+  function nm2(k) {
+    if (!isLongG(k)) return k.name;
+    return `<small class="nm-s">${k.name.replace(/ ゴジラ$/, "")}</small>ゴジラ`;
+  }
   function zcHTML(k, i) {
     const owned = isOwned(k.id);
     const rar = RARITY_INFO[k.rarity];
@@ -356,8 +362,8 @@
         <div class="zc-shade"></div>
         <span class="zc-rar">${RAR_SHORT[k.rarity]}</span>
         ${lv > 1 ? `<span class="zc-lv">Lv.${lv}</span>` : ""}
-        <div class="zc-name">${k.name}</div>
-        <div class="zc-no">No.${no}</div>
+        <div class="zc-name${isLongG(k) ? " two" : ""}">${nm2(k)}</div>
+        <div class="zc-no">No.${no}・${k.year}</div>
       </div></button>`;
   }
   function renderGallery() {
@@ -433,9 +439,10 @@
     const rar = RARITY_INFO[k.rarity];
     const no = String(detailIdx + 1).padStart(3, "0");
     const tEl = document.getElementById("detail-title");
-    tEl.textContent = k.name;
-    tEl.parentElement.className = k.name.length > 11 ? "xxlong" : k.name.length > 8 ? "xlong" : k.name.length > 5 ? "long" : "";
-    document.getElementById("detail-side").innerHTML = `No.${no}　${k.title}`;
+    const bn = isLongG(k) ? `ゴジラ ${k.year}` : k.name;
+    tEl.textContent = bn;
+    tEl.parentElement.className = bn.length > 11 ? "xxlong" : bn.length > 8 ? "xlong" : bn.length > 5 ? "long" : "";
+    document.getElementById("detail-side").innerHTML = isLongG(k) ? `<span class="side-two"><b class="side-nm">${k.name}</b><span>No.${no}　${k.title}</span></span>` : `No.${no}　${k.title}`;
 
     const L = window.Sim ? Sim.getLv(k.id) : { lv: 1, exp: 0, need: 1, max: false };
     const pct = L.max ? 100 : Math.round(L.exp / L.need * 100);
@@ -497,7 +504,7 @@
       }).join("")}</div>
       <span class="sec-tag">データ</span>
       <div class="dt-facts">
-        <div class="fact"><div class="fact-label">${icon("ruler")} しんちょう</div><div class="fact-value">${k.height}m</div><div class="fact-sub">${towerCompare(k.height)}</div></div>
+        <div class="fact"><div class="fact-label">${icon("ruler")} ${k.isLength ? "ながさ" : "しんちょう"}</div><div class="fact-value">${k.height}m</div><div class="fact-sub">${towerCompare(k.height)}</div></div>
         <div class="fact"><div class="fact-label">${icon("shield")} たいじゅう</div><div class="fact-value">${k.weight.toLocaleString()}t</div><div class="fact-sub">ぞう ${Math.round(k.weight / 6).toLocaleString()}とうぶん</div></div>
         <div class="fact"><div class="fact-label">${icon("food")} すきなもの</div><div class="fact-value" style="font-size:13px">${k.likes}</div></div>
         <div class="fact"><div class="fact-label">${icon("alert")} よわいもの</div><div class="fact-value" style="font-size:13px">${k.weak}</div></div>
@@ -569,7 +576,7 @@
   }
 
   function speakKaiju(k) {
-    speak(`${k.name}！ ${k.title}！ ${k.description} しんちょう ${k.height}メートル、たいじゅう ${k.weight.toLocaleString()}トン。 ひっさつわざは ${k.skillReading}。 ${k.funFact}`,
+    speak(`${k.name}！ ${k.title}！ ${k.description} ${k.isLength ? "ながさ" : "しんちょう"} ${k.height}メートル、たいじゅう ${k.weight.toLocaleString()}トン。 ひっさつわざは ${k.skillReading}。 ${k.funFact}`,
       () => document.querySelectorAll(".act-btn.playing").forEach(b => b.classList.remove("playing")));
   }
 
@@ -626,14 +633,14 @@
     const owned = isOwned(k.id);
     const wrap = document.getElementById("home-hero-wrap");
     const gsl = window.Extras && Extras.gachaLeft ? Extras.gachaLeft() : null;
-    if (gsl !== null && gsl !== undefined) document.getElementById("gacha-tile-sub").textContent = gsl > 0 ? `きょう あと ${gsl}かい` : "また あした";
+    if (gsl !== null && gsl !== undefined) document.getElementById("gacha-tile-sub").textContent = gsl > 0 ? `あと ${gsl}かい` : "また あした";
     if (wrap.dataset.kid === k.id) return; // おなじなら つくりなおさない(おもくならないように)
     wrap.dataset.kid = k.id;
     wrap.innerHTML = `
       <span class="reco-label">きょうの おすすめ</span>
       <button class="hero" data-kid="${k.id}">
         <img class="fit-main" src="${Media.img(k.id, 1)}" alt="${k.name}" decoding="async">
-        <div class="hero-name">${k.name}</div>
+        <div class="hero-name${isLongG(k) ? " two" : ""}">${nm2(k)}</div>
       </button>`;
     document.querySelector("#home-hero-wrap .hero").addEventListener("click", () => {
       window.SFX && SFX.tap();
@@ -642,7 +649,7 @@
     });
     const gs = window.Extras && Extras.gachaLeft ? Extras.gachaLeft() : null;
     if (gs !== null && gs !== undefined) {
-      document.getElementById("gacha-tile-sub").textContent = gs > 0 ? `きょう あと ${gs}かい` : "また あした";
+      document.getElementById("gacha-tile-sub").textContent = gs > 0 ? `あと ${gs}かい` : "また あした";
     }
   }
 
@@ -756,13 +763,29 @@
         // アプリに もどってきた ときも あたらしい版を さがす(スマホは アプリが ひらきっぱなしに なるため)
         document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") r.update().catch(() => {}); });
       }).catch(() => {});
+      setTimeout(prefetchThumbs, 5000);
     }
+  }
+  // ちいさい しゃしん(ぜんぶで 3MB ほど)を うらで さきに よんでおく → ずかんが すぐ でる・でんぱが なくても みられる
+  function prefetchThumbs() {
+    const KEY = "godzilla_zukan_prefetch", VER = "t34";
+    try { if (localStorage.getItem(KEY) === VER) return; } catch {}
+    if (!navigator.serviceWorker.controller || !navigator.onLine) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    const urls = [];
+    KAIJU_DATA.forEach(k => { for (let n = 1; n <= Media.imgCount(k.id); n++) urls.push(Media.thumb(k.id, n)); });
+    let i = 0, fail = 0;
+    const next = () => {
+      if (i >= urls.length) { if (!fail) { try { localStorage.setItem(KEY, VER); } catch {} } return; }
+      fetch(urls[i++]).then(r => { if (!r.ok) fail++; }).catch(() => { fail++; }).then(() => setTimeout(next, 60));
+    };
+    next(); next();
   }
   document.addEventListener("DOMContentLoaded", init);
 
   /* ================= 公開API ================= */
   window.App = {
-    show, back, route, icon, injectIcons,
+    show, back, route, icon, injectIcons, nm2, isLongG,
     cardHTML, bindCards,
     openDetail, openDetailById, openZukan,
     speak, stopSpeak,
