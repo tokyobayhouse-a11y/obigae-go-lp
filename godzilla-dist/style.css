@@ -1262,3 +1262,39 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .side-two > span { font-size: 13px; }
 .rank-n { white-space: normal; word-break: keep-all; line-height: 1.25; }
 .q-opt { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; }
+
+/* ---- じゃんけん(ばん38) ---- */
+.jk-pi { font-size: 28px; line-height: 1; }
+.jk-score { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.jk-side { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; font-weight: 900; }
+.jk-side > div { display: flex; gap: 5px; }
+.jk-pip { width: 18px; height: 18px; border-radius: 50%; background: #1a1f2a; border: 2px solid var(--steel); }
+.jk-pip.on.me { background: #ffd166; border-color: #fff3c4; box-shadow: 0 0 8px rgba(255, 209, 102, 0.8); }
+.jk-pip.on.cpu { background: #ff4a3d; border-color: #ffc0ba; }
+.jk-goal { font-size: 12px; font-weight: 800; color: var(--dim); text-align: center; }
+.jk-stage { position: relative; height: 230px; border: 3px solid var(--steel-hi); border-radius: 6px; overflow: hidden; background: #05070b; box-shadow: 0 0 0 2px #0b0d12; }
+.jk-stage.end { height: 200px; }
+.jk-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jk-foe-name { position: absolute; left: 0; top: 0; padding: 4px 14px; font-size: 14px; font-weight: 900; line-height: 1.1; text-align: left; background: rgba(0, 0, 0, 0.72); border-bottom-right-radius: 10px; text-shadow: var(--stroke); }
+.jk-hand { font-size: 84px; line-height: 1; text-align: center; }
+.jk-hand.foe { position: absolute; right: 10px; bottom: 8px; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 900; color: #fff; background: rgba(0, 0, 0, 0.6); border: 3px solid #fff; border-radius: 50%; }
+.jk-hand.foe.shake { animation: jk-shake 0.3s ease-in-out 3; }
+.jk-hand.foe.pop { animation: jk-pop 0.25s ease-out; }
+.jk-hand.mine { min-height: 88px; margin: 4px 0 8px; }
+@keyframes jk-shake { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes jk-pop { 0% { transform: scale(0.5); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.jk-msg { margin: 12px 0 2px; text-align: center; font-size: 24px; font-weight: 900; text-shadow: var(--stroke); min-height: 34px; }
+.jk-msg .win, .jk-result.win { color: #ffd166; }
+.jk-msg .lose, .jk-result.lose { color: #9fc4ff; }
+.jk-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.jk-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 0 10px; border-radius: 16px; border: 3px solid #fff; color: #fff; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55); }
+.jk-btn.b0 { background: linear-gradient(180deg, #ff4a3d, #b40d16); }
+.jk-btn.b1 { background: linear-gradient(180deg, #b27bff, #6f28d6); }
+.jk-btn.b2 { background: linear-gradient(180deg, #4aa3ff, #1660e0); }
+.jk-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55); }
+.jk-btn.dim { opacity: 0.35; }
+.jk-face { font-size: 50px; line-height: 1.1; }
+.jk-btn b { font-size: 18px; font-weight: 900; text-shadow: var(--stroke); }
+.jk-result { margin-top: 16px; text-align: center; font-size: 24px; font-weight: 900; text-shadow: var(--stroke); }
+.jk-final { text-align: center; font-size: 44px; font-weight: 900; margin: 4px 0 10px; }
+.jk-prize { text-align: center; font-weight: 900; color: #ffd166; margin-bottom: 12px; }
