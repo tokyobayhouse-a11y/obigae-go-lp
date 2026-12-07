@@ -150,5 +150,94 @@
     $("dc-back").addEventListener("click", () => { sfx("tap"); App.route("play"); });
   }
 
-  window.Mini = { openHata, openDocchi, stopHata };
+  /* ================= どのカードかな(3まいシャッフル) ================= */
+  const SH_LEN = 5;
+  let sh = null;
+  const shAlive = () => sh && $("screen-shuffle").classList.contains("active") && $("sh-table");
+
+  function openShuffle() {
+    sh = { n: 0, score: 0, lock: true, gen: (sh ? sh.gen || 0 : 0) + 1 };
+    App.show("screen-shuffle");
+    nextShuffle();
+  }
+  function shPlace() {
+    sh.cards.forEach((el, i) => { el.style.transform = `translateX(${sh.pos[i] * 108}%)`; });
+  }
+  function nextShuffle() {
+    if (sh.n >= SH_LEN) return finishShuffle();
+    sh.n++;
+    const gz = KAIJU_DATA.filter(k => k.type === "godzilla");
+    sh.k = gz[rnd(gz.length)];
+    sh.target = rnd(3);
+    sh.pos = [0, 1, 2];
+    sh.lock = true;
+    $("shuffle-body").innerHTML = `
+      <div class="ha-top"><span>${sh.n} / ${SH_LEN}</span><span>${sh.score}てん</span></div>
+      <div class="ha-cmd" id="sh-msg">ゴジラを よく みてね</div>
+      <div class="sh-table" id="sh-table">
+        ${[0, 1, 2].map(i => `
+          <button class="sh-card" data-i="${i}">
+            <span class="sh-face">${i === sh.target ? `<img src="${Media.thumb(sh.k.id, 1)}" alt=""><b>ゴジラ</b>` : `<i>はずれ</i>`}</span>
+            <span class="sh-back">？</span>
+          </button>`).join("")}
+      </div>`;
+    sh.cards = [...document.querySelectorAll("#sh-table .sh-card")];
+    shPlace();
+    sh.cards.forEach(el => el.addEventListener("click", () => answerShuffle(+el.dataset.i)));
+    if (sh.n === 1) App.speak && App.speak("ゴジラの カードを よく みてね");
+    const gen = sh.gen;
+    setTimeout(() => {
+      if (!shAlive() || sh.gen !== gen) return;
+      sh.cards.forEach(el => el.classList.add("hid"));
+      sfx("flip");
+      $("sh-msg").textContent = "まぜるよ…";
+      const swaps = 2 + sh.n, ms = Math.max(330, 620 - sh.n * 55);
+      sh.cards.forEach(el => { el.style.transitionDuration = ms + "ms"; });
+      let c = 0;
+      const step = () => {
+        if (!shAlive() || sh.gen !== gen) return;
+        if (c++ >= swaps) {
+          sh.lock = false;
+          $("sh-msg").textContent = "ゴジラは どれ？";
+          $("sh-msg").className = "ha-cmd ok";
+          return;
+        }
+        const a = rnd(3); let b = rnd(2); if (b >= a) b++;
+        const t = sh.pos[a]; sh.pos[a] = sh.pos[b]; sh.pos[b] = t;
+        sh.cards[a].classList.add("lift");
+        shPlace();
+        sfx("tap");
+        setTimeout(() => { sh.cards && sh.cards[a] && sh.cards[a].classList.remove("lift"); step(); }, ms + 60);
+      };
+      setTimeout(step, 500);
+    }, 1700);
+  }
+  function answerShuffle(i) {
+    if (!sh || sh.lock) return;
+    sh.lock = true;
+    const ok = i === sh.target;
+    sh.cards.forEach(el => el.classList.remove("hid"));
+    sh.cards[sh.target].classList.add("hit");
+    const msg = $("sh-msg");
+    if (ok) { sh.score++; sfx("good"); msg.textContent = "あたり！"; msg.className = "ha-cmd ok"; App.cheer("あたり！", "よく みてたね"); }
+    else { sfx("bad"); msg.textContent = "はずれ…"; msg.className = "ha-cmd ng"; sh.cards[i].classList.add("miss"); if (navigator.vibrate) navigator.vibrate(60); }
+    const gen = sh.gen;
+    setTimeout(() => { if (shAlive() && sh.gen === gen) nextShuffle(); }, ok ? 1900 : 1700);
+  }
+  function finishShuffle() {
+    const s = sh.score, great = s >= 4;
+    if (great) { App.confetti(140); sfx("victory"); App.addXp(5, "どのカードかな"); }
+    let prize = "";
+    if (s === SH_LEN && window.Extras && Extras.addTicket("")) prize = `<div class="jk-prize">ガチャけんを 1まい ゲット！</div>`;
+    $("shuffle-body").innerHTML = `
+      <div class="jk-result ${great ? "win" : "lose"}">${s === SH_LEN ? "ぜんぶ あたり！ すごい！" : great ? "じょうず！" : "つぎは もっと あたるよ！"}</div>
+      <div class="jk-final">${s} / ${SH_LEN}</div>
+      ${prize}
+      <button class="btn warm" id="sh-again">もういちど</button>
+      <button class="btn ghost" id="sh-back" style="margin-top:10px">あそぶに もどる</button>`;
+    $("sh-again").addEventListener("click", () => { sfx("tap"); openShuffle(); });
+    $("sh-back").addEventListener("click", () => { sfx("tap"); App.route("play"); });
+  }
+
+  window.Mini = { openHata, openDocchi, stopHata, openShuffle };
 })();

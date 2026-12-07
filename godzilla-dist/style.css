@@ -1338,3 +1338,16 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .ha-flag.red, .ha-flag.white { transform: translateY(120px); transform-origin: 50% 100%; opacity: 0.5; }
 .ha-flag.up { transform: translateY(0); opacity: 1; }
 #dc-msg { font-size: 26px; line-height: 44px; white-space: nowrap; }
+
+/* ---- どのカードかな(ばん42) ---- */
+.sh-table { position: relative; height: 200px; margin: 26px 0 10px; }
+.sh-card { position: absolute; left: 0; top: 0; width: 31.6%; height: 180px; padding: 0; border-radius: 12px; border: 4px solid var(--steel-hi); background: #0b0e15; overflow: hidden; color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.55); transition: transform 0.5s ease-in-out, margin-top 0.2s; }
+.sh-card.lift { margin-top: -22px; z-index: 2; }
+.sh-face, .sh-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sh-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sh-face b { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 0; font-size: 16px; font-weight: 900; background: rgba(0, 0, 0, 0.75); text-shadow: var(--stroke); }
+.sh-face i { font-style: normal; font-size: 15px; font-weight: 900; color: var(--dim); }
+.sh-back { display: none; font-size: 64px; font-weight: 900; color: #ffd166; background: linear-gradient(160deg, #6f28d6, #260b5c); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5); }
+.sh-card.hid .sh-back { display: flex; }
+.sh-card.hit { border-color: #ffd166; box-shadow: 0 0 18px rgba(255, 209, 102, 0.85); }
+.sh-card.miss { border-color: #4aa3ff; opacity: 0.6; }

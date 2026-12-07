@@ -225,6 +225,7 @@
     whack: () => window.Games.openWhack(),
     janken: () => window.Janken.open(),
     hata: () => window.Mini.openHata(),
+    shuffle: () => window.Mini.openShuffle(),
     docchi: () => window.Mini.openDocchi(),
     puzzle: () => window.Games.openPuzzle(),
     timeline: () => window.Extras.openTimeline(),
@@ -659,7 +660,7 @@
   // よみあげボタン: その画面の あそびかたを よむ
   const YOMI = {
     "screen-home": () => `ゴジラずかん！ ずかんで カードを みる。ガチャで カードを あつめる。バトルで たたかう。あそぶで ゲーム。ガチャは 1にち 3かい ひけるよ。`,
-    "screen-play": () => `あそびを えらんでね。じゃんけん、めくって、かいじゅうたたき、パズル などが あるよ。`,
+    "screen-play": () => `あそびを えらんでね。じゃんけん、どのカードかな、めくって、かいじゅうたたき、パズル などが あるよ。`,
     "screen-zukan": () => `あつめた カードは ${ownedCount()}まい。はてなの カードは ガチャで さがそう！`,
     "screen-gacha": () => `ボタンを おして ガチャを ひこう！ 1にち 3かい ひけるよ。`,
     "screen-battle": () => `かいじゅうを えらんで たたかおう！ わざの ボタンを おすと こうげきするよ。`,
@@ -669,6 +670,7 @@
     "screen-janken": () => `グー、チョキ、パーの どれかを おしてね。3かい かったら かちだよ！`,
     "screen-hata": () => `いわれた いろの はたを、あげたり さげたり しよう！`,
     "screen-docchi": () => `2ひきの うち、おおきい ほうを タッチしてね。`,
+    "screen-shuffle": () => `ゴジラの カードを よく みてね。まぜた あと、ゴジラの カードを タッチしよう！`,
     "screen-whack": () => `でてきた かいじゅうを タッチしよう！`,
     "screen-puzzle": () => `ピースを うごかして えを もとに もどそう！`,
     "screen-ranking": () => `だれが いちばん おおきいかな？ だれが いちばん つよいかな？`,
