@@ -595,23 +595,32 @@
   let rq = null;
 
   function openRoarQuiz() {
-    rq = { num: 0, score: 0, dots: Array(RQ_LEN).fill(null) };
+    rq = { num: 0, score: 0, dots: Array(RQ_LEN).fill(null), streak: 0, top: 0, best: rqBest(), newBest: false };
     nextRoarQ();
     App.show("screen-roarquiz");
   }
 
+  const RQ_BEST_KEY = "godzilla_zukan_rq_best";
+  function rqBest() { try { return parseInt(localStorage.getItem(RQ_BEST_KEY), 10) || 0; } catch (e) { return 0; } }
+  // あてた かずで むずかしく なる: 0=2たく / 1-2=3たく / 3-4=4たく / 5-=4たく+ぼかし
+  function rqLevel() {
+    const s = rq.score;
+    return s >= 5 ? { n: 4, blur: true, label: "レベル4 ぼんやり" } : s >= 3 ? { n: 4, blur: false, label: "レベル3" } : s >= 1 ? { n: 3, blur: false, label: "レベル2" } : { n: 2, blur: false, label: "レベル1" };
+  }
+
   function pickRoarSet() {
+    const lv = rqLevel();
     const pool = KAIJU_DATA;
     const correct = pool[rnd(pool.length)];
     const types = new Set([correct.roar, Media.roar(correct.id)]);
     const ids = new Set([correct.id]);
     const wrong = [];
     for (const k of shuffle(pool)) {
-      if (wrong.length >= 3) break;
+      if (wrong.length >= lv.n - 1) break;
       if (ids.has(k.id) || types.has(k.roar) || types.has(Media.roar(k.id))) continue; // 同じ声は選択肢にしない
       wrong.push(k); types.add(k.roar); types.add(Media.roar(k.id)); ids.add(k.id);
     }
-    return { correct, options: shuffle([correct, ...wrong]), revealed: false };
+    return { correct, options: shuffle([correct, ...wrong]), revealed: false, lv };
   }
 
   function playRq() {
@@ -632,13 +641,14 @@
     $("roarquiz-side").textContent = `${rq.score} / ${rq.num}`;
     $("roarquiz-body").innerHTML = `
       <div class="q-prog">${rq.dots.map((d, i) => `<div class="q-dot ${d === true ? "ok" : d === false ? "ng" : i === rq.num ? "now" : ""}"></div>`).join("")}</div>
+      <div class="rq-status"><span class="rq-lv">${rq.cur.lv.label}</span><span class="rq-streak ${rq.streak >= 2 ? "on" : ""}" id="rq-streak">${rq.streak >= 2 ? `${rq.streak}れんぞく！` : "れんぞく 0"}</span><span class="rq-best">さいこう ${rq.best}</span></div>
       <div class="q-question">だれの なきごえ？</div>
       <button class="listen-btn" id="rq-listen">${ic("sound")} なきごえを きく</button>
-      <div class="q-opts">
+      <div class="q-opts rq-opts${rq.cur.lv.blur ? " rq-blur" : ""}">
         ${rq.cur.options.map(o => `
           <button class="q-opt q-opt-img" data-id="${o.id}">
-            <img src="${Media.thumb(o.id, 1)}" alt="${o.name}" loading="lazy" onerror="this.style.display='none'">
-            <span>${o.name}</span>
+            <img src="${Media.thumb(o.id, 1)}" alt="" loading="lazy" onerror="this.style.display='none'">
+            <span class="rq-nm">${o.name}</span><span class="rq-hide">？？？</span>
           </button>`).join("")}
       </div>
       <div class="q-next-wrap" id="rq-next"></div>`;
@@ -656,18 +666,31 @@
       if (b.dataset.id === rq.cur.correct.id) b.classList.add("correct");
     });
     if (!ok) btn.classList.add("wrong");
+    const optsEl = document.querySelector("#roarquiz-body .rq-opts");
+    optsEl && optsEl.classList.remove("rq-blur");
     rq.dots[rq.num] = ok;
     if (ok) {
       rq.score++;
+      rq.streak++;
+      if (rq.streak > rq.top) rq.top = rq.streak;
+      if (rq.streak > rq.best) { rq.best = rq.streak; rq.newBest = true; try { localStorage.setItem(RQ_BEST_KEY, String(rq.best)); } catch (e) {} }
+      const combo = rq.streak >= 2;
       SFX.good(); setTimeout(() => SFX.victory && SFX.victory(), 250);
-      App.cheer("せいかい！", rq.cur.correct.name); App.speak(shuffle(["せいかい！いいみみ！", "だいせいかい！", "きこえてたね！すごい！"])[0]);
-      App.addXp(5);
+      App.cheer(combo ? `${rq.streak}れんぞく` : "せいかい！", rq.cur.correct.name);
+      App.speak(combo ? `${rq.streak}れんぞく せいかい！` : shuffle(["せいかい！いいみみ！", "だいせいかい！", "きこえてたね！すごい！"])[0]);
+      App.addXp(5 + Math.min(rq.streak - 1, 5) * 2);
+      if (rq.streak >= 3) App.confetti(40);
     } else {
+      rq.streak = 0;
       SFX.bad();
       App.cheer("ざんねん", `こたえは ${rq.cur.correct.name}`, "ng");
       App.speak(`ざんねん！ こたえは ${rq.cur.correct.name}！`);
     }
     $("roarquiz-side").textContent = `${rq.score} / ${rq.num + 1}`;
+    const stEl = $("rq-streak");
+    if (stEl) { stEl.textContent = rq.streak >= 2 ? `${rq.streak}れんぞく！` : `れんぞく ${rq.streak}`; stEl.classList.toggle("on", rq.streak >= 2); }
+    const bestEl = document.querySelector("#roarquiz-body .rq-best");
+    if (bestEl) bestEl.textContent = `さいこう ${rq.best}`;
     $("rq-next").innerHTML = `<button class="btn" id="rq-go">${rq.num === RQ_LEN - 1 ? "けっかを みる" : "つぎの もんだい"} →</button>`;
     $("rq-go").addEventListener("click", () => { SFX.tap(); rq.num++; nextRoarQ(); });
   }
@@ -680,6 +703,7 @@
         <div class="result-title">${rq.score === RQ_LEN ? "きみは おとの てんさい！" : rq.score >= 6 ? "いいみみ してる！" : "たくさん きいて おぼえよう！"}</div>
         <div class="result-stars">${"★".repeat(st)}<span class="off">${"★".repeat(3 - st)}</span></div>
         <div class="result-score">${rq.score}<small> / ${RQ_LEN}もん</small></div>
+        <div class="rq-result-streak${rq.newBest ? " new" : ""}">${rq.newBest ? "しんきろく！ " : ""}れんぞく ${rq.top}かい<small>（さいこう ${rq.best}かい）</small></div>
         <div class="result-xp">ボーナス +${bonus} XP</div>
         <div class="btn-row"><button class="btn" id="rq-re">もういちど</button><button class="btn ghost" id="rq-home">ホームへ</button></div>
       </div>`;
