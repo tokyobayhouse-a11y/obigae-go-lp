@@ -1,6 +1,6 @@
 // ゴジラずかん v30 - Service Worker
 // ページとコードはネット優先(更新が1回目で届く)、画像は保存優先
-const CACHE = "godzilla-zukan-v39";
+const CACHE = "godzilla-zukan-v40";
 const IMG_CACHE = "godzilla-zukan-img-v34";
 const ASSETS = [
   "./",
