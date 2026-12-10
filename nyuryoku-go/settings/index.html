@@ -160,7 +160,7 @@ table.rows{width:100%;border-collapse:collapse;font-size:13px}table.rows th{font
   }
   $("btnSave").onclick=function(){ var b=$("btnSave"); b.disabled=true; $("msg").textContent="保存中..."; $("msg").className="msg"; api("PUT",{config:collect()}).then(function(j){ fill(j.config||{}); $("msg").textContent="保存しました（"+new Date(j.updated_at).toLocaleString("ja-JP")+"）。次の入力から反映されます。"; $("msg").className="msg ok"; toast("保存しました"); }).catch(function(e){ $("msg").textContent="保存に失敗: "+e.message; $("msg").className="msg err"; }).then(function(){ b.disabled=false; }); };
   $("btnReset").onclick=function(){ if(!confirm("全項目を空にして標準の設定に戻します。よろしいですか？（保存を押すまで確定しません）")) return; fill({}); };
-  $("btnLogout").onclick=function(){ if(!confirm("ログアウトしますか？")) return; sb.auth.signOut().then(function(){ location.reload(); }); };
+  $("btnLogout").onclick=function(){ if(!confirm("ログアウトしますか？")) return; sb.auth.signOut({scope:'local'}).then(function(){ location.reload(); }); };
   $("btnLogin").onclick=function(){ var em=$("email").value.trim(), pw=$("pw").value; if(!em||!pw) return toast("メールとパスワードを入力してください",true); sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){ if(r.error) return toast("ログイン失敗: "+r.error.message,true); boot2(); }); };
   $("btnGoogle").onclick=function(){ sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}}); };
   function boot2(){

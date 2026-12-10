@@ -1335,7 +1335,7 @@
   $("tokenInput").addEventListener("keydown", function(e){ if(e.key==="Enter") $("btnEnter").click(); });
   $("btnSettings").addEventListener("click", function(){
     if(!confirm("ログアウトしますか？")) return;
-    (sb?sb.auth.signOut():Promise.resolve()).then(function(){ token=""; COMPANY=""; IS_OWNER=false; openGate(); });
+    (sb?sb.auth.signOut({scope:'local'}):Promise.resolve()).then(function(){ token=""; COMPANY=""; IS_OWNER=false; openGate(); });
   });
   $("btnReload").addEventListener("click", function(){ load({force:true}); });
   // 画面に戻ってきた時に一覧を自動で最新にする(渡辺さん2026-10-01「一括反映後に『開く』がエラー」=反映し直しで
