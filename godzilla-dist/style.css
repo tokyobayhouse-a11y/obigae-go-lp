@@ -1367,3 +1367,21 @@ body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system,
 .rq-result-streak{margin:6px 0;font-weight:900;font-size:17px;color:#ffe08a}
 .rq-result-streak small{font-size:12px;color:#cfd8e6;margin-left:4px;font-weight:700}
 .rq-result-streak.new{color:#ffb02e}
+
+/* ---- ばん45: ガチャの ほしを かずだけ ならべる ---- */
+.g-stars { display: flex; justify-content: center; gap: 4px; height: 46px; }
+.g-st { width: 44px; height: 44px; opacity: 0; transform: scale(0); overflow: visible; }
+.g-st path { fill: #ffd23a; stroke: #7a3c00; stroke-width: 1.6; stroke-linejoin: round; }
+.g-st.on { opacity: 1; transform: none; animation: g-st-pop 0.42s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes g-st-pop { 0% { opacity: 0; transform: scale(2.6) rotate(-50deg); } 60% { opacity: 1; transform: scale(0.85) rotate(6deg); } 100% { transform: none; } }
+.g-stars.full .g-st { animation: g-st-hop 0.5s ease; }
+.g-stars.full .g-st:nth-child(2) { animation-delay: 0.07s; }
+.g-stars.full .g-st:nth-child(3) { animation-delay: 0.14s; }
+.g-stars.full .g-st:nth-child(4) { animation-delay: 0.21s; }
+.g-stars.full .g-st:nth-child(5) { animation-delay: 0.28s; }
+@keyframes g-st-hop { 40% { transform: translateY(-9px) scale(1.12); } }
+.g-word { height: 26px; font-size: 19px; line-height: 26px; font-weight: 900; color: var(--gold); text-shadow: var(--stroke); opacity: 0; transform: scale(0.6); transition: opacity 0.2s, transform 0.25s; }
+.g-word.on { opacity: 1; transform: none; }
+.g-result-name .rn { word-break: keep-all; line-height: 1.2; }
+.g-result-name .rn.long { font-size: 20px; }
+.g-front .k-card .k-rar { color: var(--gold); background: none; -webkit-text-fill-color: currentColor; font-size: 12px; }

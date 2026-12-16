@@ -61,11 +61,11 @@ const KAIJU_STATS = {
 
 // レアリティ表示情報
 const RARITY_INFO = {
-  L:  { label: "★5 でんせつ",   cls: "r-legend", n: 5, word: "でんせつ" },
-  UR: { label: "★4 さいきょう", cls: "r-ultra",  n: 4, word: "さいきょう" },
-  SR: { label: "★3 すごい",     cls: "r-super",  n: 3, word: "すごい" },
-  R:  { label: "★2 つよい",     cls: "r-rare",   n: 2, word: "つよい" },
-  N:  { label: "★1 ふつう",     cls: "r-normal", n: 1, word: "ふつう" }
+  L:  { label: "★★★★★ でんせつ",   cls: "r-legend", n: 5, word: "でんせつ" },
+  UR: { label: "★★★★ さいきょう", cls: "r-ultra",  n: 4, word: "さいきょう" },
+  SR: { label: "★★★ すごい",     cls: "r-super",  n: 3, word: "すごい" },
+  R:  { label: "★★ つよい",     cls: "r-rare",   n: 2, word: "つよい" },
+  N:  { label: "★ ふつう",     cls: "r-normal", n: 1, word: "ふつう" }
 };
 
 // ガチャ排出率

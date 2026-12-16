@@ -140,6 +140,19 @@
     }
   }
 
+  // ほしを かずだけ ならべて 1こずつ ポンと だす (すうじが よめない こ むけ)
+  const STAR_SVG = `<svg class="g-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7l-6.3 3.4 1.3-7L1.8 9.2l7.1-.9z"/></svg>`;
+  const STAR_YOMI = { 1: "ほし ひとつ", 2: "ほし ふたつ", 3: "ほし みっつ", 4: "ほし よっつ", 5: "ほし いつつ" };
+  function popStars(row, word, n, done) {
+    const alive = () => row && row.isConnected && $("screen-gacha").classList.contains("active");
+    [...row.children].forEach((el, i) => setTimeout(() => {
+      if (!alive()) return;
+      el.classList.add("on");
+      SFX.starPop(i, i === n - 1);
+      if (i === n - 1) setTimeout(() => { if (alive()) { word.classList.add("on"); row.classList.add("full"); done(); } }, 260);
+    }, 650 + i * 300));
+  }
+
   function pullGacha() {
     if (gachaBusy || gachaLeft() <= 0) return;
     gachaBusy = true;
@@ -164,7 +177,6 @@
       $("g-aura").className = `g-aura a-${k.rarity} show`;
       $("g-card").classList.add("flipped");
       SFX.reveal(k.rarity);
-      if (k.rarity === "L" || k.rarity === "UR") App.confetti(k.rarity === "L" ? 160 : 90);
 
       const res = App.own(k.id, "gacha");
       const tag = res.isNew
@@ -174,10 +186,15 @@
           : `<span class="g-tag-dup">もってた！ +XP</span>`;
       if (!res.isNew) Sim.addItem("candy", 1);
       $("g-result").innerHTML = `
-        <div class="rn">${k.name}</div>
-        <div class="rt">${rar.label}・${k.title}</div>
+        <div class="g-stars r${rar.n}" id="g-stars" aria-label="ほし ${rar.n}こ">${STAR_SVG.repeat(rar.n)}</div>
+        <div class="g-word" id="g-word">${rar.word}！</div>
+        <div class="rn${k.name.length > 12 ? " long" : ""}">${k.name}</div>
+        <div class="rt">${k.title}</div>
         ${tag}${res.isNew ? "" : `<span class="g-tag-dup">けいけんアメ +1</span>`}`;
-      App.speak(`${rar.label}！ ${k.name}！`);
+      popStars($("g-stars"), $("g-word"), rar.n, () => {
+        if (rar.n >= 4) App.confetti(rar.n === 5 ? 160 : 90);
+        App.speak(`${STAR_YOMI[rar.n]}！ ${rar.word}！ ${k.name}！`);
+      });
 
       // めくれたカードをタップで詳細へ
       const fc = front.querySelector(".k-card");
