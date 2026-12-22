@@ -337,6 +337,7 @@
       <button class="btn" id="btnManual" title="ドラッグ&ドロップで並べた手動の順番に切り替えます(列見出しをクリックすると通常の並び替えに戻ります)">手動順</button>
       <button class="btn" id="btnRivals" title="未反映の物件について、SUUMOで同条件(賃料+面積一致)の掲載が何件あるかを数えます。競合が少ない順に入力する優先順位付けに使います">競合数を数える</button>
       <button class="btn" id="btnScore" title="今日反映した物件のSUUMO名寄せ点数を、入力GO拡張がアドマスの画像一覧から読み直して最新にします(このChromeでアドマスにログインしている必要があります)">SUUMO点数を更新</button>
+      <button class="btn primary" id="btnBatch" style="display:none" title="「反映する」を付けた物件を、アドマスへ登録まで自動で行います(入力GO拡張が一括反映の画面を開きます)">アドマスへ一括反映</button>
       <button class="btn primary" id="btnReload"><span id="reloadIcon">↻</span> 更新</button>
       <span class="updated" id="updated"></span>
     </div>
@@ -1338,6 +1339,68 @@
     (sb?sb.auth.signOut({scope:'local'}):Promise.resolve()).then(function(){ token=""; COMPANY=""; IS_OWNER=false; openGate(); });
   });
   $("btnReload").addEventListener("click", function(){ load({force:true}); });
+
+  // ===== アドマスへ一括反映(2026-12-22) =====
+  //  拡張の小窓を開かずに、ここから一括反映を始める(拡張 0.17.64 以降。古い拡張ではボタンを出さない)。
+  //  終わったら、どこから始めた場合でもこの画面に「終わりました」を出す(拡張へ10秒ごとに聞く)。
+  var BATCH_MIN_VER = "0.17.64", BATCH_SEEN_KEY = "nyuryoku_batch_seen", BATCH_FRESH_MS = 15*60*1000;
+  function batchCapable(){ return extJumpOk && !!extVer && extAtLeast(BATCH_MIN_VER); }
+  function batchCountTargets(){
+    return rows.filter(function(p){ return p.reflect_flag && !(p.application_status||(p.application?"申込":"")); }).length;
+  }
+  function batchDoneText(rp){
+    var lines=["登録できた物件: "+rp.ok+" / "+rp.total+" 件"];
+    if(rp.loginLost) lines.push("アドマスのログインが切れたため、途中で止まっています。ログインし直して、一括反映の画面の「続きから再開」を押してください。");
+    (rp.others||[]).forEach(function(o){ lines.push("・"+(o.status||"")+": "+(o.name||"(物件名不明)")); });
+    if((rp.others||[]).length) lines.push("理由は各行の反映結果に出ています。");
+    return lines.join("\n");
+  }
+  function batchDoneDialog(rp){
+    var pr=infoDialog(batchDoneText(rp));
+    $("modalTitle").textContent = rp.loginLost ? "一括反映が止まりました" : "一括反映が終わりました";
+    return pr;
+  }
+  var batchAsking=false, batchRunning=false;
+  function batchPoll(){
+    if(batchAsking || document.visibilityState!=="visible" || !batchCapable()) return;
+    batchAsking=true;
+    try{
+      chrome.runtime.sendMessage(EXT_ID, { type:"BATCH_STATUS" }, function(r){
+        void chrome.runtime.lastError; batchAsking=false;
+        batchRunning = !!(r && r.running);
+        var b=$("btnBatch"); if(b){ b.textContent = batchRunning ? "一括反映中…(画面を開く)" : "アドマスへ一括反映"; }
+        var rp = r && r.ok && r.report; if(!rp || !rp.when) return;
+        var seen=0; try{ seen=Number(localStorage.getItem(BATCH_SEEN_KEY)||0); }catch(e){}
+        if(rp.when<=seen) return;
+        if($("modalBg").className.indexOf("show")!==-1) return; // 別の確認を出している最中は割り込まない(次の10秒でもう一度見る)
+        try{ localStorage.setItem(BATCH_SEEN_KEY, String(rp.when)); }catch(e){}
+        if(Date.now()-rp.when > BATCH_FRESH_MS) return; // 古い結果(前日のものなど)は知らせない
+        load({force:true});
+        batchDoneDialog(rp);
+      });
+    }catch(e){ batchAsking=false; }
+  }
+  $("btnBatch").addEventListener("click", function(){
+    if(!batchCapable()){ toast("入力GO!! の拡張を最新版にしてからお使いください", true, 4000); return; }
+    if(batchRunning){ chrome.runtime.sendMessage(EXT_ID, { type:"BATCH_START" }, function(){ void chrome.runtime.lastError; }); return; } // 動いている最中は、その画面を前に出すだけ
+    flushDirty(); // 付けたばかりのチェックやメモを先に保存する
+    var n=batchCountTargets();
+    if(!n){ toast("「反映する」にチェックを入れてから押してください", true, 4000); return; }
+    confirmDialog("「反映する」を付けた "+n+" 件を、アドマスへ登録まで自動で行います。\n一括反映の画面が別のタブで開きます。終わったらこの画面でお知らせします。", "一括反映を始める").then(function(ok){
+      if(!ok) return;
+      setTimeout(function(){ // 保存の送信が先に出るよう少しだけ待つ
+        chrome.runtime.sendMessage(EXT_ID, { type:"BATCH_START" }, function(r){
+          if(chrome.runtime.lastError || !(r && r.ok)){ toast("一括反映を始められませんでした。拡張の小窓から「管理表からアドマスへ一括反映」を押してください", true, 6000); return; }
+          if(r.already) toast("一括反映は既に動いています。その画面を前に出しました", false, 4000);
+        });
+      }, 600);
+    });
+  });
+  setInterval(function(){
+    var b=$("btnBatch"); if(b && b.style.display==="none" && batchCapable()) b.style.display="";
+    batchPoll();
+  }, 10000);
+  setTimeout(function(){ var b=$("btnBatch"); if(b && batchCapable()) b.style.display=""; batchPoll(); }, 2000);
   // 画面に戻ってきた時に一覧を自動で最新にする(渡辺さん2026-10-01「一括反映後に『開く』がエラー」=反映し直しで
   //   古い登録が削除され新しいURLに変わったのに、開きっぱなしの画面が古いリンクを表示していた)。
   //   入力中(メモ欄など)は邪魔しない。連続実行を避けるため前回から30秒以上あいた時だけ。
