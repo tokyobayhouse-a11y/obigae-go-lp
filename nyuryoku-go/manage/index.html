@@ -202,7 +202,7 @@
   .pt.on.suumo{background:#17a65a;}
   /* 「SUUMO直接」は掲載欄の中で1行まるごと使い、点線枠で他の媒体と見分ける(2026-10-20 寺島さん「ない」=2列グリッドで文字が切れて見えなかった) */
   .pt.sd{grid-column:1/-1;border-style:dashed;border-color:#0b6b3a;color:#0b6b3a;font-size:10px;}
-  .pt.on.sd{background:#0b6b3a;border-style:solid;border-color:transparent;color:#fff;} .pt.on.homes{background:#f16f32;} .pt.on.athome{background:#0d9e92;} .pt.on.reblo{background:var(--navy);} .pt.on.reins{background:#576574;}
+  .pt.on.sd{background:#0b6b3a;border-style:solid;border-color:transparent;color:#fff;} .pt.on.homes{background:#f16f32;} .pt.on.athome{background:#0d9e92;} .pt.on.reins{background:#576574;}
   /* 非掲載トグル */
   .hd-wrap{display:flex;justify-content:center;gap:3px;}
   .hd{width:22px;height:24px;font-size:10.5px;font-weight:900;border:1px solid var(--line-strong);background:#fff;color:#8d99a6;border-radius:5px;padding:0;cursor:pointer;transition:all .12s;}
@@ -439,8 +439,8 @@
   var STR_SORT = {name:1, source:1, agent_company:1, assignee:1}; // 文字列で並べ替える列(他は数値/日付)
   // 担当者プルダウンの選択肢(アドマスの担当者プルダウンと一致・transform §16bが名前→user_idに変換)
   var STAFF = ["寺島考一郎","古東進一","小堀恵理","鈴木麻優子","渡辺由佳","川嶋結希"];
-  // 掲載5媒体(リブロ＝自社ホームページ)。スキーマの listings.portal と一致。
-  var PORTALS = [["suumo","SUUMO"],["homes","HOME'S"],["athome","at home"],["reblo","リブロ"],["reins","レインズ"]];
+  // 掲載4媒体。スキーマの listings.portal と一致。リブロは解約のため外した(2026-12-26)。
+  var PORTALS = [["suumo","SUUMO"],["homes","HOME'S"],["athome","at home"],["reins","レインズ"]];
   // 「SUUMO直接」= SUUMO入稿システムへ入力GOが直接登録する印(アドマス経由の SUUMO とは別・2026-10-20)。保存先はGO側(set_suumo_direct)
   var SUUMO_DIRECT = ["suumo_direct","SUUMO直接"];
   // 非掲載フラグ(物件名・住所・号室)
